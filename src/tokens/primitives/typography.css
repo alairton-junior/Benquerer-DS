@@ -1,0 +1,36 @@
+:root {
+  --benquerer-type-family-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --benquerer-type-family-body: 'Inter', system-ui, sans-serif;
+  --benquerer-type-family-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --benquerer-type-font-size-12: 0.75rem;
+  --benquerer-type-font-size-14: 0.875rem;
+  --benquerer-type-font-size-16: 1rem;
+  --benquerer-type-font-size-18: 1.125rem;
+  --benquerer-type-font-size-20: 1.25rem;
+  --benquerer-type-font-size-24: 1.5rem;
+  --benquerer-type-font-size-28: 1.75rem;
+  --benquerer-type-font-size-32: 2rem;
+  --benquerer-type-font-size-40: 2.5rem;
+  --benquerer-type-font-size-48: 3rem;
+  --benquerer-type-font-size-56: 3.5rem;
+  --benquerer-type-font-size-72: 4.5rem;
+  --benquerer-type-line-height-16: 1rem;
+  --benquerer-type-line-height-20: 1.25rem;
+  --benquerer-type-line-height-24: 1.5rem;
+  --benquerer-type-line-height-28: 1.75rem;
+  --benquerer-type-line-height-32: 2rem;
+  --benquerer-type-line-height-36: 2.25rem;
+  --benquerer-type-line-height-40: 2.5rem;
+  --benquerer-type-line-height-48: 3rem;
+  --benquerer-type-line-height-56: 3.5rem;
+  --benquerer-type-line-height-64: 4rem;
+  --benquerer-type-line-height-80: 5rem;
+  --benquerer-type-weight-400: 400;
+  --benquerer-type-weight-600: 600;
+  --benquerer-type-weight-700: 700;
+  --benquerer-type-tracking-none: 0rem;
+  --benquerer-type-tracking-tight: -0.025rem;
+  --benquerer-type-tracking-tighter: -0.05rem;
+  --benquerer-type-tracking-tightest: -0.075rem;
+  --benquerer-type-family-brand: 'Bricolage Grotesque', system-ui, sans-serif;
+}

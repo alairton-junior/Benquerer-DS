@@ -1,0 +1,498 @@
+@import '../../tokens/foundations.css';
+@import './Button.tokens.css';
+
+[data-color='primary'].button {
+  --button-action-border: var(--benquerer-button-color-primary-border);
+  --button-action-background: var(
+    --benquerer-button-color-primary-solid-background-default
+  );
+  --button-action-background-hover: var(
+    --benquerer-button-color-primary-solid-background-hover
+  );
+  --button-action-background-pressed: var(
+    --benquerer-button-color-primary-solid-background-pressed
+  );
+  --button-action-solid-content: var(
+    --benquerer-button-color-primary-solid-foreground
+  );
+  --button-action-content: var(
+    --benquerer-button-color-primary-plain-foreground
+  );
+  --button-action-background-plain: var(
+    --benquerer-button-color-primary-plain-background-default
+  );
+  --button-action-background-subtle: var(
+    --benquerer-button-color-primary-subtle-background-default
+  );
+  --button-action-background-subtle-hover: var(
+    --benquerer-button-color-primary-subtle-background-hover
+  );
+  --button-action-background-subtle-pressed: var(
+    --benquerer-button-color-primary-subtle-background-pressed
+  );
+  --button-action-subtle-content: var(
+    --benquerer-button-color-primary-subtle-foreground
+  );
+  --button-action-background-plain-hover: var(
+    --benquerer-button-color-primary-plain-background-hover
+  );
+  --button-action-background-plain-pressed: var(
+    --benquerer-button-color-primary-plain-background-pressed
+  );
+}
+
+[data-color='blue'].button {
+  --button-action-border: var(--benquerer-button-color-blue-border);
+  --button-action-background: var(
+    --benquerer-button-color-blue-solid-background-default
+  );
+  --button-action-background-hover: var(
+    --benquerer-button-color-blue-solid-background-hover
+  );
+  --button-action-background-pressed: var(
+    --benquerer-button-color-blue-solid-background-pressed
+  );
+  --button-action-solid-content: var(
+    --benquerer-button-color-blue-solid-foreground
+  );
+  --button-action-content: var(--benquerer-button-color-blue-plain-foreground);
+  --button-action-background-plain: var(
+    --benquerer-button-color-blue-plain-background-default
+  );
+  --button-action-background-subtle: var(
+    --benquerer-button-color-blue-subtle-background-default
+  );
+  --button-action-background-subtle-hover: var(
+    --benquerer-button-color-blue-subtle-background-hover
+  );
+  --button-action-background-subtle-pressed: var(
+    --benquerer-button-color-blue-subtle-background-pressed
+  );
+  --button-action-subtle-content: var(
+    --benquerer-button-color-blue-subtle-foreground
+  );
+  --button-action-background-plain-hover: var(
+    --benquerer-button-color-blue-plain-background-hover
+  );
+  --button-action-background-plain-pressed: var(
+    --benquerer-button-color-blue-plain-background-pressed
+  );
+}
+
+[data-color='neutral'].button {
+  --button-action-border: var(--benquerer-button-color-neutral-border);
+  --button-action-background: var(
+    --benquerer-button-color-neutral-solid-background-default
+  );
+  --button-action-background-hover: var(
+    --benquerer-button-color-neutral-solid-background-hover
+  );
+  --button-action-background-pressed: var(
+    --benquerer-button-color-neutral-solid-background-pressed
+  );
+  --button-action-solid-content: var(
+    --benquerer-button-color-neutral-solid-foreground
+  );
+  --button-action-content: var(
+    --benquerer-button-color-neutral-plain-foreground
+  );
+  --button-action-background-plain: var(
+    --benquerer-button-color-neutral-plain-background-default
+  );
+  --button-action-background-subtle: var(
+    --benquerer-button-color-neutral-subtle-background-default
+  );
+  --button-action-background-subtle-hover: var(
+    --benquerer-button-color-neutral-subtle-background-hover
+  );
+  --button-action-background-subtle-pressed: var(
+    --benquerer-button-color-neutral-subtle-background-pressed
+  );
+  --button-action-subtle-content: var(
+    --benquerer-button-color-neutral-subtle-foreground
+  );
+  --button-action-background-plain-hover: var(
+    --benquerer-button-color-neutral-plain-background-hover
+  );
+  --button-action-background-plain-pressed: var(
+    --benquerer-button-color-neutral-plain-background-pressed
+  );
+}
+
+[data-color='purple'].button {
+  --button-action-border: var(--benquerer-button-color-purple-border);
+  --button-action-background: var(
+    --benquerer-button-color-purple-solid-background-default
+  );
+  --button-action-background-hover: var(
+    --benquerer-button-color-purple-solid-background-hover
+  );
+  --button-action-background-pressed: var(
+    --benquerer-button-color-purple-solid-background-pressed
+  );
+  --button-action-solid-content: var(
+    --benquerer-button-color-purple-solid-foreground
+  );
+  --button-action-content: var(
+    --benquerer-button-color-purple-plain-foreground
+  );
+  --button-action-background-plain: var(
+    --benquerer-button-color-purple-plain-background-default
+  );
+  --button-action-background-subtle: var(
+    --benquerer-button-color-purple-subtle-background-default
+  );
+  --button-action-background-subtle-hover: var(
+    --benquerer-button-color-purple-subtle-background-hover
+  );
+  --button-action-background-subtle-pressed: var(
+    --benquerer-button-color-purple-subtle-background-pressed
+  );
+  --button-action-subtle-content: var(
+    --benquerer-button-color-purple-subtle-foreground
+  );
+  --button-action-background-plain-hover: var(
+    --benquerer-button-color-purple-plain-background-hover
+  );
+  --button-action-background-plain-pressed: var(
+    --benquerer-button-color-purple-plain-background-pressed
+  );
+}
+
+[data-color='teal'].button {
+  --button-action-border: var(--benquerer-button-color-teal-border);
+  --button-action-background: var(
+    --benquerer-button-color-teal-solid-background-default
+  );
+  --button-action-background-hover: var(
+    --benquerer-button-color-teal-solid-background-hover
+  );
+  --button-action-background-pressed: var(
+    --benquerer-button-color-teal-solid-background-pressed
+  );
+  --button-action-solid-content: var(
+    --benquerer-button-color-teal-solid-foreground
+  );
+  --button-action-content: var(--benquerer-button-color-teal-plain-foreground);
+  --button-action-background-plain: var(
+    --benquerer-button-color-teal-plain-background-default
+  );
+  --button-action-background-subtle: var(
+    --benquerer-button-color-teal-subtle-background-default
+  );
+  --button-action-background-subtle-hover: var(
+    --benquerer-button-color-teal-subtle-background-hover
+  );
+  --button-action-background-subtle-pressed: var(
+    --benquerer-button-color-teal-subtle-background-pressed
+  );
+  --button-action-subtle-content: var(
+    --benquerer-button-color-teal-subtle-foreground
+  );
+  --button-action-background-plain-hover: var(
+    --benquerer-button-color-teal-plain-background-hover
+  );
+  --button-action-background-plain-pressed: var(
+    --benquerer-button-color-teal-plain-background-pressed
+  );
+}
+
+[data-color='green'].button {
+  --button-action-border: var(--benquerer-button-color-green-border);
+  --button-action-background: var(
+    --benquerer-button-color-green-solid-background-default
+  );
+  --button-action-background-hover: var(
+    --benquerer-button-color-green-solid-background-hover
+  );
+  --button-action-background-pressed: var(
+    --benquerer-button-color-green-solid-background-pressed
+  );
+  --button-action-solid-content: var(
+    --benquerer-button-color-green-solid-foreground
+  );
+  --button-action-content: var(--benquerer-button-color-green-plain-foreground);
+  --button-action-background-plain: var(
+    --benquerer-button-color-green-plain-background-default
+  );
+  --button-action-background-subtle: var(
+    --benquerer-button-color-green-subtle-background-default
+  );
+  --button-action-background-subtle-hover: var(
+    --benquerer-button-color-green-subtle-background-hover
+  );
+  --button-action-background-subtle-pressed: var(
+    --benquerer-button-color-green-subtle-background-pressed
+  );
+  --button-action-subtle-content: var(
+    --benquerer-button-color-green-subtle-foreground
+  );
+  --button-action-background-plain-hover: var(
+    --benquerer-button-color-green-plain-background-hover
+  );
+  --button-action-background-plain-pressed: var(
+    --benquerer-button-color-green-plain-background-pressed
+  );
+}
+
+[data-color='amber'].button {
+  --button-action-border: var(--benquerer-button-color-amber-border);
+  --button-action-background: var(
+    --benquerer-button-color-amber-solid-background-default
+  );
+  --button-action-background-hover: var(
+    --benquerer-button-color-amber-solid-background-hover
+  );
+  --button-action-background-pressed: var(
+    --benquerer-button-color-amber-solid-background-pressed
+  );
+  --button-action-solid-content: var(
+    --benquerer-button-color-amber-solid-foreground
+  );
+  --button-action-content: var(--benquerer-button-color-amber-plain-foreground);
+  --button-action-background-plain: var(
+    --benquerer-button-color-amber-plain-background-default
+  );
+  --button-action-background-subtle: var(
+    --benquerer-button-color-amber-subtle-background-default
+  );
+  --button-action-background-subtle-hover: var(
+    --benquerer-button-color-amber-subtle-background-hover
+  );
+  --button-action-background-subtle-pressed: var(
+    --benquerer-button-color-amber-subtle-background-pressed
+  );
+  --button-action-subtle-content: var(
+    --benquerer-button-color-amber-subtle-foreground
+  );
+  --button-action-background-plain-hover: var(
+    --benquerer-button-color-amber-plain-background-hover
+  );
+  --button-action-background-plain-pressed: var(
+    --benquerer-button-color-amber-plain-background-pressed
+  );
+}
+
+[data-color='red'].button {
+  --button-action-border: var(--benquerer-button-color-red-border);
+  --button-action-background: var(
+    --benquerer-button-color-red-solid-background-default
+  );
+  --button-action-background-hover: var(
+    --benquerer-button-color-red-solid-background-hover
+  );
+  --button-action-background-pressed: var(
+    --benquerer-button-color-red-solid-background-pressed
+  );
+  --button-action-solid-content: var(
+    --benquerer-button-color-red-solid-foreground
+  );
+  --button-action-content: var(--benquerer-button-color-red-plain-foreground);
+  --button-action-background-plain: var(
+    --benquerer-button-color-red-plain-background-default
+  );
+  --button-action-background-subtle: var(
+    --benquerer-button-color-red-subtle-background-default
+  );
+  --button-action-background-subtle-hover: var(
+    --benquerer-button-color-red-subtle-background-hover
+  );
+  --button-action-background-subtle-pressed: var(
+    --benquerer-button-color-red-subtle-background-pressed
+  );
+  --button-action-subtle-content: var(
+    --benquerer-button-color-red-subtle-foreground
+  );
+  --button-action-background-plain-hover: var(
+    --benquerer-button-color-red-plain-background-hover
+  );
+  --button-action-background-plain-pressed: var(
+    --benquerer-button-color-red-plain-background-pressed
+  );
+}
+
+.button {
+  display: inline-grid;
+  max-inline-size: 100%;
+  padding: var(--benquerer-button-hit-inset);
+  border: 0;
+  border-radius: var(--benquerer-button-radius);
+  background: transparent;
+  font-family: var(--benquerer-type-component-action-font-family);
+  font-size: var(--benquerer-type-component-action-font-size);
+  font-weight: var(--benquerer-type-component-action-font-weight);
+  line-height: var(--benquerer-type-component-action-line-height);
+  letter-spacing: var(--benquerer-type-component-action-letter-spacing);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.button.small {
+  --button-height: var(--benquerer-button-size-sm-height);
+  --button-inset: var(--benquerer-button-size-sm-padding-inline);
+  --button-gap: var(--benquerer-button-size-sm-gap);
+}
+
+.button.medium {
+  --button-height: var(--benquerer-button-size-md-height);
+  --button-inset: var(--benquerer-button-size-md-padding-inline);
+  --button-gap: var(--benquerer-button-size-md-gap);
+}
+
+.button.large {
+  --button-height: var(--benquerer-button-size-lg-height);
+  --button-inset: var(--benquerer-button-size-lg-padding-inline);
+  --button-gap: var(--benquerer-button-size-lg-gap);
+}
+
+.solid {
+  --button-fill: var(--button-action-background);
+  --button-hover: var(--button-action-background-hover);
+  --button-pressed: var(--button-action-background-pressed);
+  --button-text: var(--button-action-solid-content);
+}
+
+.soft,
+.surfaceVariant {
+  --button-fill: var(--button-action-background-subtle);
+  --button-hover: var(--button-action-background-subtle-hover);
+  --button-pressed: var(--button-action-background-subtle-pressed);
+  --button-text: var(--button-action-subtle-content);
+}
+
+.outline,
+.ghost {
+  --button-hover: var(--button-action-background-plain-hover);
+  --button-pressed: var(--button-action-background-plain-pressed);
+  --button-text: var(--button-action-content);
+}
+
+.outline {
+  --button-fill: var(--button-action-background-plain);
+}
+
+.surfaceVariant,
+.outline {
+  --button-border: var(--button-action-border, var(--benquerer-button-border));
+}
+
+.surface {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--button-height);
+  min-inline-size: var(--benquerer-button-target-min);
+  padding-block: var(--benquerer-space-1);
+  padding-inline: calc(
+    var(--button-inset) - var(--benquerer-border-width-default)
+  );
+  border: var(--benquerer-border-width-default) solid
+    var(--button-border, transparent);
+  border-radius: inherit;
+  background: var(--button-fill, transparent);
+  color: var(--button-text);
+  transition:
+    background-color var(--benquerer-motion-duration-fast)
+      var(--benquerer-motion-easing-standard),
+    border-color var(--benquerer-motion-duration-fast)
+      var(--benquerer-motion-easing-standard),
+    scale var(--benquerer-motion-duration-fast)
+      var(--benquerer-motion-easing-standard);
+}
+
+.content {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  min-inline-size: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  overflow-wrap: anywhere;
+}
+
+.content[hidden] {
+  display: inline-flex;
+  visibility: hidden;
+}
+
+.icon,
+.spinner {
+  display: inline-grid;
+  flex: none;
+  inline-size: var(--benquerer-button-icon-size);
+  block-size: var(--benquerer-button-icon-size);
+  place-items: center;
+}
+
+.icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.spinner {
+  background-color: currentColor;
+  mask: url('./spinner.svg') center / contain no-repeat;
+  animation: spin var(--benquerer-button-spinner-duration) linear
+    calc(6 * var(--benquerer-motion-loop));
+}
+
+.content[hidden] .spinner {
+  animation: none;
+}
+
+.button:focus-visible {
+  outline: var(--benquerer-button-focus-width) solid
+    var(--benquerer-button-focus-ring);
+  outline-offset: calc(-1 * var(--benquerer-button-focus-width));
+}
+
+@media (hover: hover) {
+  .button:enabled:not([aria-disabled='true']):hover .surface {
+    background-color: var(--button-hover);
+  }
+}
+
+.button:enabled:not([aria-disabled='true']):active .surface {
+  background-color: var(--button-pressed);
+  scale: var(--benquerer-motion-scale-press);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.button[data-loading] {
+  cursor: progress;
+}
+
+.button:disabled .surface,
+.button[aria-disabled='true']:not([data-loading]) .surface {
+  border-color: transparent;
+  background-color: var(--benquerer-button-disabled-background);
+  color: var(--benquerer-button-disabled-foreground);
+  opacity: var(--benquerer-button-disabled-opacity);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface {
+    transition: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .spinner {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+}

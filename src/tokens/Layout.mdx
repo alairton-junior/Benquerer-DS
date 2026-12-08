@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { GridExample, TokenTable } from '../../.storybook/FoundationExamples';
+import grid from './semantic/grid.css?raw';
+
+<Meta title="Tokens/Layout" />
+
+# Layout
+
+Use a classe `.benquerer-grid` para aplicar as colunas, o espaçamento e as margens do Benquerer. Por padrão, ela acompanha a largura da janela. Use `data-benquerer-grid` para fixar o modo em uma área específica, como uma prévia.
+
+| Modo    | Largura de referência | Colunas | Entre colunas | Margem lateral |
+| ------- | --------------------: | ------: | ------------: | -------------: |
+| Mobile  |                360 px |       4 |         16 px |          16 px |
+| Tablet  |                600 px |       8 |         24 px |          32 px |
+| Desktop |               1024 px |      12 |         24 px |          48 px |
+| Wide    |               1440 px |      12 |         32 px |          64 px |
+
+Abaixo de 360 px, o grid mantém a configuração Mobile. O contêiner tem largura máxima de 1200 px e a grade de base usa passos de 4 px.
+
+## Mobile
+
+<GridExample mode="mobile" columns={4} />
+
+## Tablet
+
+<GridExample mode="tablet" columns={8} />
+
+## Desktop
+
+<GridExample mode="desktop" columns={12} />
+
+## Wide
+
+<GridExample mode="wide" columns={12} />
+
+## References
+
+<details>
+  <summary>Aliases por modo</summary>
+  <TokenTable source={grid} label="Grid Mobile" />
+  <TokenTable
+    source={grid}
+    scope="data-benquerer-grid=tablet"
+    label="Grid Tablet"
+  />
+  <TokenTable
+    source={grid}
+    scope="data-benquerer-grid=desktop"
+    label="Grid Desktop"
+  />
+  <TokenTable
+    source={grid}
+    scope="data-benquerer-grid=wide"
+    label="Grid Wide"
+  />
+</details>

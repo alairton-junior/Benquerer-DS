@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { SpaceScale, TokenTable } from '../../.storybook/FoundationExamples';
+import dimensions from './primitives/dimensions.css?raw';
+import spacing from './semantic/spacing.css?raw';
+import sizes from './semantic/sizes.css?raw';
+
+<Meta title="Tokens/Spacing and Sizes" />
+
+# Spacing and Sizes
+
+A escala do Benquerer parte de 4 px e inclui um meio passo de 2 px. Use os aliases de espaçamento para margens internas, intervalos entre elementos e seções. Os aliases de tamanho cobrem ícones, controles, alvos de interação, avatares e contêineres.
+
+## Spacing
+
+<SpaceScale source={spacing} />
+<TokenTable source={spacing} label="Aliases de espaçamento" />
+
+## Sizes
+
+<TokenTable source={sizes} label="Aliases de tamanho" />
+
+## Primitives
+
+<TokenTable source={dimensions} label="Dimensões primitivas" />

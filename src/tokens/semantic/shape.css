@@ -1,0 +1,5 @@
+:root {
+  --benquerer-shape-control: var(--benquerer-radius-md);
+  --benquerer-shape-panel: var(--benquerer-radius-lg);
+  --benquerer-shape-mark: var(--benquerer-radius-sm);
+}

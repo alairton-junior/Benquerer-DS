@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './Button.stories';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Use o Button para executar uma ação. Escolha um rótulo que descreva o resultado, como “Salvar preferência”. Para navegação, use um link.
+
+## Playground
+
+Use o seletor **Tema** na barra do Storybook para alternar entre Claro e Escuro.
+
+<Canvas of={ButtonStories.Playground} />
+<Controls of={ButtonStories.Playground} />
+
+## Variants and sizes
+
+Use `solid` para a ação com maior destaque. As variantes `soft`, `surface`, `outline` e `ghost` oferecem outros níveis de ênfase. O tamanho padrão é `md`.
+
+O tom padrão é `primary`, indicado para a ação principal da tela. Use `neutral` para ações secundárias como cancelar ou voltar, `blue` para informação, `green` para sucesso e `amber` para atenção. Reserve `red` para ações destrutivas e irreversíveis.
+
+<Canvas of={ButtonStories.Variants} />
+<Canvas of={ButtonStories.Colors} />
+<Canvas of={ButtonStories.Sizes} />
+
+## Icons
+
+Use os controles `leftIcon` e `rightIcon` do Playground para escolher um ícone pelo nome. Na aplicação, importe o ícone e passe o JSX diretamente na propriedade. Coloque o rótulo entre as tags do Button.
+
+```tsx
+import { Plus } from 'lucide-react';
+import { Button } from 'benquerer';
+
+<Button leftIcon={<Plus />}>Adicionar item</Button>;
+```
+
+Os ícones desses slots são decorativos e acompanham a cor do texto quando o botão está desativado.
+
+<Canvas of={ButtonStories.Icons} />
+
+## States and accessibility
+
+Use Tab para navegar, e Enter ou Espaço para acionar o botão. O tipo padrão é `button`. Informe `type="submit"` quando a ação enviar um formulário.
+
+Use `disabled` para uma ação indisponível. Em ações assíncronas, passe `loading` desde o estado inicial para reservar espaço para o rótulo de espera. Enquanto carrega, o botão mantém o foco e bloqueia novos acionamentos.
+
+<Canvas of={ButtonStories.States} />
+<Canvas of={ButtonStories.Submission} />
+
+## Design tokens
+
+O Button usa os aliases do Figma para cores e estados, tipografia de ação, densidade, forma, alvo de interação e movimento. As cores acompanham o tema definido no contêiner.

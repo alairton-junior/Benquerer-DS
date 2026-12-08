@@ -1,0 +1,32 @@
+:root {
+  --benquerer-dimension-0: 0px;
+  --benquerer-dimension-2: 2px;
+  --benquerer-dimension-4: 4px;
+  --benquerer-dimension-8: 8px;
+  --benquerer-dimension-12: 12px;
+  --benquerer-dimension-16: 16px;
+  --benquerer-dimension-20: 20px;
+  --benquerer-dimension-24: 24px;
+  --benquerer-dimension-32: 32px;
+  --benquerer-dimension-40: 40px;
+  --benquerer-dimension-44: 44px;
+  --benquerer-dimension-48: 48px;
+  --benquerer-dimension-56: 56px;
+  --benquerer-dimension-64: 64px;
+  --benquerer-dimension-80: 80px;
+  --benquerer-dimension-96: 96px;
+  --benquerer-dimension-128: 128px;
+  --benquerer-dimension-160: 160px;
+  --benquerer-dimension-240: 240px;
+  --benquerer-dimension-320: 320px;
+  --benquerer-dimension-480: 480px;
+  --benquerer-dimension-640: 640px;
+  --benquerer-dimension-960: 960px;
+  --benquerer-dimension-1200: 1200px;
+  --benquerer-dimension-36: 36px;
+  --benquerer-dimension-360: 360px;
+  --benquerer-dimension-600: 600px;
+  --benquerer-dimension-1024: 1024px;
+  --benquerer-dimension-1440: 1440px;
+  --benquerer-dimension-1: 1px;
+}

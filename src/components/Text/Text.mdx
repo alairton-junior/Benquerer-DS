@@ -1,0 +1,25 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as TextStories from './Text.stories';
+
+<Meta of={TextStories} />
+
+# Text
+
+Use o Text para aplicar os papéis tipográficos do Benquerer. A variante define família, tamanho, peso, entrelinha e espaçamento entre letras. Os valores respondem aos tokens do tema e do escopo tipográfico.
+
+## Playground
+
+<Canvas of={TextStories.Playground} />
+<Controls of={TextStories.Playground} />
+
+## Typography
+
+O Text usa `body-md` como variante padrão. As demais variantes cobrem destaques, títulos editoriais, corpo, rótulos, textos de componente e código.
+
+<Canvas of={TextStories.Typography} />
+
+## Semantics
+
+A tag padrão é `p`. Use `as` para escolher a tag HTML adequada ao contexto. Por exemplo, `as="h2" variant="title-md"` preserva o nível do título e aplica a tipografia do papel title-md.
+
+<Canvas of={TextStories.Semantics} />

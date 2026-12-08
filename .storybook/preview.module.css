@@ -1,0 +1,17 @@
+.canvas,
+.example {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: var(--benquerer-space-6);
+  background-color: var(--benquerer-color-surface-canvas);
+  color: var(--benquerer-color-text-primary);
+}
+
+.canvas {
+  min-block-size: 100dvh;
+}
+
+:is(.canvas, .example)[data-benquerer-theme='dark'] {
+  color-scheme: dark;
+}

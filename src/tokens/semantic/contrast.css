@@ -1,0 +1,5 @@
+:where(:root, [data-benquerer-theme]) {
+  --benquerer-contrast-border: var(--benquerer-color-border-strong);
+  --benquerer-contrast-focus: var(--benquerer-color-focus-ring);
+  --benquerer-contrast-secondary: var(--benquerer-color-text-secondary);
+}

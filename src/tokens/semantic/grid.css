@@ -1,0 +1,82 @@
+:where(:root) {
+  --benquerer-breakpoint-min: var(--benquerer-dimension-360);
+  --benquerer-grid-columns: 4;
+  --benquerer-grid-gutter: var(--benquerer-dimension-16);
+  --benquerer-grid-margin: var(--benquerer-dimension-16);
+  --benquerer-grid-container-max: var(--benquerer-dimension-1200);
+  --benquerer-grid-baseline: var(--benquerer-dimension-4);
+}
+
+@media (min-width: 600px) {
+  :where(:root:not([data-benquerer-grid])) {
+    --benquerer-breakpoint-min: var(--benquerer-dimension-600);
+    --benquerer-grid-columns: 8;
+    --benquerer-grid-gutter: var(--benquerer-dimension-24);
+    --benquerer-grid-margin: var(--benquerer-dimension-32);
+    --benquerer-grid-container-max: var(--benquerer-dimension-1200);
+  }
+}
+
+@media (min-width: 1024px) {
+  :where(:root:not([data-benquerer-grid])) {
+    --benquerer-breakpoint-min: var(--benquerer-dimension-1024);
+    --benquerer-grid-columns: 12;
+    --benquerer-grid-gutter: var(--benquerer-dimension-24);
+    --benquerer-grid-margin: var(--benquerer-dimension-48);
+    --benquerer-grid-container-max: var(--benquerer-dimension-1200);
+  }
+}
+
+@media (min-width: 1440px) {
+  :where(:root:not([data-benquerer-grid])) {
+    --benquerer-breakpoint-min: var(--benquerer-dimension-1440);
+    --benquerer-grid-columns: 12;
+    --benquerer-grid-gutter: var(--benquerer-dimension-32);
+    --benquerer-grid-margin: var(--benquerer-dimension-64);
+    --benquerer-grid-container-max: var(--benquerer-dimension-1200);
+  }
+}
+
+:where([data-benquerer-grid='mobile']) {
+  --benquerer-breakpoint-min: var(--benquerer-dimension-360);
+  --benquerer-grid-columns: 4;
+  --benquerer-grid-gutter: var(--benquerer-dimension-16);
+  --benquerer-grid-margin: var(--benquerer-dimension-16);
+  --benquerer-grid-container-max: var(--benquerer-dimension-1200);
+  --benquerer-grid-baseline: var(--benquerer-dimension-4);
+}
+
+:where([data-benquerer-grid='tablet']) {
+  --benquerer-breakpoint-min: var(--benquerer-dimension-600);
+  --benquerer-grid-columns: 8;
+  --benquerer-grid-gutter: var(--benquerer-dimension-24);
+  --benquerer-grid-margin: var(--benquerer-dimension-32);
+  --benquerer-grid-container-max: var(--benquerer-dimension-1200);
+}
+
+:where([data-benquerer-grid='desktop']) {
+  --benquerer-breakpoint-min: var(--benquerer-dimension-1024);
+  --benquerer-grid-columns: 12;
+  --benquerer-grid-gutter: var(--benquerer-dimension-24);
+  --benquerer-grid-margin: var(--benquerer-dimension-48);
+  --benquerer-grid-container-max: var(--benquerer-dimension-1200);
+}
+
+:where([data-benquerer-grid='wide']) {
+  --benquerer-breakpoint-min: var(--benquerer-dimension-1440);
+  --benquerer-grid-columns: 12;
+  --benquerer-grid-gutter: var(--benquerer-dimension-32);
+  --benquerer-grid-margin: var(--benquerer-dimension-64);
+  --benquerer-grid-container-max: var(--benquerer-dimension-1200);
+}
+
+:where(.benquerer-grid) {
+  display: grid;
+  grid-template-columns: repeat(var(--benquerer-grid-columns), minmax(0, 1fr));
+  gap: var(--benquerer-grid-gutter);
+  inline-size: min(
+    var(--benquerer-grid-container-max),
+    max(0px, 100% - 2 * var(--benquerer-grid-margin))
+  );
+  margin-inline: auto;
+}

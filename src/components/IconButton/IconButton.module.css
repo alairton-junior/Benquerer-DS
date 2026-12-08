@@ -1,0 +1,101 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--benquerer-space-1);
+  border: 0;
+  border-radius: var(--benquerer-shape-control);
+  background: transparent;
+  cursor: pointer;
+  vertical-align: middle;
+  --icon-button-hover: var(--benquerer-color-surface-subtle);
+  --icon-button-pressed: var(--benquerer-color-accent-background);
+}
+
+.small {
+  --icon-button-target: var(--benquerer-size-target-min);
+  --icon-button-icon: var(--benquerer-size-icon-sm);
+}
+
+.medium {
+  --icon-button-target: var(--benquerer-size-control-lg);
+  --icon-button-icon: var(--benquerer-size-icon-md);
+}
+
+.large {
+  --icon-button-target: var(--benquerer-size-control-xl);
+  --icon-button-icon: var(--benquerer-size-icon-lg);
+}
+
+.primary {
+  --icon-button-background: var(--benquerer-color-background-action-primary);
+  --icon-button-hover: var(--benquerer-color-background-action-primary-hover);
+  --icon-button-pressed: var(--benquerer-color-action-primary-pressed);
+  --icon-button-foreground: var(--benquerer-color-content-on-action-primary);
+}
+
+.secondary {
+  --icon-button-background: var(--benquerer-color-surface-default);
+  --icon-button-border: var(--benquerer-contrast-border);
+}
+
+.surface {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--icon-button-target);
+  block-size: var(--icon-button-target);
+  border: var(--benquerer-border-width-default) solid
+    var(--icon-button-border, transparent);
+  border-radius: inherit;
+  background: var(--icon-button-background, transparent);
+  color: var(--icon-button-foreground, var(--benquerer-color-text-primary));
+  transition: background-color var(--benquerer-motion-duration-fast)
+    var(--benquerer-motion-easing-standard);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--icon-button-icon);
+  block-size: var(--icon-button-icon);
+}
+
+.icon > :is(svg, img) {
+  inline-size: inherit;
+  block-size: inherit;
+}
+
+@media (hover: hover) {
+  .button:enabled:not([aria-disabled='true']):hover .surface {
+    background-color: var(--icon-button-hover);
+  }
+}
+
+.button:enabled:not([aria-disabled='true']):active .surface {
+  background-color: var(--icon-button-pressed);
+}
+
+.button:focus-visible {
+  outline: var(--benquerer-space-half) solid var(--benquerer-contrast-focus);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.button:disabled .surface,
+.button[aria-disabled='true'] .surface {
+  background-color: var(--benquerer-color-action-disabled-background);
+  color: var(--benquerer-color-action-disabled-label);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface {
+    transition: none;
+  }
+}
+
+.tertiary {
+  --icon-button-background: transparent;
+}

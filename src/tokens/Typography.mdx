@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  TokenTable,
+  TypographyExamples,
+} from '../../.storybook/FoundationExamples';
+import primitives from './primitives/typography.css?raw';
+import typography from './semantic/typography.css?raw';
+
+<Meta title="Tokens/Typography" />
+
+# Typography
+
+O Benquerer usa Bricolage Grotesque nos títulos de marca, Plus Jakarta Sans na hierarquia editorial, Inter no texto e nos controles, e JetBrains Mono em código. As amostras exibem os modos Amplo e Estreito, nessa ordem. O Figma fornece um modo Base. A prévia Estreita é uma extensão responsiva do código web. A família, o tamanho, a entrelinha, o peso e o espaçamento entre letras vêm dos tokens de cada papel.
+
+Para aplicar o modo Estreito a uma área, use `data-benquerer-type="narrow"` no contêiner.
+
+<TypographyExamples source={typography} />
+
+## References
+
+<details>
+  <summary>Primitivos de tipografia</summary>
+  <TokenTable source={primitives} label="Primitivos de tipografia" />
+</details>
+
+<details>
+  <summary>Aliases do modo Amplo</summary>
+  <TokenTable source={typography} label="Tipografia no modo Amplo" />
+</details>
+
+<details>
+  <summary>Aliases do modo Estreito</summary>
+  <TokenTable
+    source={typography}
+    scope="data-benquerer-type=narrow"
+    label="Tipografia no modo Estreito"
+  />
+</details>

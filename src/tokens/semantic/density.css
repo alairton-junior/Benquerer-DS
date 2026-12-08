@@ -1,0 +1,17 @@
+:root {
+  --benquerer-density-target-sm: var(--benquerer-size-target-min);
+  --benquerer-density-target-md: var(--benquerer-size-control-lg);
+  --benquerer-density-target-lg: var(--benquerer-size-control-xl);
+  --benquerer-density-inset-control: var(--benquerer-space-4);
+  --benquerer-density-inset-panel: var(--benquerer-space-6);
+  --benquerer-density-gap-group: var(--benquerer-space-4);
+  --benquerer-density-button-height-sm: var(--benquerer-dimension-36);
+  --benquerer-density-button-inset-sm: var(--benquerer-dimension-8);
+  --benquerer-density-button-gap-sm: var(--benquerer-dimension-4);
+  --benquerer-density-button-height-md: var(--benquerer-dimension-40);
+  --benquerer-density-button-inset-md: var(--benquerer-dimension-12);
+  --benquerer-density-button-gap-md: var(--benquerer-dimension-8);
+  --benquerer-density-button-height-lg: var(--benquerer-dimension-48);
+  --benquerer-density-button-inset-lg: var(--benquerer-dimension-16);
+  --benquerer-density-button-gap-lg: var(--benquerer-dimension-8);
+}

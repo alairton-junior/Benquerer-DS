@@ -1,0 +1,31 @@
+:root {
+  --benquerer-motion-duration-fast: 100ms;
+  --benquerer-motion-duration-base: 150ms;
+  --benquerer-motion-duration-slow: 200ms;
+  --benquerer-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --benquerer-motion-easing-enter: cubic-bezier(0, 0, 0, 1);
+  --benquerer-motion-easing-exit: cubic-bezier(0.3, 0, 1, 1);
+  --benquerer-motion-distance-sm: var(--benquerer-dimension-4);
+  --benquerer-motion-distance-md: var(--benquerer-dimension-8);
+  --benquerer-motion-distance-lg: var(--benquerer-dimension-16);
+  --benquerer-motion-scale-press: 0.98;
+  --benquerer-motion-scale-enter: 0.98;
+  --benquerer-motion-loop: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --benquerer-motion-duration-fast: 0ms;
+    --benquerer-motion-duration-base: 100ms;
+    --benquerer-motion-duration-slow: 150ms;
+    --benquerer-motion-easing-standard: linear;
+    --benquerer-motion-easing-enter: linear;
+    --benquerer-motion-easing-exit: linear;
+    --benquerer-motion-distance-sm: var(--benquerer-dimension-0);
+    --benquerer-motion-distance-md: var(--benquerer-dimension-0);
+    --benquerer-motion-distance-lg: var(--benquerer-dimension-0);
+    --benquerer-motion-scale-press: 1;
+    --benquerer-motion-scale-enter: 1;
+    --benquerer-motion-loop: 0;
+  }
+}

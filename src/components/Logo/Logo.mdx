@@ -1,0 +1,23 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as LogoStories from './Logo.stories';
+
+<Meta of={LogoStories} />
+
+# Logo
+
+Use `full` para apresentar o nome Benquerer. O formato `reduced` exibe a assinatura curta **b.** para espaços menores. Os dois formatos estão disponíveis em `sm`, `md` e `lg`.
+
+## Playground
+
+A cor `brand` usa marinho no tema Claro e branco no Escuro, com ponto laranja nos dois. As cores monocromáticas são `navy`, `orange` e `white`. Escolha uma cor que tenha contraste suficiente com o fundo.
+
+<Canvas of={LogoStories.Playground} />
+<Controls of={LogoStories.Playground} />
+
+## Formats
+
+<Canvas of={LogoStories.Formats} />
+
+## Accessibility
+
+Os dois formatos têm o nome acessível “Benquerer”. Use `decorative` quando um texto próximo ou o nome acessível do link já identificar a marca.

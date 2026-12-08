@@ -1,0 +1,27 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as AvatarStories from './Avatar.stories';
+
+<Meta of={AvatarStories} />
+
+# Avatar
+
+Use o Avatar para identificar uma pessoa ou conta. Informe `name` como nome acessível. A foto pode ser substituída por iniciais, informadas em `initials` ou obtidas do nome, ou pelo ícone de fallback.
+
+## Playground
+
+<Canvas of={AvatarStories.Playground} />
+<Controls of={AvatarStories.Playground} />
+
+## Sizes and content
+
+Os tamanhos `xs`, `sm`, `md`, `lg` e `xl` correspondem a 24, 32, 40, 48 e 64 px. Use `content` para escolher entre foto, iniciais e ícone. Em caso de falha na foto, o Avatar apresenta as iniciais disponíveis ou o ícone.
+
+<Canvas of={AvatarStories.Sizes} />
+<Canvas of={AvatarStories.Content} />
+<Canvas of={AvatarStories.BrokenImage} />
+
+## Presence
+
+Informe `status` quando houver informação de presença e use `showStatus` para controlar a visibilidade do indicador. O leitor de tela recebe o estado junto ao nome. Se houver um selo textual, posicione-o ao lado do nome.
+
+<Canvas of={AvatarStories.Presence} />

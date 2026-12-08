@@ -1,0 +1,200 @@
+.text {
+  margin: 0;
+  color: var(--benquerer-color-text-primary);
+}
+
+.text[data-tone='secondary'] {
+  color: var(--benquerer-color-text-secondary);
+}
+
+.text[data-tone='muted'] {
+  color: var(--benquerer-color-text-muted);
+}
+
+.text[data-tone='inherit'] {
+  color: inherit;
+}
+
+.text[data-variant='display-lg'] {
+  font-family: var(--benquerer-type-display-lg-font-family);
+  font-size: var(--benquerer-type-display-lg-font-size);
+  line-height: var(--benquerer-type-display-lg-line-height);
+  font-weight: var(--benquerer-type-display-lg-font-weight);
+  letter-spacing: var(--benquerer-type-display-lg-letter-spacing);
+}
+
+.text[data-variant='display-md'] {
+  font-family: var(--benquerer-type-display-md-font-family);
+  font-size: var(--benquerer-type-display-md-font-size);
+  line-height: var(--benquerer-type-display-md-line-height);
+  font-weight: var(--benquerer-type-display-md-font-weight);
+  letter-spacing: var(--benquerer-type-display-md-letter-spacing);
+}
+
+.text[data-variant='display-sm'] {
+  font-family: var(--benquerer-type-display-sm-font-family);
+  font-size: var(--benquerer-type-display-sm-font-size);
+  line-height: var(--benquerer-type-display-sm-line-height);
+  font-weight: var(--benquerer-type-display-sm-font-weight);
+  letter-spacing: var(--benquerer-type-display-sm-letter-spacing);
+}
+
+.text[data-variant='heading-h1'] {
+  font-family: var(--benquerer-type-heading-h1-font-family);
+  font-size: var(--benquerer-type-heading-h1-font-size);
+  line-height: var(--benquerer-type-heading-h1-line-height);
+  font-weight: var(--benquerer-type-heading-h1-font-weight);
+  letter-spacing: var(--benquerer-type-heading-h1-letter-spacing);
+}
+
+.text[data-variant='heading-h2'] {
+  font-family: var(--benquerer-type-heading-h2-font-family);
+  font-size: var(--benquerer-type-heading-h2-font-size);
+  line-height: var(--benquerer-type-heading-h2-line-height);
+  font-weight: var(--benquerer-type-heading-h2-font-weight);
+  letter-spacing: var(--benquerer-type-heading-h2-letter-spacing);
+}
+
+.text[data-variant='heading-h3'] {
+  font-family: var(--benquerer-type-heading-h3-font-family);
+  font-size: var(--benquerer-type-heading-h3-font-size);
+  line-height: var(--benquerer-type-heading-h3-line-height);
+  font-weight: var(--benquerer-type-heading-h3-font-weight);
+  letter-spacing: var(--benquerer-type-heading-h3-letter-spacing);
+}
+
+.text[data-variant='heading-h4'] {
+  font-family: var(--benquerer-type-heading-h4-font-family);
+  font-size: var(--benquerer-type-heading-h4-font-size);
+  line-height: var(--benquerer-type-heading-h4-line-height);
+  font-weight: var(--benquerer-type-heading-h4-font-weight);
+  letter-spacing: var(--benquerer-type-heading-h4-letter-spacing);
+}
+
+.text[data-variant='heading-h5'] {
+  font-family: var(--benquerer-type-heading-h5-font-family);
+  font-size: var(--benquerer-type-heading-h5-font-size);
+  line-height: var(--benquerer-type-heading-h5-line-height);
+  font-weight: var(--benquerer-type-heading-h5-font-weight);
+  letter-spacing: var(--benquerer-type-heading-h5-letter-spacing);
+}
+
+.text[data-variant='heading-h6'] {
+  font-family: var(--benquerer-type-heading-h6-font-family);
+  font-size: var(--benquerer-type-heading-h6-font-size);
+  line-height: var(--benquerer-type-heading-h6-line-height);
+  font-weight: var(--benquerer-type-heading-h6-font-weight);
+  letter-spacing: var(--benquerer-type-heading-h6-letter-spacing);
+}
+
+.text[data-variant='body-lg'] {
+  font-family: var(--benquerer-type-body-lg-font-family);
+  font-size: var(--benquerer-type-body-lg-font-size);
+  line-height: var(--benquerer-type-body-lg-line-height);
+  font-weight: var(--benquerer-type-body-lg-font-weight);
+  letter-spacing: var(--benquerer-type-body-lg-letter-spacing);
+}
+
+.text[data-variant='body-md'] {
+  font-family: var(--benquerer-type-body-md-font-family);
+  font-size: var(--benquerer-type-body-md-font-size);
+  line-height: var(--benquerer-type-body-md-line-height);
+  font-weight: var(--benquerer-type-body-md-font-weight);
+  letter-spacing: var(--benquerer-type-body-md-letter-spacing);
+}
+
+.text[data-variant='body-sm'] {
+  font-family: var(--benquerer-type-body-sm-font-family);
+  font-size: var(--benquerer-type-body-sm-font-size);
+  line-height: var(--benquerer-type-body-sm-line-height);
+  font-weight: var(--benquerer-type-body-sm-font-weight);
+  letter-spacing: var(--benquerer-type-body-sm-letter-spacing);
+}
+
+.text[data-variant='label-lg'] {
+  font-family: var(--benquerer-type-label-lg-font-family);
+  font-size: var(--benquerer-type-label-lg-font-size);
+  line-height: var(--benquerer-type-label-lg-line-height);
+  font-weight: var(--benquerer-type-label-lg-font-weight);
+  letter-spacing: var(--benquerer-type-label-lg-letter-spacing);
+}
+
+.text[data-variant='label-md'] {
+  font-family: var(--benquerer-type-label-md-font-family);
+  font-size: var(--benquerer-type-label-md-font-size);
+  line-height: var(--benquerer-type-label-md-line-height);
+  font-weight: var(--benquerer-type-label-md-font-weight);
+  letter-spacing: var(--benquerer-type-label-md-letter-spacing);
+}
+
+.text[data-variant='label-sm'] {
+  font-family: var(--benquerer-type-label-sm-font-family);
+  font-size: var(--benquerer-type-label-sm-font-size);
+  line-height: var(--benquerer-type-label-sm-line-height);
+  font-weight: var(--benquerer-type-label-sm-font-weight);
+  letter-spacing: var(--benquerer-type-label-sm-letter-spacing);
+}
+
+.text[data-variant='component-action'] {
+  font-family: var(--benquerer-type-component-action-font-family);
+  font-size: var(--benquerer-type-component-action-font-size);
+  line-height: var(--benquerer-type-component-action-line-height);
+  font-weight: var(--benquerer-type-component-action-font-weight);
+  letter-spacing: var(--benquerer-type-component-action-letter-spacing);
+}
+
+.text[data-variant='component-input'] {
+  font-family: var(--benquerer-type-component-input-font-family);
+  font-size: var(--benquerer-type-component-input-font-size);
+  line-height: var(--benquerer-type-component-input-line-height);
+  font-weight: var(--benquerer-type-component-input-font-weight);
+  letter-spacing: var(--benquerer-type-component-input-letter-spacing);
+}
+
+.text[data-variant='component-helper'] {
+  font-family: var(--benquerer-type-component-helper-font-family);
+  font-size: var(--benquerer-type-component-helper-font-size);
+  line-height: var(--benquerer-type-component-helper-line-height);
+  font-weight: var(--benquerer-type-component-helper-font-weight);
+  letter-spacing: var(--benquerer-type-component-helper-letter-spacing);
+}
+
+.text[data-variant='code-md'] {
+  font-family: var(--benquerer-type-code-md-font-family);
+  font-size: var(--benquerer-type-code-md-font-size);
+  line-height: var(--benquerer-type-code-md-line-height);
+  font-weight: var(--benquerer-type-code-md-font-weight);
+  letter-spacing: var(--benquerer-type-code-md-letter-spacing);
+}
+
+.text[data-variant='code-sm'] {
+  font-family: var(--benquerer-type-code-sm-font-family);
+  font-size: var(--benquerer-type-code-sm-font-size);
+  line-height: var(--benquerer-type-code-sm-line-height);
+  font-weight: var(--benquerer-type-code-sm-font-weight);
+  letter-spacing: var(--benquerer-type-code-sm-letter-spacing);
+}
+
+.text[data-variant='title-lg'] {
+  font-family: var(--benquerer-type-title-lg-font-family);
+  font-size: var(--benquerer-type-title-lg-font-size);
+  line-height: var(--benquerer-type-title-lg-line-height);
+  font-weight: var(--benquerer-type-title-lg-font-weight);
+  letter-spacing: var(--benquerer-type-title-lg-letter-spacing);
+}
+
+.text[data-variant='title-md'] {
+  font-family: var(--benquerer-type-title-md-font-family);
+  font-size: var(--benquerer-type-title-md-font-size);
+  line-height: var(--benquerer-type-title-md-line-height);
+  font-weight: var(--benquerer-type-title-md-font-weight);
+  letter-spacing: var(--benquerer-type-title-md-letter-spacing);
+}
+
+.text[data-variant='title-sm'] {
+  font-family: var(--benquerer-type-title-sm-font-family);
+  font-size: var(--benquerer-type-title-sm-font-size);
+  line-height: var(--benquerer-type-title-sm-line-height);
+  font-weight: var(--benquerer-type-title-sm-font-weight);
+  letter-spacing: var(--benquerer-type-title-sm-letter-spacing);
+}

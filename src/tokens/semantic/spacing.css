@@ -1,0 +1,26 @@
+:root {
+  --benquerer-space-0: var(--benquerer-dimension-0);
+  --benquerer-space-half: var(--benquerer-dimension-2);
+  --benquerer-space-1: var(--benquerer-dimension-4);
+  --benquerer-space-2: var(--benquerer-dimension-8);
+  --benquerer-space-3: var(--benquerer-dimension-12);
+  --benquerer-space-4: var(--benquerer-dimension-16);
+  --benquerer-space-5: var(--benquerer-dimension-20);
+  --benquerer-space-6: var(--benquerer-dimension-24);
+  --benquerer-space-8: var(--benquerer-dimension-32);
+  --benquerer-space-10: var(--benquerer-dimension-40);
+  --benquerer-space-12: var(--benquerer-dimension-48);
+  --benquerer-space-16: var(--benquerer-dimension-64);
+  --benquerer-space-20: var(--benquerer-dimension-80);
+  --benquerer-space-24: var(--benquerer-dimension-96);
+  --benquerer-space-32: var(--benquerer-dimension-128);
+  --benquerer-space-40: var(--benquerer-dimension-160);
+  --benquerer-gap-tight: var(--benquerer-dimension-8);
+  --benquerer-gap-default: var(--benquerer-dimension-16);
+  --benquerer-gap-loose: var(--benquerer-dimension-24);
+  --benquerer-inset-compact: var(--benquerer-dimension-12);
+  --benquerer-inset-default: var(--benquerer-dimension-16);
+  --benquerer-inset-roomy: var(--benquerer-dimension-24);
+  --benquerer-layout-section: var(--benquerer-dimension-48);
+  --benquerer-layout-page: var(--benquerer-dimension-24);
+}

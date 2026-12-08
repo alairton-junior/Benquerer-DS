@@ -1,0 +1,27 @@
+export const textVariants = [
+  'display-lg',
+  'display-md',
+  'display-sm',
+  'heading-h1',
+  'heading-h2',
+  'heading-h3',
+  'heading-h4',
+  'heading-h5',
+  'heading-h6',
+  'body-lg',
+  'body-md',
+  'body-sm',
+  'label-lg',
+  'label-md',
+  'label-sm',
+  'component-action',
+  'component-input',
+  'component-helper',
+  'code-md',
+  'code-sm',
+  'title-lg',
+  'title-md',
+  'title-sm',
+] as const;
+
+export type TextVariant = (typeof textVariants)[number];

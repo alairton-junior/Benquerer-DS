@@ -1,0 +1,25 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as IconButtonStories from './IconButton.stories';
+
+<Meta of={IconButtonStories} />
+
+# Icon Button
+
+Use o Icon Button para uma ação representada por um ícone. Dê à ação um nome explícito com `aria-label`, como “Adicionar aos favoritos”. Se o símbolo puder gerar dúvida, acrescente um tooltip na aplicação.
+
+## Playground
+
+<Canvas of={IconButtonStories.Playground} />
+<Controls of={IconButtonStories.Playground} />
+
+## Variants and sizes
+
+As ênfases são `primary`, `secondary` e `tertiary`. Os tamanhos `sm`, `md` e `lg` têm superfícies de 44, 48 e 56 px, com ícones de 16, 20 e 24 px.
+
+<Canvas of={IconButtonStories.VariantsAndSizes} />
+
+## Accessibility
+
+O ícone é decorativo. Use Tab para focar e Enter ou Espaço para acionar. Use `disabled` para ações indisponíveis.
+
+<Canvas of={IconButtonStories.Disabled} />

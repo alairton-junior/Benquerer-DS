@@ -1,0 +1,44 @@
+:where([data-benquerer-age-group='12-15']) {
+  --benquerer-safety-autoplay-disponivel: false;
+  --benquerer-safety-autoplay-ligado-por-padrao: false;
+  --benquerer-safety-perfil-privado-por-padrao: true;
+  --benquerer-safety-perfil-publico-exige-responsavel: true;
+  --benquerer-safety-mensagens-desconhecidos-por-padrao: false;
+  --benquerer-safety-curtidas-visiveis-por-padrao: false;
+  --benquerer-safety-notificacoes-silencioso-noturno: true;
+  --benquerer-safety-pausa-lembrete-ligado: true;
+  --benquerer-safety-pausa-intervalo-minutos: 30;
+  --benquerer-safety-localizacao-ligada-por-padrao: false;
+  --benquerer-safety-publicidade-personalizada-por-padrao: false;
+  --benquerer-safety-filtro-beleza-disponivel: false;
+}
+
+:where([data-benquerer-age-group='16-17']) {
+  --benquerer-safety-autoplay-disponivel: false;
+  --benquerer-safety-autoplay-ligado-por-padrao: false;
+  --benquerer-safety-perfil-privado-por-padrao: true;
+  --benquerer-safety-perfil-publico-exige-responsavel: false;
+  --benquerer-safety-mensagens-desconhecidos-por-padrao: false;
+  --benquerer-safety-curtidas-visiveis-por-padrao: false;
+  --benquerer-safety-notificacoes-silencioso-noturno: true;
+  --benquerer-safety-pausa-lembrete-ligado: true;
+  --benquerer-safety-pausa-intervalo-minutos: 30;
+  --benquerer-safety-localizacao-ligada-por-padrao: false;
+  --benquerer-safety-publicidade-personalizada-por-padrao: false;
+  --benquerer-safety-filtro-beleza-disponivel: false;
+}
+
+:where([data-benquerer-age-group='18-plus']) {
+  --benquerer-safety-autoplay-disponivel: true;
+  --benquerer-safety-autoplay-ligado-por-padrao: false;
+  --benquerer-safety-perfil-privado-por-padrao: true;
+  --benquerer-safety-perfil-publico-exige-responsavel: false;
+  --benquerer-safety-mensagens-desconhecidos-por-padrao: true;
+  --benquerer-safety-curtidas-visiveis-por-padrao: true;
+  --benquerer-safety-notificacoes-silencioso-noturno: false;
+  --benquerer-safety-pausa-lembrete-ligado: false;
+  --benquerer-safety-pausa-intervalo-minutos: 60;
+  --benquerer-safety-localizacao-ligada-por-padrao: false;
+  --benquerer-safety-publicidade-personalizada-por-padrao: false;
+  --benquerer-safety-filtro-beleza-disponivel: true;
+}

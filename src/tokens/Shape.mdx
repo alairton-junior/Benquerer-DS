@@ -1,0 +1,34 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  ElevationExamples,
+  TokenTable,
+} from '../../.storybook/FoundationExamples';
+import primitives from './primitives/elevation.css?raw';
+import elevation from './semantic/elevation.css?raw';
+import shape from './semantic/shape.css?raw';
+
+<Meta title="Tokens/Shape and Elevation" />
+
+# Shape and Elevation
+
+Use os aliases de forma para aplicar os raios base a controles, painéis e marcas.
+
+## Shape
+
+<TokenTable source={shape} label="Raios de controles, painéis e marcas" />
+
+## Elevation
+
+As sombras `sm`, `md` e `lg` combinam deslocamento, desfoque, expansão e cor. A sombra `md` possui duas camadas.
+
+<ElevationExamples />
+
+<details>
+  <summary>Raios, camadas de sombra e aliases compostos</summary>
+  <TokenTable source={elevation} label="Aliases de forma e elevação" />
+</details>
+
+<details>
+  <summary>Primitivos de elevação</summary>
+  <TokenTable source={primitives} label="Primitivos de elevação" />
+</details>

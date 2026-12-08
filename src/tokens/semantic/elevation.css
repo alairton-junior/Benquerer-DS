@@ -1,0 +1,50 @@
+:root {
+  --benquerer-radius-none: var(--benquerer-dimension-0);
+  --benquerer-radius-sm: var(--benquerer-dimension-4);
+  --benquerer-radius-md: var(--benquerer-dimension-8);
+  --benquerer-radius-lg: var(--benquerer-dimension-12);
+  --benquerer-radius-xl: var(--benquerer-dimension-20);
+  --benquerer-radius-full: var(--benquerer-radius-value-999);
+  --benquerer-shadow-sm-layer-1-offset-x: var(--benquerer-dimension-0);
+  --benquerer-shadow-sm-layer-1-offset-y: var(--benquerer-shadow-length-1);
+  --benquerer-shadow-sm-layer-1-blur: var(--benquerer-dimension-2);
+  --benquerer-shadow-sm-layer-1-spread: var(--benquerer-dimension-0);
+  --benquerer-shadow-sm-layer-1-color: var(--benquerer-shadow-color-alpha-8);
+  --benquerer-shadow-md-layer-1-offset-x: var(--benquerer-dimension-0);
+  --benquerer-shadow-md-layer-1-offset-y: var(--benquerer-dimension-4);
+  --benquerer-shadow-md-layer-1-blur: var(--benquerer-dimension-12);
+  --benquerer-shadow-md-layer-1-spread: var(--benquerer-shadow-length-neg-2);
+  --benquerer-shadow-md-layer-1-color: var(--benquerer-shadow-color-alpha-8);
+  --benquerer-shadow-md-layer-2-offset-x: var(--benquerer-dimension-0);
+  --benquerer-shadow-md-layer-2-offset-y: var(--benquerer-dimension-2);
+  --benquerer-shadow-md-layer-2-blur: var(--benquerer-dimension-4);
+  --benquerer-shadow-md-layer-2-spread: var(--benquerer-shadow-length-neg-1);
+  --benquerer-shadow-md-layer-2-color: var(--benquerer-shadow-color-alpha-6);
+  --benquerer-shadow-lg-layer-1-offset-x: var(--benquerer-dimension-0);
+  --benquerer-shadow-lg-layer-1-offset-y: var(--benquerer-dimension-16);
+  --benquerer-shadow-lg-layer-1-blur: var(--benquerer-dimension-32);
+  --benquerer-shadow-lg-layer-1-spread: var(--benquerer-shadow-length-neg-8);
+  --benquerer-shadow-lg-layer-1-color: var(--benquerer-shadow-color-alpha-12);
+  --benquerer-shadow-sm: var(--benquerer-shadow-sm-layer-1-offset-x)
+    var(--benquerer-shadow-sm-layer-1-offset-y)
+    var(--benquerer-shadow-sm-layer-1-blur)
+    var(--benquerer-shadow-sm-layer-1-spread)
+    var(--benquerer-shadow-sm-layer-1-color);
+  --benquerer-shadow-md:
+    var(--benquerer-shadow-md-layer-1-offset-x)
+      var(--benquerer-shadow-md-layer-1-offset-y)
+      var(--benquerer-shadow-md-layer-1-blur)
+      var(--benquerer-shadow-md-layer-1-spread)
+      var(--benquerer-shadow-md-layer-1-color),
+    var(--benquerer-shadow-md-layer-2-offset-x)
+      var(--benquerer-shadow-md-layer-2-offset-y)
+      var(--benquerer-shadow-md-layer-2-blur)
+      var(--benquerer-shadow-md-layer-2-spread)
+      var(--benquerer-shadow-md-layer-2-color);
+  --benquerer-shadow-lg: var(--benquerer-shadow-lg-layer-1-offset-x)
+    var(--benquerer-shadow-lg-layer-1-offset-y)
+    var(--benquerer-shadow-lg-layer-1-blur)
+    var(--benquerer-shadow-lg-layer-1-spread)
+    var(--benquerer-shadow-lg-layer-1-color);
+  --benquerer-border-width-default: var(--benquerer-dimension-1);
+}

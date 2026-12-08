@@ -1,0 +1,25 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '../../.storybook/FoundationExamples';
+import safety from './semantic/safety.css?raw';
+
+<Meta title="Tokens/Safety" />
+
+# Safety
+
+O Figma define padrões por faixa etária. Os valores abaixo estão disponíveis no CSS para referência e prototipação. A aplicação deve determinar a faixa e aplicar suas regras de segurança no fluxo de produto. Atributos CSS servem apenas para selecionar o conjunto de tokens de uma prévia.
+
+<TokenTable
+  source={safety}
+  scope="data-benquerer-age-group=12-15"
+  label="12 a 15 anos"
+/>
+<TokenTable
+  source={safety}
+  scope="data-benquerer-age-group=16-17"
+  label="16 e 17 anos"
+/>
+<TokenTable
+  source={safety}
+  scope="data-benquerer-age-group=18-plus"
+  label="18 anos ou mais"
+/>

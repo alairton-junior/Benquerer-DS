@@ -1,0 +1,124 @@
+.avatar {
+  position: relative;
+  display: inline-grid;
+  inline-size: var(--avatar-size);
+  block-size: var(--avatar-size);
+  flex: none;
+  vertical-align: middle;
+}
+
+.surface,
+.image,
+.fallback {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.surface {
+  overflow: hidden;
+  border-radius: var(--benquerer-radius-full);
+  background-color: var(--benquerer-color-accent-background);
+}
+
+.image {
+  display: block;
+  object-fit: cover;
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  color: var(--benquerer-color-accent-foreground);
+  font-family: var(--avatar-font);
+  font-size: var(--avatar-text-size);
+  font-weight: var(--avatar-weight);
+  line-height: var(--avatar-line);
+  letter-spacing: var(--avatar-tracking);
+  white-space: nowrap;
+}
+
+.icon {
+  inline-size: var(--avatar-icon);
+  block-size: var(--avatar-icon);
+}
+
+.status {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  inline-size: var(--avatar-status-size);
+  block-size: var(--avatar-status-size);
+  box-sizing: border-box;
+  border: var(--avatar-status-border, var(--benquerer-space-half)) solid
+    var(--benquerer-color-surface-default);
+  border-radius: var(--benquerer-radius-full);
+}
+
+.status[data-status='online'] {
+  background-color: var(--benquerer-color-status-online);
+}
+.status[data-status='away'] {
+  background-color: var(--benquerer-color-status-away);
+}
+.status[data-status='busy'] {
+  background-color: var(--benquerer-color-status-busy);
+}
+.status[data-status='offline'] {
+  background-color: var(--benquerer-color-status-offline);
+}
+
+.avatar[data-size='xs'] {
+  --avatar-size: var(--benquerer-size-avatar-xs);
+  --avatar-icon: var(--benquerer-size-icon-xs);
+  --avatar-status-size: 8px;
+  --avatar-font: var(--benquerer-type-label-sm-font-family);
+  --avatar-text-size: var(--benquerer-type-label-sm-font-size);
+  --avatar-weight: var(--benquerer-type-label-sm-font-weight);
+  --avatar-line: var(--benquerer-type-label-sm-line-height);
+  --avatar-tracking: var(--benquerer-type-label-sm-letter-spacing);
+  --avatar-status-border: 1.5px;
+}
+
+.avatar[data-size='sm'] {
+  --avatar-size: var(--benquerer-size-avatar-sm);
+  --avatar-icon: var(--benquerer-size-icon-sm);
+  --avatar-status-size: 10px;
+  --avatar-font: var(--benquerer-type-label-sm-font-family);
+  --avatar-text-size: var(--benquerer-type-label-sm-font-size);
+  --avatar-weight: var(--benquerer-type-label-sm-font-weight);
+  --avatar-line: var(--benquerer-type-label-sm-line-height);
+  --avatar-tracking: var(--benquerer-type-label-sm-letter-spacing);
+}
+
+.avatar[data-size='md'] {
+  --avatar-size: var(--benquerer-size-avatar-md);
+  --avatar-icon: var(--benquerer-size-icon-md);
+  --avatar-status-size: 12px;
+  --avatar-font: var(--benquerer-type-label-md-font-family);
+  --avatar-text-size: var(--benquerer-type-label-md-font-size);
+  --avatar-weight: var(--benquerer-type-label-md-font-weight);
+  --avatar-line: var(--benquerer-type-label-md-line-height);
+  --avatar-tracking: var(--benquerer-type-label-md-letter-spacing);
+}
+
+.avatar[data-size='lg'] {
+  --avatar-size: var(--benquerer-size-avatar-lg);
+  --avatar-icon: var(--benquerer-size-icon-lg);
+  --avatar-status-size: 14px;
+  --avatar-font: var(--benquerer-type-label-lg-font-family);
+  --avatar-text-size: var(--benquerer-type-label-lg-font-size);
+  --avatar-weight: var(--benquerer-type-label-lg-font-weight);
+  --avatar-line: var(--benquerer-type-label-lg-line-height);
+  --avatar-tracking: var(--benquerer-type-label-lg-letter-spacing);
+}
+
+.avatar[data-size='xl'] {
+  --avatar-size: var(--benquerer-size-avatar-xl);
+  --avatar-icon: var(--benquerer-size-icon-xl);
+  --avatar-status-size: 18px;
+  --avatar-font: var(--benquerer-type-heading-h6-font-family);
+  --avatar-text-size: var(--benquerer-type-heading-h6-font-size);
+  --avatar-weight: var(--benquerer-type-heading-h6-font-weight);
+  --avatar-line: var(--benquerer-type-heading-h6-line-height);
+  --avatar-tracking: var(--benquerer-type-heading-h6-letter-spacing);
+}

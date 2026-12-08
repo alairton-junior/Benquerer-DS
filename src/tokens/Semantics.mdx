@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { SemanticColors } from '../../.storybook/ColorBands';
+import './colors.css';
+
+<Meta title="Tokens/Colors/Semantics" />
+
+# Semantics
+
+Os tokens semânticos descrevem o papel da cor na interface. A tabela mostra os 94 papéis do Figma, suas referências e os valores resolvidos nos modos Claro e Escuro.
+
+<SemanticColors
+  descriptions={{
+    '--benquerer-color-background-action-primary':
+      'Fundo padrão de uma ação primária.',
+    '--benquerer-color-background-action-primary-hover':
+      'Fundo da ação ao passar o ponteiro.',
+    '--benquerer-color-content-on-action-primary':
+      'Texto e ícones sobre os dois fundos da ação primária.',
+  }}
+/>
+
+## Customization
+
+Importe `benquerer/colors.css` na aplicação. Use `data-benquerer-theme="light"` ou `data-benquerer-theme="dark"` para escolher o tema da área. Personalize os papéis de cor no escopo desejado. Os descendentes herdam esses valores.
+
+Ao alterar uma cor, confira o contraste do texto e dos ícones com cada fundo.

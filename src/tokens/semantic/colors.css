@@ -1,0 +1,219 @@
+:where(:root, [data-benquerer-theme='light']) {
+  --benquerer-color-surface-canvas: var(--benquerer-neutral-25);
+  --benquerer-color-surface-default: var(--benquerer-neutral-0);
+  --benquerer-color-surface-subtle: var(--benquerer-slate-50);
+  --benquerer-color-text-primary: var(--benquerer-navy-700);
+  --benquerer-color-text-secondary: var(--benquerer-slate-700);
+  --benquerer-color-text-muted: var(--benquerer-slate-700);
+  --benquerer-color-text-disabled: var(--benquerer-slate-500);
+  --benquerer-color-border-default: var(--benquerer-slate-100);
+  --benquerer-color-border-strong: var(--benquerer-slate-600);
+  --benquerer-color-background-action-primary: var(--benquerer-navy-700);
+  --benquerer-color-background-action-primary-hover: var(--benquerer-navy-800);
+  --benquerer-color-action-primary-pressed: var(--benquerer-navy-900);
+  --benquerer-color-content-on-action-primary: var(--benquerer-neutral-0);
+  --benquerer-color-action-disabled-background: var(--benquerer-slate-100);
+  --benquerer-color-action-disabled-label: var(--benquerer-slate-500);
+  --benquerer-color-link-default: var(--benquerer-navy-700);
+  --benquerer-color-focus-ring: var(--benquerer-orange-800);
+  --benquerer-color-accent-background: var(--benquerer-orange-50);
+  --benquerer-color-accent-foreground: var(--benquerer-orange-800);
+  --benquerer-color-feedback-info-background: var(--benquerer-navy-50);
+  --benquerer-color-feedback-info-foreground: var(--benquerer-navy-700);
+  --benquerer-color-feedback-success-background: var(--benquerer-green-50);
+  --benquerer-color-feedback-success-foreground: var(--benquerer-green-700);
+  --benquerer-color-feedback-warning-background: var(--benquerer-orange-50);
+  --benquerer-color-feedback-warning-foreground: var(--benquerer-orange-800);
+  --benquerer-color-feedback-danger-background: var(--benquerer-red-50);
+  --benquerer-color-feedback-danger-foreground: var(--benquerer-red-800);
+  --benquerer-color-action-neutral-default: var(
+    --benquerer-neutral-action-444854
+  );
+  --benquerer-color-action-neutral-hover: var(
+    --benquerer-neutral-action-383c48
+  );
+  --benquerer-color-action-neutral-pressed: var(
+    --benquerer-neutral-action-2e323e
+  );
+  --benquerer-color-action-button-purple-foreground: var(--benquerer-lilac-800);
+  --benquerer-color-action-button-purple-hover: var(--benquerer-lilac-100);
+  --benquerer-color-action-button-purple-pressed: var(--benquerer-lilac-200);
+  --benquerer-color-action-button-teal-foreground: var(--benquerer-aqua-800);
+  --benquerer-color-action-button-teal-hover: var(--benquerer-aqua-100);
+  --benquerer-color-action-button-teal-pressed: var(--benquerer-aqua-200);
+  --benquerer-color-action-button-green-foreground: var(--benquerer-lime-800);
+  --benquerer-color-action-button-green-hover: var(--benquerer-lime-100);
+  --benquerer-color-action-button-green-pressed: var(--benquerer-lime-200);
+  --benquerer-color-action-button-amber-foreground: var(--benquerer-orange-800);
+  --benquerer-color-action-button-amber-hover: var(--benquerer-orange-100);
+  --benquerer-color-action-button-amber-pressed: var(--benquerer-orange-200);
+  --benquerer-color-action-button-red-foreground: var(--benquerer-red-800);
+  --benquerer-color-action-button-red-hover: var(--benquerer-red-100);
+  --benquerer-color-action-button-red-pressed: var(--benquerer-red-200);
+  --benquerer-color-action-button-purple-surface: var(--benquerer-lilac-50);
+  --benquerer-color-action-button-teal-surface: var(--benquerer-aqua-50);
+  --benquerer-color-action-button-green-surface: var(--benquerer-lime-50);
+  --benquerer-color-action-button-amber-surface: var(--benquerer-orange-50);
+  --benquerer-color-action-button-red-surface: var(--benquerer-red-50);
+  --benquerer-color-action-blue-default: var(--benquerer-navy-700);
+  --benquerer-color-action-blue-hover: var(--benquerer-navy-800);
+  --benquerer-color-action-blue-pressed: var(--benquerer-navy-900);
+  --benquerer-color-action-blue-label: var(--benquerer-neutral-0);
+  --benquerer-color-action-blue-surface: var(--benquerer-navy-50);
+  --benquerer-color-action-blue-subtle-hover: var(--benquerer-navy-100);
+  --benquerer-color-action-blue-subtle-pressed: var(--benquerer-navy-200);
+  --benquerer-color-action-blue-foreground: var(--benquerer-navy-800);
+  --benquerer-color-action-primary-surface: var(
+    --benquerer-color-action-blue-surface
+  );
+  --benquerer-color-action-primary-subtle-hover: var(
+    --benquerer-color-action-blue-subtle-hover
+  );
+  --benquerer-color-action-primary-subtle-pressed: var(
+    --benquerer-color-action-blue-subtle-pressed
+  );
+  --benquerer-color-action-primary-foreground: var(
+    --benquerer-color-action-blue-foreground
+  );
+  --benquerer-color-status-online: var(--benquerer-lime-600);
+  --benquerer-color-status-away: var(--benquerer-orange-600);
+  --benquerer-color-status-busy: var(--benquerer-red-500);
+  --benquerer-color-status-offline: var(--benquerer-neutral-500);
+  --benquerer-color-action-button-primary-border: var(--benquerer-navy-700);
+  --benquerer-color-action-button-neutral-border: var(--benquerer-neutral-600);
+  --benquerer-color-action-button-blue-border: var(--benquerer-navy-700);
+  --benquerer-color-action-button-green-border: var(--benquerer-lime-700);
+  --benquerer-color-action-button-amber-border: var(--benquerer-orange-700);
+  --benquerer-color-action-button-red-border: var(--benquerer-red-700);
+  --benquerer-color-action-button-purple-border: var(--benquerer-lilac-700);
+  --benquerer-color-action-button-teal-border: var(--benquerer-aqua-700);
+  --benquerer-color-action-button-red-solid: var(--benquerer-red-800);
+  --benquerer-color-accent-decorative: var(--benquerer-orange-500);
+  --benquerer-color-experience-create-background: var(--benquerer-lilac-200);
+  --benquerer-color-experience-explore-background: var(--benquerer-lime-200);
+  --benquerer-color-experience-discover-background: var(--benquerer-aqua-200);
+  --benquerer-color-experience-discover-foreground: var(--benquerer-navy-700);
+  --benquerer-color-brand-primary: var(--benquerer-navy-700);
+  --benquerer-color-brand-on-primary: var(--benquerer-neutral-0);
+  --benquerer-color-brand-secondary: var(--benquerer-orange-500);
+  --benquerer-color-brand-on-secondary: var(--benquerer-navy-950);
+  --benquerer-color-experience-create-foreground: var(--benquerer-navy-700);
+  --benquerer-color-experience-explore-foreground: var(--benquerer-navy-700);
+  --benquerer-color-safety-shield-background: var(--benquerer-aqua-50);
+  --benquerer-color-safety-shield-foreground: var(--benquerer-aqua-900);
+  --benquerer-color-safety-protected-background: var(--benquerer-lilac-50);
+  --benquerer-color-safety-protected-foreground: var(--benquerer-lilac-700);
+  --benquerer-color-safety-care-background: var(--benquerer-lime-50);
+  --benquerer-color-safety-care-foreground: var(--benquerer-lime-800);
+  --benquerer-color-safety-sensitive-overlay: var(--benquerer-navy-950);
+  --benquerer-color-safety-sensitive-foreground: var(--benquerer-neutral-0);
+}
+
+:where([data-benquerer-theme='dark']) {
+  --benquerer-color-surface-canvas: var(--benquerer-navy-950);
+  --benquerer-color-surface-default: var(--benquerer-navy-900);
+  --benquerer-color-surface-subtle: var(--benquerer-navy-800);
+  --benquerer-color-text-primary: var(--benquerer-neutral-0);
+  --benquerer-color-text-secondary: var(--benquerer-slate-200);
+  --benquerer-color-text-muted: var(--benquerer-slate-300);
+  --benquerer-color-text-disabled: var(--benquerer-slate-400);
+  --benquerer-color-border-default: var(--benquerer-navy-400);
+  --benquerer-color-border-strong: var(--benquerer-slate-400);
+  --benquerer-color-background-action-primary: var(--benquerer-navy-300);
+  --benquerer-color-background-action-primary-hover: var(--benquerer-navy-200);
+  --benquerer-color-action-primary-pressed: var(--benquerer-navy-100);
+  --benquerer-color-content-on-action-primary: var(--benquerer-navy-950);
+  --benquerer-color-action-disabled-background: var(--benquerer-navy-900);
+  --benquerer-color-action-disabled-label: var(--benquerer-slate-400);
+  --benquerer-color-link-default: var(--benquerer-aqua-200);
+  --benquerer-color-focus-ring: var(--benquerer-orange-300);
+  --benquerer-color-accent-background: var(--benquerer-orange-950);
+  --benquerer-color-accent-foreground: var(--benquerer-orange-200);
+  --benquerer-color-feedback-info-background: var(--benquerer-navy-600);
+  --benquerer-color-feedback-info-foreground: var(--benquerer-neutral-0);
+  --benquerer-color-feedback-success-background: var(--benquerer-green-800);
+  --benquerer-color-feedback-success-foreground: var(--benquerer-green-200);
+  --benquerer-color-feedback-warning-background: var(--benquerer-orange-900);
+  --benquerer-color-feedback-warning-foreground: var(--benquerer-orange-100);
+  --benquerer-color-feedback-danger-background: var(--benquerer-red-900);
+  --benquerer-color-feedback-danger-foreground: var(--benquerer-red-100);
+  --benquerer-color-action-neutral-default: var(--benquerer-neutral-600);
+  --benquerer-color-action-neutral-hover: var(
+    --benquerer-neutral-action-535866
+  );
+  --benquerer-color-action-neutral-pressed: var(
+    --benquerer-neutral-action-3a3e49
+  );
+  --benquerer-color-action-button-purple-foreground: var(--benquerer-lilac-200);
+  --benquerer-color-action-button-purple-hover: var(--benquerer-lilac-950);
+  --benquerer-color-action-button-purple-pressed: var(--benquerer-lilac-900);
+  --benquerer-color-action-button-teal-foreground: var(--benquerer-aqua-200);
+  --benquerer-color-action-button-teal-hover: var(--benquerer-aqua-950);
+  --benquerer-color-action-button-teal-pressed: var(--benquerer-aqua-900);
+  --benquerer-color-action-button-green-foreground: var(--benquerer-lime-200);
+  --benquerer-color-action-button-green-hover: var(--benquerer-lime-950);
+  --benquerer-color-action-button-green-pressed: var(--benquerer-lime-900);
+  --benquerer-color-action-button-amber-foreground: var(--benquerer-orange-200);
+  --benquerer-color-action-button-amber-hover: var(--benquerer-orange-950);
+  --benquerer-color-action-button-amber-pressed: var(--benquerer-orange-900);
+  --benquerer-color-action-button-red-foreground: var(--benquerer-red-200);
+  --benquerer-color-action-button-red-hover: var(--benquerer-red-950);
+  --benquerer-color-action-button-red-pressed: var(--benquerer-red-900);
+  --benquerer-color-action-button-purple-surface: var(--benquerer-lilac-950);
+  --benquerer-color-action-button-teal-surface: var(--benquerer-aqua-950);
+  --benquerer-color-action-button-green-surface: var(--benquerer-lime-950);
+  --benquerer-color-action-button-amber-surface: var(--benquerer-orange-950);
+  --benquerer-color-action-button-red-surface: var(--benquerer-red-950);
+  --benquerer-color-action-blue-default: var(--benquerer-navy-300);
+  --benquerer-color-action-blue-hover: var(--benquerer-navy-200);
+  --benquerer-color-action-blue-pressed: var(--benquerer-navy-100);
+  --benquerer-color-action-blue-label: var(--benquerer-navy-950);
+  --benquerer-color-action-blue-surface: var(--benquerer-navy-950);
+  --benquerer-color-action-blue-subtle-hover: var(--benquerer-navy-950);
+  --benquerer-color-action-blue-subtle-pressed: var(--benquerer-navy-900);
+  --benquerer-color-action-blue-foreground: var(--benquerer-navy-200);
+  --benquerer-color-action-primary-surface: var(
+    --benquerer-color-action-blue-surface
+  );
+  --benquerer-color-action-primary-subtle-hover: var(
+    --benquerer-color-action-blue-subtle-hover
+  );
+  --benquerer-color-action-primary-subtle-pressed: var(
+    --benquerer-color-action-blue-subtle-pressed
+  );
+  --benquerer-color-action-primary-foreground: var(
+    --benquerer-color-action-blue-foreground
+  );
+  --benquerer-color-status-online: var(--benquerer-lime-600);
+  --benquerer-color-status-away: var(--benquerer-orange-600);
+  --benquerer-color-status-busy: var(--benquerer-red-500);
+  --benquerer-color-status-offline: var(--benquerer-neutral-500);
+  --benquerer-color-action-button-primary-border: var(--benquerer-navy-400);
+  --benquerer-color-action-button-neutral-border: var(--benquerer-neutral-400);
+  --benquerer-color-action-button-blue-border: var(--benquerer-navy-400);
+  --benquerer-color-action-button-green-border: var(--benquerer-lime-400);
+  --benquerer-color-action-button-amber-border: var(--benquerer-orange-400);
+  --benquerer-color-action-button-red-border: var(--benquerer-red-400);
+  --benquerer-color-action-button-purple-border: var(--benquerer-lilac-400);
+  --benquerer-color-action-button-teal-border: var(--benquerer-aqua-400);
+  --benquerer-color-action-button-red-solid: var(--benquerer-red-600);
+  --benquerer-color-accent-decorative: var(--benquerer-orange-500);
+  --benquerer-color-experience-create-background: var(--benquerer-lilac-700);
+  --benquerer-color-experience-explore-background: var(--benquerer-lime-700);
+  --benquerer-color-experience-discover-background: var(--benquerer-aqua-700);
+  --benquerer-color-experience-discover-foreground: var(--benquerer-neutral-0);
+  --benquerer-color-brand-primary: var(--benquerer-navy-700);
+  --benquerer-color-brand-on-primary: var(--benquerer-neutral-0);
+  --benquerer-color-brand-secondary: var(--benquerer-orange-500);
+  --benquerer-color-brand-on-secondary: var(--benquerer-navy-950);
+  --benquerer-color-experience-create-foreground: var(--benquerer-neutral-0);
+  --benquerer-color-experience-explore-foreground: var(--benquerer-neutral-0);
+  --benquerer-color-safety-shield-background: var(--benquerer-aqua-900);
+  --benquerer-color-safety-shield-foreground: var(--benquerer-aqua-200);
+  --benquerer-color-safety-protected-background: var(--benquerer-lilac-900);
+  --benquerer-color-safety-protected-foreground: var(--benquerer-lilac-200);
+  --benquerer-color-safety-care-background: var(--benquerer-lime-900);
+  --benquerer-color-safety-care-foreground: var(--benquerer-lime-200);
+  --benquerer-color-safety-sensitive-overlay: var(--benquerer-neutral-950);
+  --benquerer-color-safety-sensitive-foreground: var(--benquerer-navy-50);
+}

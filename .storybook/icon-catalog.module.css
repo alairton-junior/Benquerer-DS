@@ -1,0 +1,46 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--benquerer-space-4);
+}
+
+.filters label {
+  display: grid;
+  gap: var(--benquerer-space-1);
+}
+
+.filters :is(input, select) {
+  min-block-size: var(--benquerer-size-target-min);
+  max-inline-size: 100%;
+  padding-inline: var(--benquerer-space-3);
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-contrast-border);
+  border-radius: var(--benquerer-shape-control);
+  font: inherit;
+}
+
+.catalog.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  gap: var(--benquerer-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog.catalog li {
+  display: grid;
+  justify-items: center;
+  gap: var(--benquerer-space-2);
+  margin: 0;
+  padding: var(--benquerer-space-3) var(--benquerer-space-2);
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-default);
+  border-radius: var(--benquerer-shape-control);
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  inline-size: var(--benquerer-size-icon-lg);
+  block-size: var(--benquerer-size-icon-lg);
+}

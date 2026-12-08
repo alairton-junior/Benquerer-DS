@@ -1,0 +1,22 @@
+:root {
+  --benquerer-size-icon-xs: var(--benquerer-dimension-12);
+  --benquerer-size-icon-sm: var(--benquerer-dimension-16);
+  --benquerer-size-icon-md: var(--benquerer-dimension-20);
+  --benquerer-size-icon-lg: var(--benquerer-dimension-24);
+  --benquerer-size-icon-xl: var(--benquerer-dimension-32);
+  --benquerer-size-control-sm: var(--benquerer-dimension-32);
+  --benquerer-size-control-md: var(--benquerer-dimension-40);
+  --benquerer-size-control-lg: var(--benquerer-dimension-48);
+  --benquerer-size-control-xl: var(--benquerer-dimension-56);
+  --benquerer-size-target-min: var(--benquerer-dimension-44);
+  --benquerer-size-avatar-xs: var(--benquerer-dimension-24);
+  --benquerer-size-avatar-sm: var(--benquerer-dimension-32);
+  --benquerer-size-avatar-md: var(--benquerer-dimension-40);
+  --benquerer-size-avatar-lg: var(--benquerer-dimension-48);
+  --benquerer-size-avatar-xl: var(--benquerer-dimension-64);
+  --benquerer-size-container-sm: var(--benquerer-dimension-640);
+  --benquerer-size-container-md: var(--benquerer-dimension-960);
+  --benquerer-size-container-lg: var(--benquerer-dimension-1200);
+  --benquerer-size-sidebar-sm: var(--benquerer-dimension-240);
+  --benquerer-size-sidebar-md: var(--benquerer-dimension-320);
+}

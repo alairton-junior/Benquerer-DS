@@ -1,0 +1,98 @@
+table.tokens.tokens {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.tokens.tokens tr {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--benquerer-color-border-default);
+}
+
+.tokens.tokens :is(th, td) {
+  border: 0;
+  padding: var(--benquerer-space-2) var(--benquerer-space-3);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.tokens :is(th, td) code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--benquerer-type-code-sm-font-family);
+}
+
+.spaces.spaces {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spaces li {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 2fr;
+  gap: var(--benquerer-space-3);
+  align-items: center;
+  min-height: var(--benquerer-space-6);
+}
+
+.spaceBar {
+  display: block;
+  max-width: 100%;
+  height: var(--benquerer-space-2);
+  background-color: var(--benquerer-color-background-action-primary);
+}
+
+.gridFrame {
+  padding-block: var(--benquerer-space-3);
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-default);
+}
+
+.gridColumn {
+  display: grid;
+  min-height: var(--benquerer-space-10);
+  place-items: center;
+  background-color: var(--benquerer-color-accent-background);
+  color: var(--benquerer-color-accent-foreground);
+  font-family: var(--benquerer-type-code-sm-font-family);
+}
+
+.typeSamples {
+  display: grid;
+  gap: var(--benquerer-space-3);
+}
+
+.typeSample {
+  padding-block: var(--benquerer-space-2);
+  border-bottom: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-default);
+}
+
+.typeModes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--benquerer-space-4);
+  align-items: end;
+  overflow-wrap: anywhere;
+}
+
+.elevation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--benquerer-space-6);
+  margin: var(--benquerer-space-6) 0;
+}
+
+.shadow {
+  padding: var(--benquerer-space-6);
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-default);
+  border-radius: var(--benquerer-shape-panel);
+  background-color: var(--benquerer-color-surface-default);
+  color: var(--benquerer-color-text-primary);
+}

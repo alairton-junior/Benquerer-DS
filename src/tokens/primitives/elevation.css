@@ -1,0 +1,10 @@
+:root {
+  --benquerer-radius-value-999: 999px;
+  --benquerer-shadow-length-1: 1px;
+  --benquerer-shadow-color-alpha-8: rgb(10 10 15 / 8%);
+  --benquerer-shadow-length-neg-2: -2px;
+  --benquerer-shadow-length-neg-1: -1px;
+  --benquerer-shadow-color-alpha-6: rgb(10 10 15 / 6%);
+  --benquerer-shadow-length-neg-8: -8px;
+  --benquerer-shadow-color-alpha-12: rgb(10 10 15 / 12%);
+}
