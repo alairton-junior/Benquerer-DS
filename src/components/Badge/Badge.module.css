@@ -1,0 +1,33 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: var(--benquerer-space-1) var(--benquerer-space-2);
+  border-radius: var(--benquerer-radius-full);
+  background: var(--badge-background, var(--benquerer-color-surface-subtle));
+  color: var(--badge-foreground, var(--benquerer-color-text-primary));
+  font: var(--benquerer-type-label-sm-font-weight)
+    var(--benquerer-type-label-sm-font-size) /
+    var(--benquerer-type-label-sm-line-height)
+    var(--benquerer-type-label-sm-font-family);
+}
+
+.badge[data-color='info'] {
+  --badge-background: var(--benquerer-color-feedback-info-background);
+  --badge-foreground: var(--benquerer-color-feedback-info-foreground);
+}
+
+.badge[data-color='success'] {
+  --badge-background: var(--benquerer-color-feedback-success-background);
+  --badge-foreground: var(--benquerer-color-feedback-success-foreground);
+}
+
+.badge[data-color='warning'] {
+  --badge-background: var(--benquerer-color-feedback-warning-background);
+  --badge-foreground: var(--benquerer-color-feedback-warning-foreground);
+}
+
+.badge[data-color='danger'] {
+  --badge-background: var(--benquerer-color-feedback-danger-background);
+  --badge-foreground: var(--benquerer-color-feedback-danger-foreground);
+}

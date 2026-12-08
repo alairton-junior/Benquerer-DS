@@ -1,0 +1,56 @@
+.chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--benquerer-space-2);
+  min-block-size: var(--benquerer-size-control-sm);
+  padding-inline: var(--benquerer-space-3);
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-strong);
+  border-radius: var(--benquerer-radius-full);
+  background: var(--benquerer-color-surface-default);
+  color: var(--benquerer-color-text-primary);
+  font: var(--benquerer-type-label-md-font-weight)
+    var(--benquerer-type-label-md-font-size) /
+    var(--benquerer-type-label-md-line-height)
+    var(--benquerer-type-label-md-font-family);
+}
+
+.chip[data-variant='filter'],
+.chip[data-variant='removable'] {
+  min-block-size: var(--benquerer-size-target-min);
+}
+
+.chip:is([data-variant='filter'], [data-variant='removable']) {
+  cursor: pointer;
+}
+
+.chip[data-state='on'] {
+  background: var(--benquerer-color-accent-background);
+  border-color: var(--benquerer-color-accent-foreground);
+  color: var(--benquerer-color-accent-foreground);
+}
+
+.chip[data-state='off'] .check {
+  display: none;
+}
+
+.chip:disabled {
+  background: var(--benquerer-color-action-disabled-background);
+  color: var(--benquerer-color-action-disabled-label);
+}
+
+.chip svg {
+  inline-size: var(--benquerer-size-icon-sm);
+  block-size: var(--benquerer-size-icon-sm);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--benquerer-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.chip:disabled {
+  cursor: not-allowed;
+}

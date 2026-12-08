@@ -48,3 +48,24 @@ export function SaveButton() {
 ```
 
 O Button usa Class Variance Authority e o catálogo de ícones usa Lucide React. O campo `private` bloqueia a publicação enquanto o projeto está em fase inicial. A publicação futura exige definir o nome definitivo no npm e remover esse bloqueio.
+
+## Versionamento
+
+O Benquerer usa versionamento semântico (`MAJOR.MINOR.PATCH`). A série `0.x` é de desenvolvimento inicial. A API pública inclui os exports de JavaScript e TypeScript, as entradas CSS e os tokens semânticos documentados.
+
+| Mudança                                                                  | Incremento                                    |
+| ------------------------------------------------------------------------ | --------------------------------------------- |
+| Correção compatível, como corrigir o foco de um componente               | `PATCH`                                       |
+| Adição compatível, como um componente, variante ou token semântico       | `MINOR`                                       |
+| Mudança incompatível, como remover uma prop ou renomear um token público | `MINOR` em `0.x`, `MAJOR` a partir de `1.0.0` |
+
+Registre mudanças no [changelog](CHANGELOG.md) em linguagem voltada a quem usa a biblioteca. Use a seção **Em desenvolvimento** até a próxima versão. Para alterações incompatíveis, marque o impacto e dê um exemplo de migração.
+
+Use commits no formato `tipo(escopo): descrição`, com escopo opcional. Exemplos: `feat(chip): adiciona variante removível` e `fix(dialog): restaura foco ao fechar`. Marque mudanças incompatíveis com `!` e um rodapé `BREAKING CHANGE`.
+
+Para preparar uma versão:
+
+1. Revise o changelog e mova as notas para uma seção com a versão e a data.
+2. Atualize `package.json` e `package-lock.json` juntos com `npm version <versão> --no-git-tag-version`.
+3. Execute `npm run format:check`, `npm run lint`, `npm run build`, `npm run build-storybook` e `npm pack --dry-run`.
+4. Faça o commit `chore(release): v<versão>` e crie uma tag anotada `v<versão>` no commit validado.

@@ -1,0 +1,86 @@
+.field {
+  display: grid;
+  gap: var(--benquerer-space-1);
+  inline-size: 100%;
+}
+
+.label {
+  color: var(--benquerer-color-text-primary);
+  font: var(--benquerer-type-label-md-font-weight)
+    var(--benquerer-type-label-md-font-size) /
+    var(--benquerer-type-label-md-line-height)
+    var(--benquerer-type-label-md-font-family);
+}
+
+.control {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--benquerer-size-control-lg);
+  padding: var(--benquerer-space-2) var(--benquerer-inset-default);
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-strong);
+  border-radius: var(--benquerer-radius-md);
+  background: var(--benquerer-color-surface-default);
+  color: var(--benquerer-color-text-primary);
+  font: var(--benquerer-type-component-input-font-weight)
+    var(--benquerer-type-component-input-font-size) /
+    var(--benquerer-type-component-input-line-height)
+    var(--benquerer-type-component-input-font-family);
+}
+
+textarea.control {
+  min-block-size: var(--benquerer-space-24);
+  resize: vertical;
+}
+
+.control::placeholder {
+  color: var(--benquerer-color-text-secondary);
+  opacity: 1;
+}
+
+.control:read-only {
+  background: var(--benquerer-color-surface-subtle);
+}
+
+.control[aria-invalid='true'] {
+  border-width: 2px;
+  border-color: var(--benquerer-color-feedback-danger-foreground);
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--benquerer-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.control:disabled {
+  background: var(--benquerer-color-action-disabled-background);
+  color: var(--benquerer-color-action-disabled-label);
+  cursor: not-allowed;
+}
+
+.control:disabled::placeholder {
+  color: inherit;
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--benquerer-space-1);
+  color: var(--benquerer-color-text-secondary);
+  font: var(--benquerer-type-body-sm-font-weight)
+    var(--benquerer-type-body-sm-font-size) /
+    var(--benquerer-type-body-sm-line-height)
+    var(--benquerer-type-body-sm-font-family);
+}
+
+.message[data-error] {
+  color: var(--benquerer-color-feedback-danger-foreground);
+}
+
+.message svg {
+  flex: none;
+  inline-size: var(--benquerer-size-icon-sm);
+  block-size: var(--benquerer-size-icon-sm);
+  margin-block-start: var(--benquerer-space-half);
+}

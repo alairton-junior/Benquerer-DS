@@ -1,0 +1,17 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Dialog.stories';
+
+<Meta of={Stories} />
+
+# Dialog
+
+Use o Dialog para consentimento, confirmação, ações destrutivas ou informações que exigem atenção antes de seguir. Passe um botão em `trigger` para abrir o modal e receber o foco após fechá-lo. Em ações de risco, forneça uma alternativa reversível em `secondaryAction`. As ações fecham o modal se o evento seguir sem cancelamento. Use `event.preventDefault()` e controle `open` quando precisar aguardar uma resposta assíncrona.
+
+[Referência no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS?node-id=472-16)
+
+## Examples
+
+<Canvas of={Stories.Consent} />
+<Canvas of={Stories.Confirmation} />
+<Canvas of={Stories.Destructive} />
+<Canvas of={Stories.Informative} />

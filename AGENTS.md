@@ -23,3 +23,9 @@
 - Execute `npm run format:check`, `npm run lint`, `npm run typecheck` e `npm run build` antes de concluir uma alteração.
 - Execute `npm run build-storybook` ao alterar stories ou a configuração do catálogo. Use `npm pack --dry-run` ao alterar o build ou os metadados de distribuição.
 - Mantenha `dist/` e `storybook-static/` como saídas geradas localmente. Atualize o README quando os comandos, os requisitos ou as entradas públicas mudarem.
+
+## Versionamento
+
+- Siga a política de versão e de commits no README. Mantenha alterações públicas na seção **Em desenvolvimento** de `CHANGELOG.md`.
+- Trate os exports, as entradas CSS e os tokens semânticos documentados como contratos públicos. Descreva a migração quando houver quebra de compatibilidade.
+- Em uma release, mantenha as versões do manifesto, do lockfile, do changelog e da tag alinhadas.

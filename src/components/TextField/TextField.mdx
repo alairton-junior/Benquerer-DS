@@ -1,0 +1,18 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './TextField.stories';
+
+<Meta of={Stories} />
+
+# Text Field
+
+Use o Text Field para entradas de uma linha. Informe um rótulo visível e use `helperText` para contexto. Ao detectar um erro, passe `errorMessage` com uma orientação de correção. O campo associa a mensagem ao controle automaticamente.
+
+[Referência no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS?node-id=472-11)
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Canvas of={Stories.Filled} />
+<Canvas of={Stories.Error} />
+<Canvas of={Stories.Disabled} />
+<Canvas of={Stories.ReadOnly} />

@@ -1,0 +1,17 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Toast.stories';
+
+<Meta of={Stories} />
+
+# Toast
+
+Envolva a região da aplicação com `ToastProvider` para exibir notificações breves. Use `open` e `onOpenChange` para controlar a exibição. Se existir uma ação opcional, informe `altText` com outro caminho para realizá-la. O atalho padrão para acessar as notificações é F8.
+
+[Referência no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS?node-id=472-17)
+
+## Examples
+
+<Canvas of={Stories.Info} />
+<Canvas of={Stories.Success} />
+<Canvas of={Stories.Protection} />
+<Canvas of={Stories.Error} />

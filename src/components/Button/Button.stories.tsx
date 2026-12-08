@@ -6,13 +6,13 @@ import { Button } from './Button';
 const variants = ['solid', 'soft', 'surface', 'outline', 'ghost'] as const;
 const colors = [
   'primary',
-  'blue',
+  'info',
   'neutral',
   'purple',
   'teal',
-  'green',
-  'amber',
-  'red',
+  'success',
+  'warning',
+  'danger',
 ] as const;
 const sizes = ['sm', 'md', 'lg'] as const;
 const iconOptions = {

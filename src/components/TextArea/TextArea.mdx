@@ -1,0 +1,18 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './TextArea.stories';
+
+<Meta of={Stories} />
+
+# Text Area
+
+Use o Text Area para respostas de várias linhas. O campo aceita os atributos nativos, como `rows`, `maxLength` e `required`. Use `errorMessage` para mostrar a orientação de correção junto ao campo.
+
+[Referência no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS?node-id=584-192)
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Canvas of={Stories.Filled} />
+<Canvas of={Stories.Error} />
+<Canvas of={Stories.Disabled} />
+<Canvas of={Stories.ReadOnly} />

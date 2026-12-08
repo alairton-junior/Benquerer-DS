@@ -1,0 +1,96 @@
+.portal {
+  display: contents;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: color-mix(
+    in srgb,
+    var(--benquerer-color-safety-sensitive-overlay) 55%,
+    transparent
+  );
+}
+
+.dialog {
+  position: fixed;
+  z-index: 1001;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--benquerer-space-4);
+  inline-size: min(360px, calc(100% - var(--benquerer-space-8)));
+  max-block-size: calc(100dvh - var(--benquerer-space-8));
+  overflow: auto;
+  padding: var(--benquerer-space-6);
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-default);
+  border-radius: var(--benquerer-radius-xl);
+  background: var(--benquerer-color-surface-default);
+  box-shadow: var(--benquerer-shadow-lg);
+  color: var(--benquerer-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--benquerer-space-2);
+  color: var(--benquerer-color-text-secondary);
+  font: var(--benquerer-type-label-sm-font-weight)
+    var(--benquerer-type-label-sm-font-size) /
+    var(--benquerer-type-label-sm-line-height)
+    var(--benquerer-type-label-sm-font-family);
+  text-transform: uppercase;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  margin-block: calc(-1 * var(--benquerer-space-3));
+  margin-inline-end: calc(-1 * var(--benquerer-space-3));
+  min-inline-size: var(--benquerer-size-target-min);
+  min-block-size: var(--benquerer-size-target-min);
+  border: 0;
+  border-radius: var(--benquerer-radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.close svg {
+  inline-size: var(--benquerer-size-icon-md);
+  block-size: var(--benquerer-size-icon-md);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--benquerer-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.title {
+  margin: 0;
+  font: var(--benquerer-type-heading-h5-font-weight)
+    var(--benquerer-type-heading-h5-font-size) /
+    var(--benquerer-type-heading-h5-line-height)
+    var(--benquerer-type-heading-h5-font-family);
+}
+
+.description {
+  margin: 0;
+  color: var(--benquerer-color-text-secondary);
+  font: var(--benquerer-type-body-md-font-weight)
+    var(--benquerer-type-body-md-font-size) /
+    var(--benquerer-type-body-md-line-height)
+    var(--benquerer-type-body-md-font-family);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--benquerer-space-3);
+}

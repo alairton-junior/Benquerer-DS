@@ -1,0 +1,97 @@
+.viewport {
+  position: fixed;
+  inset: auto var(--benquerer-space-4) var(--benquerer-space-4) auto;
+  z-index: 1002;
+  display: grid;
+  gap: var(--benquerer-space-2);
+  inline-size: min(360px, calc(100% - var(--benquerer-space-8)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--benquerer-space-3);
+  padding: var(--benquerer-space-3) var(--benquerer-space-3)
+    var(--benquerer-space-3) var(--benquerer-space-4);
+  border-radius: var(--benquerer-radius-lg);
+  background: var(--toast-background);
+  color: var(--toast-foreground);
+  font: var(--benquerer-type-body-sm-font-weight)
+    var(--benquerer-type-body-sm-font-size) /
+    var(--benquerer-type-body-sm-line-height)
+    var(--benquerer-type-body-sm-font-family);
+}
+
+.toast[data-variant='info'] {
+  --toast-background: var(--benquerer-color-feedback-info-background);
+  --toast-foreground: var(--benquerer-color-feedback-info-foreground);
+}
+
+.toast[data-variant='success'] {
+  --toast-background: var(--benquerer-color-feedback-success-background);
+  --toast-foreground: var(--benquerer-color-feedback-success-foreground);
+}
+
+.toast[data-variant='protection'] {
+  --toast-background: var(--benquerer-color-safety-shield-background);
+  --toast-foreground: var(--benquerer-color-safety-shield-foreground);
+}
+
+.toast[data-variant='error'] {
+  --toast-background: var(--benquerer-color-feedback-danger-background);
+  --toast-foreground: var(--benquerer-color-feedback-danger-foreground);
+}
+
+.message {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  flex: none;
+  inline-size: var(--benquerer-size-icon-md);
+  block-size: var(--benquerer-size-icon-md);
+}
+
+.action,
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-block-size: var(--benquerer-size-target-min);
+  min-inline-size: var(--benquerer-size-target-min);
+  margin-block: calc(-1 * var(--benquerer-space-3));
+  padding: 0;
+  border: 0;
+  border-radius: var(--benquerer-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.close {
+  margin-inline-end: calc(-1 * var(--benquerer-space-3));
+}
+
+.action {
+  font-weight: var(--benquerer-type-label-md-font-weight);
+  text-decoration: underline;
+}
+
+.action:focus-visible,
+.close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.toast[data-swipe='move'] {
+  transform: translate(
+    var(--radix-toast-swipe-move-x),
+    var(--radix-toast-swipe-move-y)
+  );
+}

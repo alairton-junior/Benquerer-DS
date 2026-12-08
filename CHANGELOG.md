@@ -1,0 +1,18 @@
+# Changelog
+
+## Em desenvolvimento
+
+## 0.1.0 — 2026-12-07
+
+Primeira versão local do Benquerer para aplicações React.
+
+### Adicionado
+
+- Fundações de cor, tipografia, espaçamento, grid, forma, movimento e elevação, com tokens em CSS e temas Claro e Escuro.
+- Button, Icon Button, Text, Logo, Avatar, Badge, Text Field, Text Area, Chip, Dialog e Toast.
+- Documentação e exemplos interativos no Storybook, com seletor de tema.
+- Distribuição em ESM com declarações TypeScript e entradas CSS para estilos, fundações e cores.
+
+### Alterado
+
+- O Button aceita `info`, `success`, `warning` e `danger`, nomes de tons usados no Figma. Os aliases `blue`, `green`, `amber` e `red` continuam disponíveis.

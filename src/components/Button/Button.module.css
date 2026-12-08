@@ -41,7 +41,8 @@
   );
 }
 
-[data-color='blue'].button {
+[data-color='blue'].button,
+[data-color='info'].button {
   --button-action-border: var(--benquerer-button-color-blue-border);
   --button-action-background: var(
     --benquerer-button-color-blue-solid-background-default
@@ -197,7 +198,8 @@
   );
 }
 
-[data-color='green'].button {
+[data-color='green'].button,
+[data-color='success'].button {
   --button-action-border: var(--benquerer-button-color-green-border);
   --button-action-background: var(
     --benquerer-button-color-green-solid-background-default
@@ -235,7 +237,8 @@
   );
 }
 
-[data-color='amber'].button {
+[data-color='amber'].button,
+[data-color='warning'].button {
   --button-action-border: var(--benquerer-button-color-amber-border);
   --button-action-background: var(
     --benquerer-button-color-amber-solid-background-default
@@ -273,7 +276,8 @@
   );
 }
 
-[data-color='red'].button {
+[data-color='red'].button,
+[data-color='danger'].button {
   --button-action-border: var(--benquerer-button-color-red-border);
   --button-action-background: var(
     --benquerer-button-color-red-solid-background-default

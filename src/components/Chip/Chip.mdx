@@ -1,0 +1,18 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Chip.stories';
+
+<Meta of={Stories} />
+
+# Chip
+
+Use `category` para exibir uma categoria, `filter` para alternar uma seleção e `removable` para remover um item. No filtro, use `pressed` e `onPressedChange` para controlar a seleção, ou `defaultPressed` para definir apenas o estado inicial. No chip removível, informe `removeLabel` e atualize a lista em `onRemove`. Se a ação remover o elemento focado, mova o foco para o próximo item ou controle relevante.
+
+[Referência no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS?node-id=472-13)
+
+## Examples
+
+<Canvas of={Stories.Category} />
+<Canvas of={Stories.Filter} />
+<Canvas of={Stories.Selected} />
+<Canvas of={Stories.Disabled} />
+<Canvas of={Stories.Removable} />

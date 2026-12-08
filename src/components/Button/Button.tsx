@@ -24,12 +24,16 @@ type ButtonVariants = VariantProps<typeof button>;
 
 export type ButtonColor =
   | 'primary'
+  | 'info'
   | 'blue'
   | 'neutral'
   | 'purple'
   | 'teal'
+  | 'success'
   | 'green'
+  | 'warning'
   | 'amber'
+  | 'danger'
   | 'red';
 
 export interface ButtonProps extends Omit<
