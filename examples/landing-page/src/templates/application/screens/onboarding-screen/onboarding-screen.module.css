@@ -99,10 +99,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .intro[data-opening] {
-    --opening-delay: 400ms;
-    --opening-entrance: 900ms;
-    --opening-hold: 2200ms;
-    --opening-exit: 600ms;
+    --opening-delay: 150ms;
+    --opening-entrance: 600ms;
+    --opening-hold: 850ms;
+    --opening-exit: 500ms;
     --opening-reveal: calc(
       var(--opening-delay) + var(--opening-entrance) + var(--opening-hold)
     );
