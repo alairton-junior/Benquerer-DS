@@ -6,62 +6,62 @@ interface InteractiveVideoActions {
   liked: boolean;
   saved: boolean;
   onLike: () => void;
-  onComment: MouseEventHandler<HTMLButtonElement>;
+  onComment?: MouseEventHandler<HTMLButtonElement>;
   onShare: () => void;
   onSave: () => void;
-  onOptions: MouseEventHandler<HTMLButtonElement>;
+  onOptions?: MouseEventHandler<HTMLButtonElement>;
 }
 
 export function VideoActions({
   className,
   actions,
+  size = 'md',
 }: {
   className: string;
-  actions?: InteractiveVideoActions;
+  actions: InteractiveVideoActions;
+  size?: 'sm' | 'md';
 }) {
-  const size = actions ? 'md' : 'sm';
-
   return (
-    <div className={className} inert={!actions}>
+    <div className={className}>
       <IconButton
         emphasis="onMedia"
         size={size}
         icon={<Heart fill="currentColor" />}
         aria-label="Curtir"
-        toggled={actions?.liked}
-        onClick={actions?.onLike}
+        toggled={actions.liked}
+        onClick={actions.onLike}
       />
       <IconButton
         emphasis="onMedia"
         size={size}
         icon={<MessageCircle />}
         aria-label="Comentários"
-        onClick={actions?.onComment}
+        inert={!actions.onComment}
+        onClick={actions.onComment}
       />
       <IconButton
         emphasis="onMedia"
         size={size}
         icon={<Share2 />}
         aria-label="Compartilhar"
-        onClick={actions?.onShare}
+        onClick={actions.onShare}
       />
-      {actions && (
-        <>
-          <IconButton
-            emphasis="onMedia"
-            icon={<Bookmark fill="currentColor" />}
-            aria-label="Salvar"
-            toggled={actions.saved}
-            onClick={actions.onSave}
-          />
-          <IconButton
-            emphasis="onMedia"
-            icon={<Ellipsis />}
-            aria-label="Opções do vídeo"
-            onClick={actions.onOptions}
-          />
-        </>
-      )}
+      <IconButton
+        emphasis="onMedia"
+        size={size}
+        icon={<Bookmark fill="currentColor" />}
+        aria-label="Salvar"
+        toggled={actions.saved}
+        onClick={actions.onSave}
+      />
+      <IconButton
+        emphasis="onMedia"
+        size={size}
+        icon={<Ellipsis />}
+        aria-label="Opções do vídeo"
+        inert={!actions.onOptions}
+        onClick={actions.onOptions}
+      />
     </div>
   );
 }

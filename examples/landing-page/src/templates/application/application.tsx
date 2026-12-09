@@ -1,8 +1,8 @@
 import { IconButton, Text, Toast, ToastProvider } from 'benquerer-ds';
 import { ArrowLeft, Moon, Sun } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { ApplicationNavigation } from './components/application-navigation/application-navigation';
-import type { Tab } from './components/application-navigation/application-navigation';
+import { ApplicationNavigation } from '../../components/application-navigation/application-navigation';
+import type { Tab } from '../../components/application-navigation/application-navigation';
 import { ApplicationDialogs } from './components/application-dialogs/application-dialogs';
 import type { Overlay } from './components/application-dialogs/application-dialogs';
 import { PostCards } from './components/post-cards/post-cards';

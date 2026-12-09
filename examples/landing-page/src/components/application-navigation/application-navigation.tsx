@@ -16,16 +16,20 @@ export function ApplicationNavigation({
   onSelect,
 }: {
   activeTab: Tab | 'onboarding';
-  onSelect: (tab: Tab) => void;
+  onSelect?: (tab: Tab) => void;
 }) {
   return (
-    <nav className={styles.nav} aria-label="Navegação da aplicação">
+    <nav
+      className={styles.nav}
+      aria-label="Navegação da aplicação"
+      inert={!onSelect}
+    >
       {navigation.map(([tab, label, Icon]) => (
         <TabItem
           key={tab}
           selected={activeTab === tab}
           icon={<Icon />}
-          onClick={() => onSelect(tab)}
+          onClick={onSelect && (() => onSelect(tab))}
         >
           {label}
         </TabItem>
