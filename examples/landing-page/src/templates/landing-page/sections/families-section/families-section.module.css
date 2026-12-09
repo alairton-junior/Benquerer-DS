@@ -1,0 +1,35 @@
+.familiesLayout {
+  display: grid;
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 72px);
+}
+
+.familiesLayout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 457px);
+}
+
+.familyAlerts {
+  gap: var(--benquerer-space-5);
+}
+
+.familyAlerts {
+  display: grid;
+}
+
+@media (min-width: 1200px) {
+  .familiesLayout {
+    min-block-size: 264px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .familiesLayout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .familiesLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

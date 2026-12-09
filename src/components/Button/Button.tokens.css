@@ -213,10 +213,10 @@
     --benquerer-color-text-primary
   );
   --benquerer-button-color-neutral-subtle-background-hover: var(
-    --benquerer-color-action-disabled-background
+    --benquerer-color-action-neutral-subtle-hover
   );
   --benquerer-button-color-neutral-subtle-background-pressed: var(
-    --benquerer-color-action-disabled-background
+    --benquerer-color-action-neutral-subtle-pressed
   );
   --benquerer-button-color-purple-subtle-background-default: var(
     --benquerer-color-action-button-purple-surface

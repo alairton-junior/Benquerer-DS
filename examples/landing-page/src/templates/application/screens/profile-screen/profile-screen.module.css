@@ -1,0 +1,51 @@
+.profile {
+  background: var(--benquerer-color-surface-canvas);
+}
+.profile {
+  display: grid;
+  gap: var(--benquerer-space-3);
+  padding: var(--benquerer-space-4);
+}
+.profile :is(h2, p) {
+  margin: 0;
+}
+.profileIntro {
+  display: grid;
+  justify-items: center;
+  gap: var(--benquerer-space-2);
+}
+.badges,
+.profileActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--benquerer-space-2);
+}
+.badges,
+.profileActions {
+  justify-content: center;
+}
+.profileNote {
+  display: flex;
+  gap: var(--benquerer-space-2);
+  align-items: center;
+}
+.profileNote > svg {
+  flex: none;
+  inline-size: var(--benquerer-size-icon-xs);
+}
+
+.profileGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--benquerer-space-2);
+}
+.profileGrid > * {
+  min-inline-size: 0;
+  aspect-ratio: 2 / 3;
+}
+.profileGrid > img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border-radius: var(--benquerer-shape-panel);
+}

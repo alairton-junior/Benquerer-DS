@@ -1,0 +1,58 @@
+.commentsScreen {
+  block-size: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.commentsScreen {
+  position: relative;
+  isolation: isolate;
+  background: var(--benquerer-color-media-background);
+}
+.commentBackdrop {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(64px, 20dvh, 172px);
+  object-fit: cover;
+}
+.commentsPanel {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(4rem, 1fr) auto;
+  gap: var(--benquerer-space-3);
+  min-block-size: calc(
+    100% - clamp(64px, 20dvh, 172px) + var(--benquerer-space-4)
+  );
+  box-sizing: border-box;
+  margin-block-start: calc(-1 * var(--benquerer-space-4));
+  padding: var(--benquerer-space-3) var(--benquerer-space-4)
+    var(--benquerer-space-4);
+  border-radius: var(--benquerer-radius-xl) var(--benquerer-radius-xl) 0 0;
+  background: var(--benquerer-color-surface-default);
+  position: relative;
+}
+.handle {
+  inline-size: var(--benquerer-dimension-36);
+  block-size: var(--benquerer-space-1);
+  border-radius: var(--benquerer-radius-full);
+  background: var(--benquerer-contrast-border);
+}
+.panelTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.panelTitle h1 {
+  margin: 0;
+}
+.commentList {
+  display: grid;
+  gap: var(--benquerer-space-2);
+  align-content: start;
+}
+.commentForm {
+  display: grid;
+  gap: var(--benquerer-space-2);
+}
+.commentForm button[type='submit'] {
+  justify-self: end;
+}

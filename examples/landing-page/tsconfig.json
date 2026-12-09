@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "noUncheckedSideEffectImports": true,
+    "paths": {
+      "benquerer-ds": ["../../src/index.ts"],
+      "benquerer-ds/styles.css": ["../../src/tokens/foundations.css"]
+    }
+  },
+  "include": ["src"]
+}

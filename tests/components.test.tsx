@@ -2,7 +2,9 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  AdLabel,
   Alert,
+  BottomSheet,
   BreakReminder,
   Button,
   Card,
@@ -10,8 +12,10 @@ import {
   Comment,
   Dialog,
   IconButton,
+  MenuItem,
   PrePostWarning,
   ProtectionConfirmation,
+  TabItem,
   TextArea,
   TextField,
   Toast,
@@ -40,6 +44,57 @@ describe('Componentes interativos', () => {
       'true',
     );
     expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('abre o Bottom Sheet por teclado e restaura o foco ao fechar com Escape', async () => {
+    const user = userEvent.setup();
+    const save = vi.fn();
+    render(
+      <BottomSheet
+        title="Opções do vídeo"
+        trigger={<Button>Mais opções</Button>}
+      >
+        <MenuItem onClick={save}>Salvar</MenuItem>
+      </BottomSheet>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Mais opções' });
+    await user.tab();
+    await user.keyboard('{Enter}');
+    const sheet = await screen.findByRole('dialog', {
+      name: 'Opções do vídeo',
+    });
+    const saveAction = within(sheet).getByRole('button', { name: 'Salvar' });
+    expect(saveAction).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(save).toHaveBeenCalledOnce();
+    await user.keyboard('{Escape}');
+    expect(sheet).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
+  it('anuncia a ação marcada sobre mídia e a página atual da navegação', () => {
+    render(
+      <>
+        <IconButton
+          emphasis="onMedia"
+          aria-label="Curtir vídeo"
+          toggled
+          icon={<svg />}
+        />
+        <TabItem href="/perfil" icon={<svg />} selected>
+          Perfil
+        </TabItem>
+        <AdLabel background="onMedia" />
+      </>,
+    );
+    expect(
+      screen.getByRole('button', { name: 'Curtir vídeo' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('link', { name: 'Perfil' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(screen.getByText('Publicidade')).toBeVisible();
   });
 
   it('nomeia e descreve os campos inválidos', () => {
@@ -249,6 +304,43 @@ describe('Segurança por design', () => {
       screen.getByRole('button', { name: 'Sair por agora' }),
     );
     expect(onLeave).toHaveBeenCalledOnce();
+  });
+
+  it('abre o diálogo Você viu 1 de 1, restaura o foco e respeita a escolha', async () => {
+    const user = userEvent.setup();
+    const onLeave = vi.fn();
+    const onContinue = vi.fn();
+    render(
+      <BreakReminder
+        presentation="dialog"
+        trigger={<Button>Ver resumo do bloco</Button>}
+        watched={1}
+        total={1}
+        onLeave={onLeave}
+        onContinue={onContinue}
+      />,
+    );
+    const trigger = screen.getByRole('button', { name: 'Ver resumo do bloco' });
+    await user.click(trigger);
+    const dialog = screen.getByRole('dialog', { name: 'Você viu 1 de 1' });
+    expect(within(dialog).getByRole('heading')).toHaveFocus();
+    expect(dialog).toHaveAccessibleDescription(
+      'Esses são os vídeos de hoje das contas que você segue.',
+    );
+    await user.keyboard('{Escape}');
+    expect(dialog).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    expect(onLeave).not.toHaveBeenCalled();
+    expect(onContinue).not.toHaveBeenCalled();
+
+    await user.click(trigger);
+    await user.click(
+      within(screen.getByRole('dialog')).getByRole('button', {
+        name: 'Ver mais vídeos',
+      }),
+    );
+    expect(onContinue).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('foca Editar no aviso e só publica com uma escolha explícita', async () => {

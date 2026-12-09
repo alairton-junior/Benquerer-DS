@@ -1,0 +1,32 @@
+.view {
+  block-size: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.simple {
+  display: grid;
+  gap: var(--benquerer-space-4);
+  padding: var(--benquerer-space-5);
+}
+.simple :is(h1, h2, p) {
+  margin: 0;
+}
+.simple > button {
+  justify-self: start;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: var(--benquerer-space-3);
+}
+.activity {
+  display: grid;
+  gap: var(--benquerer-space-2);
+  margin: 0;
+  padding-inline-start: var(--benquerer-space-5);
+}
+.profileTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--benquerer-space-2);
+}

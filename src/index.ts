@@ -55,3 +55,11 @@ export type {
   RecommendationReason,
   WhyAmISeeingThisProps,
 } from './components/Safety/WhyAmISeeingThis.js';
+export { BottomSheet } from './components/BottomSheet/BottomSheet.js';
+export type { BottomSheetProps } from './components/BottomSheet/BottomSheet.js';
+export { MenuItem } from './components/MenuItem/MenuItem.js';
+export type { MenuItemProps } from './components/MenuItem/MenuItem.js';
+export { TabItem } from './components/TabItem/TabItem.js';
+export type { TabItemProps } from './components/TabItem/TabItem.js';
+export { AdLabel } from './components/AdLabel/AdLabel.js';
+export type { AdLabelProps } from './components/AdLabel/AdLabel.js';

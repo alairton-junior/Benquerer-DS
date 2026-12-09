@@ -1,0 +1,144 @@
+.resourceList a:hover {
+  text-decoration: underline;
+}
+
+.creators {
+  padding-block: clamp(64px, 7vw, 96px);
+}
+
+.creatorsLayout {
+  display: grid;
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 72px);
+}
+
+.creatorsLayout {
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+}
+
+.people {
+  display: grid;
+}
+
+.resourceList {
+  display: grid;
+  gap: var(--benquerer-space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.resourceList a {
+  display: flex;
+  align-items: center;
+  gap: var(--benquerer-space-2);
+}
+
+.resourceList svg {
+  flex-shrink: 0;
+}
+
+.people {
+  gap: var(--page-grid-gap);
+}
+
+.people {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.person {
+  border: 1px solid var(--benquerer-color-border-default);
+}
+
+.person {
+  border-radius: var(--page-card-radius);
+}
+
+.person {
+  background: var(--benquerer-color-surface-canvas);
+}
+
+.person {
+  padding: var(--benquerer-space-8);
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--benquerer-space-3);
+  align-items: flex-start;
+}
+
+.person {
+  align-items: center;
+  text-align: center;
+  gap: var(--benquerer-space-4);
+}
+
+.portrait {
+  inline-size: min(100%, 144px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: clip;
+  background: var(--benquerer-color-feedback-info-background);
+}
+
+.portrait[data-role='warning'] {
+  background: var(--benquerer-color-safety-care-background);
+}
+
+.portrait img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.creatorsCoral,
+.creatorsBottom {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.creatorsCoral {
+  top: -132px;
+  right: 20px;
+  transform: rotate(44.66deg) skewX(38.57deg);
+}
+.creatorsBottom {
+  top: 143%;
+  left: -48px;
+  transform: rotate(-53.56deg) skewX(-45.23deg);
+}
+
+@media (min-width: 1200px) {
+  .creators {
+    min-block-size: 584px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .creatorsLayout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .person {
+    padding: var(--benquerer-space-6);
+  }
+}
+
+@media (max-width: 820px) {
+  .creatorsLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .people {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .creatorsCoral {
+    opacity: 0.35;
+    right: -120px;
+  }
+}

@@ -156,7 +156,11 @@ const recipes = [
     groups: ['Forma e elevação / Raios', 'Forma e elevação / Sombras'],
     extras: elevationExtras,
   },
-  { path: 'semantic/contrast.css', groups: ['Componente / Contraste'] },
+  {
+    path: 'semantic/contrast.css',
+    groups: ['Componente / Contraste'],
+    selectors: { Base: ':where(:root, [data-benquerer-theme])' },
+  },
   { path: 'semantic/density.css', groups: ['Componente / Dimensão'] },
   { path: 'semantic/shape.css', groups: ['Componente / Raios'] },
   {

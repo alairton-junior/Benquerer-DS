@@ -1,0 +1,79 @@
+.portal {
+  display: contents;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: color-mix(
+    in srgb,
+    var(--benquerer-color-media-overlay) 60%,
+    transparent
+  );
+}
+
+.sheet {
+  position: fixed;
+  z-index: 1001;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  inline-size: min(
+    100%,
+    var(
+      --benquerer-bottom-sheet-max-inline-size,
+      var(--benquerer-size-container-sm)
+    )
+  );
+  max-block-size: calc(100dvh - var(--benquerer-space-4));
+  margin-inline: auto;
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-default);
+  border-radius: var(--benquerer-radius-xl) var(--benquerer-radius-xl) 0 0;
+  background: var(--benquerer-color-surface-default);
+  color: var(--benquerer-color-text-primary);
+  box-shadow: var(--benquerer-shadow-lg);
+}
+
+.handle {
+  flex: none;
+  align-self: center;
+  inline-size: calc(
+    var(--benquerer-size-control-sm) + var(--benquerer-space-1)
+  );
+  block-size: var(--benquerer-space-1);
+  margin-block: var(--benquerer-space-3);
+  border-radius: var(--benquerer-radius-full);
+  background: var(--benquerer-contrast-border);
+}
+
+.title,
+.description {
+  margin: 0;
+  padding-inline: var(--benquerer-space-5);
+}
+.title {
+  padding-block-end: var(--benquerer-space-2);
+  font-family: var(--benquerer-type-title-md-font-family);
+  font-size: var(--benquerer-type-title-md-font-size);
+  font-weight: var(--benquerer-type-title-md-font-weight);
+  line-height: var(--benquerer-type-title-md-line-height);
+}
+.description {
+  color: var(--benquerer-color-text-secondary);
+  font-family: var(--benquerer-type-body-sm-font-family);
+  font-size: var(--benquerer-type-body-sm-font-size);
+  line-height: var(--benquerer-type-body-sm-line-height);
+}
+.body {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.footer {
+  display: flex;
+  justify-content: center;
+  padding: var(--benquerer-space-3) var(--benquerer-space-4)
+    max(var(--benquerer-space-4), env(safe-area-inset-bottom));
+}

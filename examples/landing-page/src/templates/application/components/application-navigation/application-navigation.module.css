@@ -1,0 +1,19 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--benquerer-color-surface-default);
+  padding-inline: var(--benquerer-space-2);
+}
+
+.nav {
+  justify-content: space-around;
+  padding-block: var(--benquerer-space-1)
+    max(var(--benquerer-space-1), env(safe-area-inset-bottom));
+  border-block-start: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-default);
+}
+.nav > * {
+  flex: 1;
+  max-inline-size: var(--benquerer-dimension-64);
+}

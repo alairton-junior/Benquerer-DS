@@ -1,0 +1,70 @@
+.closing {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--benquerer-color-brand-primary);
+  color: var(--benquerer-color-brand-on-primary);
+  --benquerer-color-focus-ring: var(--benquerer-orange-200);
+  --benquerer-contrast-focus: var(--benquerer-orange-200);
+}
+
+.closingCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.closing {
+  min-block-size: 420px;
+  display: grid;
+  place-items: center;
+  padding-block: var(--benquerer-space-20);
+}
+
+.closingCopy {
+  align-items: center;
+  text-align: center;
+  gap: var(--benquerer-space-5);
+}
+
+.closingCopy > p {
+  max-inline-size: 690px;
+}
+
+.closingOrange,
+.closingAqua,
+.closingPurple {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.closingOrange {
+  top: -66px;
+  right: 27%;
+  transform: rotate(-30deg);
+}
+.closingAqua {
+  bottom: -44px;
+  right: -87px;
+  transform: rotate(12deg);
+}
+.closingPurple {
+  top: -172px;
+  left: -77px;
+  transform: rotate(-20deg);
+}
+
+@media (max-width: 820px) {
+  .closingAqua {
+    right: -240px;
+  }
+  .closingPurple {
+    left: -240px;
+  }
+}
+
+@media (max-width: 450px) {
+  .closing {
+    min-block-size: 360px;
+  }
+}

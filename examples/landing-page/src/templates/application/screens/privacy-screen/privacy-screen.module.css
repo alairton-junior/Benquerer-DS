@@ -1,0 +1,40 @@
+.privacy {
+  background: var(--benquerer-color-surface-canvas);
+}
+
+.preferenceGroup {
+  display: grid;
+  gap: var(--benquerer-space-3);
+  padding: var(--benquerer-space-4);
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-default);
+  border-radius: var(--benquerer-shape-panel);
+  background: var(--benquerer-color-surface-default);
+}
+.preferenceGroup > h2 {
+  text-transform: uppercase;
+}
+.preference {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--benquerer-space-3);
+}
+.preference > div {
+  min-inline-size: 0;
+}
+.preference :is(h3, p),
+.preferenceChoice > h3 {
+  margin: 0;
+}
+.preferenceChoice {
+  display: grid;
+  gap: var(--benquerer-space-2);
+}
+
+.privacy .preferencesForm {
+  padding: var(--benquerer-space-4);
+}
+.privacy .preferencesForm > span {
+  justify-self: start;
+}

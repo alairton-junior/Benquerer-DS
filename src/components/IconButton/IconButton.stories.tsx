@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { userEvent } from 'storybook/test';
+import { useState } from 'react';
 import { Heart } from 'lucide-react';
 import { IconButton } from './IconButton';
 
-const variants = ['primary', 'secondary', 'tertiary'] as const;
+const variants = ['primary', 'secondary', 'tertiary', 'onMedia'] as const;
 const sizes = ['sm', 'md', 'lg'] as const;
 
 const meta = {
@@ -48,6 +49,10 @@ export const VariantsAndSizes: Story = {
             flexWrap: 'wrap',
             justifyContent: 'center',
             alignItems: 'center',
+            background:
+              variant === 'onMedia'
+                ? 'var(--benquerer-color-media-background)'
+                : undefined,
           }}
         >
           {sizes.map((size) => (
@@ -60,3 +65,33 @@ export const VariantsAndSizes: Story = {
 };
 
 export const Disabled: Story = { args: { disabled: true } };
+
+export const OnMedia: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use sobre vídeo ou imagem. A ação mantém a área de toque quando alterna entre desmarcada e marcada.',
+      },
+    },
+  },
+  render: function MediaToggle() {
+    const [toggled, setToggled] = useState(false);
+    return (
+      <div
+        style={{
+          background: 'var(--benquerer-color-media-background)',
+          padding: 'var(--benquerer-space-4)',
+        }}
+      >
+        <IconButton
+          emphasis="onMedia"
+          aria-label="Curtir vídeo"
+          icon={<Heart fill={toggled ? 'currentColor' : 'none'} />}
+          toggled={toggled}
+          onClick={() => setToggled(!toggled)}
+        />
+      </div>
+    );
+  },
+};

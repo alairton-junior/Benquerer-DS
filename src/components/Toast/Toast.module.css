@@ -1,6 +1,9 @@
 .viewport {
-  position: fixed;
-  inset: auto var(--benquerer-space-4) var(--benquerer-space-4) auto;
+  position: var(--benquerer-toast-viewport-position, fixed);
+  inset: var(
+    --benquerer-toast-viewport-inset,
+    auto var(--benquerer-space-4) var(--benquerer-space-4) auto
+  );
   z-index: 1002;
   display: grid;
   gap: var(--benquerer-space-2);
@@ -8,9 +11,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  pointer-events: none;
 }
 
 .toast {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: var(--benquerer-space-3);

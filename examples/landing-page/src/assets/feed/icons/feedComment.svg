@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Alvo do &#195;&#173;cone">
+<circle id="Fundo" opacity="0" cx="24" cy="24" r="24" fill="#071C2C"/>
+<g id="&#195;&#141;cone" filter="url(#filter0_d_0_905)">
+<path id="Vector" d="M13.6003 30.4272C13.7004 29.9726 13.6622 29.4984 13.4907 29.0657C12.2969 26.5888 12.0163 23.7699 12.6984 21.1062C13.3805 18.4426 14.9814 16.1055 17.2187 14.5072C19.456 12.9089 22.1859 12.1522 24.9268 12.3705C27.6677 12.5889 30.2433 13.7682 32.1994 15.7006C34.1555 17.6329 35.3662 20.194 35.618 22.932C35.8698 25.67 35.1465 28.4089 33.5756 30.6656C32.0048 32.9223 29.6874 34.5516 27.0323 35.2662C24.3773 35.9807 21.5551 35.7346 19.0638 34.5712C18.6549 34.4159 18.2107 34.3787 17.7817 34.4638L13.7998 35.6282C13.6078 35.6791 13.4058 35.6802 13.2132 35.6313C13.0206 35.5823 12.8437 35.485 12.6993 35.3485C12.5548 35.212 12.4477 35.0409 12.3879 34.8513C12.3281 34.6618 12.3178 34.4602 12.3578 34.2655L13.6003 30.4272Z" fill="white" stroke-width="2.33333" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_905" x="6.57143" y="7.42857" width="34.8571" height="34.8571" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.857143"/>
+<feGaussianBlur stdDeviation="1.71429"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.01 0 0 0 0 0.05 0 0 0 0 0.1 0 0 0 0.45 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_905"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_905" result="shape"/>
+</filter>
+</defs>
+</svg>

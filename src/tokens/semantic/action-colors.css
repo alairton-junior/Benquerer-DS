@@ -51,10 +51,10 @@
     --benquerer-color-surface-subtle
   );
   --benquerer-color-action-neutral-background-subtle-hover: var(
-    --benquerer-color-action-disabled-background
+    --benquerer-color-action-neutral-subtle-hover
   );
   --benquerer-color-action-neutral-background-subtle-pressed: var(
-    --benquerer-color-action-disabled-background
+    --benquerer-color-action-neutral-subtle-pressed
   );
   --benquerer-color-action-neutral-background-plain-hover: var(
     --benquerer-color-surface-subtle

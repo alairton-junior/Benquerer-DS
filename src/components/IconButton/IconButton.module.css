@@ -99,3 +99,48 @@
 .tertiary {
   --icon-button-background: transparent;
 }
+
+.onMedia {
+  --icon-button-foreground: var(--benquerer-color-media-foreground);
+  --icon-button-hover: transparent;
+  --icon-button-pressed: transparent;
+  border-radius: var(--benquerer-radius-full);
+  padding: var(--benquerer-space-half);
+}
+
+.onMedia .icon {
+  inline-size: calc(var(--icon-button-icon) + var(--benquerer-space-2));
+  block-size: calc(var(--icon-button-icon) + var(--benquerer-space-2));
+  filter: drop-shadow(0 1px 2px var(--benquerer-color-media-overlay));
+  transition: scale var(--benquerer-motion-duration-fast)
+    var(--benquerer-motion-easing-standard);
+}
+
+.onMedia[aria-pressed='true'] .surface {
+  color: var(--benquerer-color-media-like);
+}
+
+.onMedia:enabled:not([aria-disabled='true']):active .icon {
+  scale: var(--benquerer-motion-scale-press);
+}
+
+.onMedia:focus-visible {
+  outline-color: var(--benquerer-color-media-foreground);
+  box-shadow: 0 0 0 var(--benquerer-space-1)
+    var(--benquerer-color-media-overlay);
+}
+
+.onMedia:disabled .surface,
+.onMedia[aria-disabled='true'] .surface {
+  background: transparent;
+  color: var(--benquerer-color-media-foreground-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onMedia .icon {
+    transition: none;
+  }
+  .onMedia:enabled:not([aria-disabled='true']):active .icon {
+    scale: none;
+  }
+}

@@ -2,6 +2,19 @@
 
 ## Em desenvolvimento
 
+### Adicionado
+
+- Ad Label, Bottom Sheet, Menu Item e Tab Item, com exemplos no Storybook.
+- Icon Button com `emphasis="onMedia"` e estado controlado por `toggled`.
+- Bottom sheet opcional em Protection Confirmation e Pre-post Warning com `presentation="sheet"`.
+- Break Reminder com `presentation="dialog"`, usado no fim do bloco dos feeds da demonstração.
+- Aplicação de exemplo responsiva com os fluxos do protótipo navegável do Figma.
+
+### Corrigido
+
+- Aliases de interação de Button Surface e Soft em ambos os temas. Os tokens de contraste acompanham o tema do contêiner.
+- Adicionados cinco tokens semânticos de mídia e dois estados sutis neutros à fonte de Foundations.
+
 ## 0.2.0 — 2026-12-09
 
 ### Adicionado

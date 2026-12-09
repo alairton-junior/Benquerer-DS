@@ -1,0 +1,78 @@
+:global(body):has(.page) {
+  margin: 0;
+}
+
+.page {
+  --app-width: 30rem;
+  --benquerer-bottom-sheet-max-inline-size: var(--app-width);
+  --benquerer-toast-viewport-position: absolute;
+  --benquerer-toast-viewport-inset: auto var(--benquerer-space-3)
+    var(--benquerer-space-3) auto;
+  min-block-size: 100dvh;
+  display: grid;
+  place-items: center;
+  background: var(--benquerer-color-surface-subtle);
+  color: var(--benquerer-color-text-primary);
+  font-family: var(--benquerer-type-body-md-font-family);
+}
+
+.shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: min(100%, var(--app-width));
+  block-size: 100dvh;
+  max-block-size: 56rem;
+  overflow: hidden;
+  background: var(--benquerer-color-surface-default);
+}
+
+.utility {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--benquerer-color-surface-default);
+  padding-inline: var(--benquerer-space-2);
+}
+
+.utility {
+  border-block-end: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-default);
+}
+.landingLink {
+  display: flex;
+  align-items: center;
+  gap: var(--benquerer-space-1);
+  min-block-size: var(--benquerer-size-target-min);
+  padding-inline: var(--benquerer-space-2);
+  color: var(--benquerer-color-link-default);
+  font-weight: var(--benquerer-type-label-md-font-weight);
+  text-decoration: none;
+}
+.landingLink svg {
+  inline-size: var(--benquerer-size-icon-sm);
+}
+.landingLink:focus-visible {
+  outline: var(--benquerer-space-half) solid currentColor;
+  outline-offset: var(--benquerer-space-half);
+}
+
+.main {
+  position: relative;
+  min-block-size: 0;
+}
+.feedSlot {
+  block-size: 100%;
+}
+
+@media (min-width: 36rem) and (min-height: 45rem) {
+  .page {
+    padding: var(--benquerer-space-5) 0;
+    min-block-size: calc(100dvh - var(--benquerer-space-5) * 2);
+  }
+  .shell {
+    block-size: min(56rem, calc(100dvh - var(--benquerer-space-5) * 2));
+    border-radius: var(--benquerer-radius-xl);
+    box-shadow: var(--benquerer-shadow-lg);
+  }
+}

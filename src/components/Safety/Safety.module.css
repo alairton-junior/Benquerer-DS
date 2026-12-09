@@ -94,13 +94,23 @@
   justify-content: space-between;
 }
 
-.breakReminder {
+.breakReminder,
+.breakContent {
   display: grid;
   gap: var(--benquerer-space-3);
+}
+
+.breakReminder {
   box-sizing: border-box;
   inline-size: min(100%, 360px);
   padding: var(--benquerer-space-6);
   border-radius: var(--benquerer-radius-xl);
+  color: var(--benquerer-color-safety-care-foreground);
+  background: var(--benquerer-color-safety-care-background);
+}
+
+.breakDialog {
+  padding: var(--benquerer-space-6);
   color: var(--benquerer-color-safety-care-foreground);
   background: var(--benquerer-color-safety-care-background);
 }

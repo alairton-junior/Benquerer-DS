@@ -1,0 +1,62 @@
+# Landing page e aplicação do Benquerer
+
+[Landing page](https://benquerer-landing.vercel.app) · [Testar a aplicação](https://benquerer-landing.vercel.app/aplicacao.html) · [Storybook](https://benquerer-storybook.vercel.app)
+
+O exemplo em React e TypeScript usa a versão local do design system. A landing page mantém a prévia do feed por rolagem. O botão **Testar a aplicação** abre a demonstração interativa em `aplicacao.html`. [Landing page no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Benquerer-DS?node-id=648-2) · [Protótipo navegável no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Benquerer-DS?node-id=645-2)
+
+## Rodar localmente
+
+Com Node.js 24 ou superior, execute os comandos na raiz do repositório.
+
+```bash
+npm ci
+npm --prefix examples/landing-page ci
+npm --prefix examples/landing-page run dev
+```
+
+Para gerar as duas páginas em `examples/landing-page/dist/`, execute `npm --prefix examples/landing-page run build`.
+
+O tema padrão é claro, inclusive quando o sistema usa o modo escuro. A escolha feita no botão do cabeçalho fica salva no navegador. Use `?theme=light` ou `?theme=dark` para abrir uma página em um tema específico.
+
+## Estrutura do código
+
+```text
+src/
+├── templates/
+│   ├── landing-page/
+│   │   ├── components/
+│   │   └── sections/
+│   └── application/
+│       ├── components/
+│       └── screens/
+├── components/
+├── assets/
+│   ├── landing-page/
+│   ├── application/
+│   └── feed/
+├── data/
+├── config/
+└── hooks/
+```
+
+Cada template compõe a página. Seções e telas concentram sua interface, estilos locais e conteúdo específico. Os componentes e dados usados pelas duas páginas ficam em `components/` e `data/`.
+
+## Mídia e estado da demonstração
+
+As duas publicações do feed são de Isabelle Rimbold. O avatar usa um quadro do MP4 de amigurumi. Os vídeos ficam em [src/assets/feed/videos](src/assets/feed/videos).
+
+Na aplicação, o vídeo visível começa sem som e pausa ao sair de vista ou quando um diálogo abre. Na prévia da landing page, a pessoa rola entre os quadros estáticos dos próprios vídeos. As abas do app usam dados de exemplo. Comentários, salvamentos, denúncias, rascunhos e controles de privacidade ficam na sessão local.
+
+## Destinos dos links
+
+Configure os links oficiais em `examples/landing-page/.env.local`.
+
+```dotenv
+VITE_DOWNLOAD_URL=
+VITE_FAMILY_GUIDE_URL=
+VITE_PRIVACY_URL=
+VITE_HELP_URL=
+VITE_ACCESSIBILITY_URL=
+```
+
+Reinicie o Vite após alterar as variáveis. Quando o link de download ou do guia estiver vazio, o botão informa que o destino está indisponível.

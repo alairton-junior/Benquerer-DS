@@ -1,0 +1,27 @@
+.screenHeader {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--benquerer-space-2);
+  min-block-size: var(--benquerer-size-control-xl);
+  padding-inline: var(--benquerer-space-2);
+  border-block-end: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-default);
+  background: var(--benquerer-color-surface-default);
+  text-align: center;
+}
+.screenHeader h1 {
+  grid-column: 2;
+  margin: 0;
+}
+.back {
+  grid-column: 1;
+  grid-row: 1;
+}
+.screenAction {
+  grid-column: 3;
+  grid-row: 1;
+}

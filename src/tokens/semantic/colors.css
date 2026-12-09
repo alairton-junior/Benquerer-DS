@@ -114,6 +114,13 @@
   --benquerer-color-safety-sensitive-overlay: var(--benquerer-navy-950);
   --benquerer-color-safety-sensitive-foreground: var(--benquerer-neutral-0);
   --benquerer-color-action-solid-label: var(--benquerer-neutral-0);
+  --benquerer-color-action-neutral-subtle-hover: var(--benquerer-neutral-100);
+  --benquerer-color-action-neutral-subtle-pressed: var(--benquerer-neutral-200);
+  --benquerer-color-media-background: var(--benquerer-navy-900);
+  --benquerer-color-media-foreground: var(--benquerer-neutral-0);
+  --benquerer-color-media-foreground-muted: var(--benquerer-neutral-300);
+  --benquerer-color-media-overlay: var(--benquerer-navy-950);
+  --benquerer-color-media-like: var(--benquerer-red-400);
   --benquerer-color-experience-explore-background: var(
     --benquerer-color-experience-participate-background
   );
@@ -182,8 +189,8 @@
   --benquerer-color-action-blue-pressed: var(--benquerer-navy-100);
   --benquerer-color-action-blue-label: var(--benquerer-navy-950);
   --benquerer-color-action-blue-surface: var(--benquerer-navy-950);
-  --benquerer-color-action-blue-subtle-hover: var(--benquerer-navy-950);
-  --benquerer-color-action-blue-subtle-pressed: var(--benquerer-navy-900);
+  --benquerer-color-action-blue-subtle-hover: var(--benquerer-navy-800);
+  --benquerer-color-action-blue-subtle-pressed: var(--benquerer-navy-700);
   --benquerer-color-action-blue-foreground: var(--benquerer-navy-200);
   --benquerer-color-action-primary-surface: var(
     --benquerer-color-action-blue-surface
@@ -234,6 +241,13 @@
   --benquerer-color-safety-sensitive-overlay: var(--benquerer-neutral-950);
   --benquerer-color-safety-sensitive-foreground: var(--benquerer-navy-50);
   --benquerer-color-action-solid-label: var(--benquerer-neutral-0);
+  --benquerer-color-action-neutral-subtle-hover: var(--benquerer-navy-800);
+  --benquerer-color-action-neutral-subtle-pressed: var(--benquerer-navy-700);
+  --benquerer-color-media-background: var(--benquerer-navy-950);
+  --benquerer-color-media-foreground: var(--benquerer-neutral-0);
+  --benquerer-color-media-foreground-muted: var(--benquerer-neutral-300);
+  --benquerer-color-media-overlay: var(--benquerer-navy-950);
+  --benquerer-color-media-like: var(--benquerer-red-400);
   --benquerer-color-experience-explore-background: var(
     --benquerer-color-experience-participate-background
   );

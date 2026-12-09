@@ -9,6 +9,7 @@ const iconButton = cva(styles.button, {
       primary: styles.primary,
       secondary: styles.secondary,
       tertiary: styles.tertiary,
+      onMedia: styles.onMedia,
     },
     size: { sm: styles.small, md: styles.medium, lg: styles.large },
   },
@@ -25,6 +26,7 @@ export interface IconButtonProps extends Omit<
   emphasis?: NonNullable<Variants['variant']>;
   /** @deprecated Use emphasis. */
   variant?: NonNullable<Variants['variant']>;
+  toggled?: boolean;
   size?: NonNullable<Variants['size']>;
 }
 
@@ -33,6 +35,8 @@ export function IconButton({
   variant,
   emphasis = variant ?? 'primary',
   size = 'md',
+  toggled,
+  'aria-pressed': ariaPressed,
   type = 'button',
   className,
   'aria-disabled': ariaDisabled,
@@ -53,6 +57,7 @@ export function IconButton({
       {...props}
       type={type}
       aria-disabled={ariaDisabled}
+      aria-pressed={toggled ?? ariaPressed}
       onClick={handleClick}
       className={iconButton({ variant: emphasis, size, className })}
       data-benquerer-component="icon-button"

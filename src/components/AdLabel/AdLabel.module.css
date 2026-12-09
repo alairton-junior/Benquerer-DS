@@ -1,0 +1,50 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: var(--benquerer-space-1);
+  inline-size: max-content;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding: var(--benquerer-space-1) var(--benquerer-space-2);
+  border-radius: calc(
+    var(--benquerer-shape-mark) + var(--benquerer-space-half)
+  );
+}
+
+.light {
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-strong);
+  color: var(--benquerer-color-text-primary);
+  background: var(--benquerer-color-surface-default);
+}
+
+.onMedia {
+  color: var(--benquerer-color-safety-sensitive-foreground);
+  background: color-mix(
+    in srgb,
+    var(--benquerer-color-media-overlay) 85%,
+    transparent
+  );
+}
+
+.icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: calc(
+    var(--benquerer-size-icon-xs) + var(--benquerer-space-half)
+  );
+  block-size: calc(var(--benquerer-size-icon-xs) + var(--benquerer-space-half));
+}
+.icon > :is(svg, img) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.megaphone {
+  inline-size: 100%;
+  block-size: 100%;
+  background: currentColor;
+  mask: url('./megaphone.svg') center / contain no-repeat;
+}

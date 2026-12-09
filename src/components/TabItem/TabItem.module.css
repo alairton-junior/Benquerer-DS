@@ -1,0 +1,71 @@
+.item {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--benquerer-space-half);
+  box-sizing: border-box;
+  inline-size: var(--benquerer-dimension-64);
+  max-inline-size: 100%;
+  min-block-size: calc(
+    var(--benquerer-size-control-lg) + var(--benquerer-space-1)
+  );
+  padding: var(--benquerer-space-1) 0;
+  border: 0;
+  border-radius: var(--benquerer-shape-panel);
+  background: transparent;
+  color: var(--benquerer-color-text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.label {
+  --benquerer-type-label-sm-font-weight: var(--benquerer-type-weight-400);
+}
+.selected {
+  color: var(--benquerer-color-text-primary);
+}
+.selected .label {
+  --benquerer-type-label-sm-font-weight: var(--benquerer-type-weight-600);
+}
+
+.selected::after {
+  position: absolute;
+  inset-block-end: var(--benquerer-space-1);
+  inline-size: var(--benquerer-size-icon-sm);
+  block-size: 3px;
+  border-radius: var(--benquerer-radius-full);
+  background: var(--benquerer-color-brand-secondary);
+  content: '';
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  inline-size: calc(
+    var(--benquerer-size-icon-md) + var(--benquerer-space-half)
+  );
+  block-size: calc(var(--benquerer-size-icon-md) + var(--benquerer-space-half));
+}
+
+.icon > :is(svg, img) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+@media (hover: hover) {
+  .item:not(:disabled):hover {
+    background: var(--benquerer-color-surface-subtle);
+  }
+}
+.item:not(:disabled):active {
+  background: var(--benquerer-color-accent-background);
+}
+.item:focus-visible {
+  outline: var(--benquerer-space-half) solid var(--benquerer-contrast-focus);
+  outline-offset: calc(-1 * var(--benquerer-space-half));
+}
+.item:disabled {
+  color: var(--benquerer-color-action-disabled-label);
+  cursor: default;
+}

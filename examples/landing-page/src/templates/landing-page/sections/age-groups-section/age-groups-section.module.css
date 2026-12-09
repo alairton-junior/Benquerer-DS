@@ -1,0 +1,68 @@
+.ageRange {
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+
+.ageCard {
+  border-radius: var(--page-card-radius);
+}
+
+.ageCard {
+  padding: var(--benquerer-space-8);
+}
+
+.ageCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--benquerer-space-3);
+  align-items: flex-start;
+}
+
+.ageCard[data-tone='info'] {
+  background: var(--benquerer-color-feedback-info-background);
+  color: var(--benquerer-color-feedback-info-foreground);
+}
+
+.ageCard[data-tone='shield'] {
+  background: var(--benquerer-color-safety-shield-background);
+  color: var(--benquerer-color-safety-shield-foreground);
+}
+
+.ageCard[data-tone='protected'] {
+  background: var(--benquerer-color-safety-protected-background);
+  color: var(--benquerer-color-safety-protected-foreground);
+}
+
+.ageGreen,
+.ageOrange {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.ageGreen {
+  top: 0;
+  left: -84px;
+  transform: skewX(-33.36deg);
+}
+.ageOrange {
+  bottom: -88px;
+  right: -154px;
+}
+
+@media (min-width: 1200px) {
+  .ageCard {
+    min-block-size: 264px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .ageCard {
+    padding: var(--benquerer-space-6);
+  }
+}
+
+@media (max-width: 450px) {
+  .ageOrange {
+    right: -225px;
+  }
+}

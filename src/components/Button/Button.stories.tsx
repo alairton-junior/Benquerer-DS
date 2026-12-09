@@ -233,3 +233,15 @@ function SubmissionExample() {
 export const Submission: Story = {
   render: () => <SubmissionExample />,
 };
+
+export const NeutralSurface: Story = {
+  args: { variant: 'surface', color: 'neutral', children: 'Baixar o app' },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Variante usada na landing page nos temas claro e escuro. A borda identifica Surface e o fundo reage a hover e pressionamento.',
+      },
+    },
+  },
+};

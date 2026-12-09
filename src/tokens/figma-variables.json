@@ -2324,7 +2324,7 @@
               "alias": "var(--blue-100)"
             },
             "Escuro": {
-              "alias": "var(--blue-950)"
+              "alias": "var(--blue-800)"
             }
           }
         },
@@ -2337,7 +2337,7 @@
               "alias": "var(--blue-200)"
             },
             "Escuro": {
-              "alias": "var(--blue-900)"
+              "alias": "var(--blue-700)"
             }
           }
         },
@@ -2832,6 +2832,97 @@
             },
             "Escuro": {
               "alias": "var(--neutral-0)"
+            }
+          }
+        },
+        {
+          "name": "action/neutral/subtle-hover",
+          "type": "COLOR",
+          "codeSyntax": "var(--color-action-neutral-subtle-hover)",
+          "values": {
+            "Claro": {
+              "alias": "var(--neutral-100)"
+            },
+            "Escuro": {
+              "alias": "var(--blue-800)"
+            }
+          }
+        },
+        {
+          "name": "action/neutral/subtle-pressed",
+          "type": "COLOR",
+          "codeSyntax": "var(--color-action-neutral-subtle-pressed)",
+          "values": {
+            "Claro": {
+              "alias": "var(--neutral-200)"
+            },
+            "Escuro": {
+              "alias": "var(--blue-700)"
+            }
+          }
+        },
+        {
+          "name": "media/background",
+          "type": "COLOR",
+          "codeSyntax": "var(--color-media-background)",
+          "values": {
+            "Claro": {
+              "alias": "var(--blue-900)"
+            },
+            "Escuro": {
+              "alias": "var(--blue-950)"
+            }
+          }
+        },
+        {
+          "name": "media/foreground",
+          "type": "COLOR",
+          "codeSyntax": "var(--color-media-foreground)",
+          "values": {
+            "Claro": {
+              "alias": "var(--neutral-0)"
+            },
+            "Escuro": {
+              "alias": "var(--neutral-0)"
+            }
+          }
+        },
+        {
+          "name": "media/foreground-muted",
+          "type": "COLOR",
+          "codeSyntax": "var(--color-media-foreground-muted)",
+          "values": {
+            "Claro": {
+              "alias": "var(--neutral-300)"
+            },
+            "Escuro": {
+              "alias": "var(--neutral-300)"
+            }
+          }
+        },
+        {
+          "name": "media/overlay",
+          "type": "COLOR",
+          "codeSyntax": "var(--color-media-overlay)",
+          "values": {
+            "Claro": {
+              "alias": "var(--blue-950)"
+            },
+            "Escuro": {
+              "alias": "var(--blue-950)"
+            }
+          }
+        },
+        {
+          "name": "media/like",
+          "type": "COLOR",
+          "codeSyntax": "var(--color-media-like)",
+          "values": {
+            "Claro": {
+              "alias": "var(--red-400)"
+            },
+            "Escuro": {
+              "alias": "var(--red-400)"
             }
           }
         }

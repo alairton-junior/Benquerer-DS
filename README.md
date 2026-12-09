@@ -2,7 +2,7 @@
 
 Benquerer é um design system para aplicações web React, com foco em reutilização, personalização, acessibilidade e Safety by Design. O catálogo organiza as fundações em **Tokens**, os componentes de base em **Components** e os padrões de segurança em **Safety**.
 
-[Storybook](https://benquerer-storybook.vercel.app) · [Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS) · [Correspondência de propriedades](docs/figma-parity.md)
+[Landing page](https://benquerer-landing.vercel.app) · [Storybook](https://benquerer-storybook.vercel.app) · [Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS) · [Correspondência de propriedades](docs/figma-parity.md)
 
 ## Desenvolvimento local
 
@@ -33,6 +33,10 @@ O Figma organiza o Benquerer em fundamentos, segurança por design, componentes 
 - `vite.config.ts` configura o Vite em Library Mode. O Vite já processa arquivos `*.module.css`, e propriedades customizadas usam a sintaxe nativa de CSS.
 - `tsconfig.json` checa a biblioteca e a configuração. `tsconfig.build.json` emite os tipos da biblioteca, excluindo as stories.
 - `dist/` contém o JavaScript, as declarações e as folhas de estilo geradas.
+
+## Landing page e aplicação de exemplo
+
+O [app de exemplo](examples/landing-page/README.md) usa a versão local do Benquerer para implementar a landing page e o protótipo navegável do Figma. Use **Testar a aplicação** na landing page para abrir a demonstração responsiva.
 
 ## Componentes
 

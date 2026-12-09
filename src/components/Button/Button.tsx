@@ -85,6 +85,7 @@ export function Button({
       aria-busy={loading || props['aria-busy']}
       className={button({ variant, size, className })}
       data-benquerer-component="button"
+      data-variant={variant}
       data-color={color}
       data-loading={loading || undefined}
       onClick={handleClick}

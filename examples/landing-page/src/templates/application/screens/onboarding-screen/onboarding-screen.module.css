@@ -1,0 +1,94 @@
+.intro {
+  block-size: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+}
+.introCopy {
+  display: grid;
+  gap: var(--benquerer-space-3);
+  overflow-wrap: anywhere;
+}
+.introCopy :is(h1, p) {
+  margin: 0;
+}
+.introActions,
+.introSteps {
+  display: flex;
+  align-items: center;
+  gap: var(--benquerer-space-2);
+}
+.introActions {
+  justify-content: flex-end;
+}
+.introSteps > span {
+  inline-size: var(--benquerer-space-2);
+  block-size: var(--benquerer-space-2);
+  border-radius: var(--benquerer-radius-full);
+  background: var(--benquerer-color-border-strong);
+}
+.introSteps > [data-current='true'] {
+  background: var(--benquerer-color-brand-secondary);
+}
+
+.introBrand {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: start;
+  align-items: start;
+  flex: 1 0 9rem;
+  min-block-size: 34%;
+  overflow: hidden;
+  padding: var(--benquerer-space-5);
+  box-sizing: border-box;
+  background: var(--benquerer-navy-900);
+}
+
+.introShape {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.introShape:nth-child(1) {
+  inset: 0 auto auto -15%;
+  transform: rotate(-8deg);
+}
+.introShape:nth-child(2) {
+  inset: 5% 4% auto auto;
+  transform: rotate(20deg);
+}
+.introShape:nth-child(3) {
+  inset: 48% 19% auto auto;
+  transform: rotate(-14deg);
+}
+.introShape:nth-child(4) {
+  inset: 48% auto auto -4%;
+  transform: rotate(16deg);
+}
+.introShape:nth-child(5) {
+  inset: 19% auto auto 42%;
+}
+
+.introCopy {
+  position: relative;
+  margin-block-start: calc(-1 * var(--benquerer-space-4));
+  padding: var(--benquerer-space-6);
+  border-radius: var(--benquerer-radius-xl) var(--benquerer-radius-xl) 0 0;
+  background: var(--benquerer-color-surface-default);
+}
+
+.introCopy > p:first-child {
+  color: var(--benquerer-color-accent-foreground);
+  text-transform: uppercase;
+}
+.introActions {
+  justify-content: space-between;
+}
+.introActions > button:only-child {
+  margin-inline-start: auto;
+}

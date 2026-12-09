@@ -1,0 +1,70 @@
+:global([id='inicio']) .actionLink {
+  min-block-size: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--benquerer-space-4);
+  margin: var(--benquerer-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--benquerer-shape-control);
+  background: var(--benquerer-color-background-action-primary);
+  color: var(--benquerer-color-content-on-action-primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+:global([id='inicio']) .actionLink[data-size='md'] {
+  min-block-size: 40px;
+  padding-inline: var(--benquerer-space-3);
+}
+
+:global([id='inicio']) .actionLink[data-variant='outline'] {
+  background: var(--benquerer-color-surface-default);
+  border-color: currentColor;
+  color: var(--benquerer-color-link-default);
+}
+
+:global([id='inicio'])
+  .actionLink:is([data-variant='surface'], [data-variant='outline-neutral']) {
+  --landing-action-hover: var(--benquerer-color-action-neutral-subtle-hover);
+  --landing-action-pressed: var(
+    --benquerer-color-action-neutral-subtle-pressed
+  );
+  background: var(--benquerer-color-surface-subtle);
+  border-color: var(--benquerer-color-border-strong);
+  color: var(--benquerer-color-text-primary);
+}
+
+:global([id='inicio']) .actionLink[data-variant='outline-neutral'] {
+  --landing-action-hover: var(--benquerer-color-surface-subtle);
+  --landing-action-pressed: var(--benquerer-color-action-disabled-background);
+  background: var(--benquerer-color-surface-default);
+}
+
+@media (hover: hover) {
+  :global([id='inicio'])
+    .actionLink:is(
+      [data-variant='surface'],
+      [data-variant='outline-neutral']
+    ):hover {
+    background: var(--landing-action-hover);
+  }
+}
+
+:global([id='inicio'])
+  .actionLink:is(
+    [data-variant='surface'],
+    [data-variant='outline-neutral']
+  ):active {
+  background: var(--landing-action-pressed);
+}
+
+:global([id='inicio']) .actionLink[data-variant='on-brand'] {
+  background: var(--page-brand-control);
+  color: var(--page-brand-control-ink);
+}
+
+:global([id='inicio']) .actionLink:hover {
+  text-decoration: underline;
+}

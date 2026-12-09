@@ -4,7 +4,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['dist/', 'storybook-static/']),
+  globalIgnores(['**/dist/', 'storybook-static/']),
   js.configs.recommended,
   tseslint.configs.recommended,
   prettier,
