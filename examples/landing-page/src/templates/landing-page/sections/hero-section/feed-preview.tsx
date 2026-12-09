@@ -1,5 +1,6 @@
 import { Avatar, Text } from 'benquerer-ds';
 import { asset } from '../../../../assets/asset-url';
+import { VideoActions } from '../../../../components/video-actions/video-actions';
 import { posts } from '../../../../data/demo-posts';
 import styles from './feed-preview.module.css';
 
@@ -16,6 +17,7 @@ export function FeedPreview() {
           {posts.map(({ id, creator, cover, caption }) => (
             <article className={styles.post} key={id} aria-label={caption}>
               <img className={styles.media} src={asset(cover)} alt="" />
+              <VideoActions className={styles.actions} />
               <div className={styles.postDetails}>
                 <div className={styles.author}>
                   <Avatar

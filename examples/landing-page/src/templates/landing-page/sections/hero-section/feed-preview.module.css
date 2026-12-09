@@ -49,6 +49,15 @@
   pointer-events: none;
 }
 
+.actions {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--benquerer-space-2);
+  display: grid;
+  gap: var(--benquerer-space-1);
+  translate: 0 -50%;
+}
+
 .postDetails {
   display: grid;
   gap: var(--benquerer-space-2);

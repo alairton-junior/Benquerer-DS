@@ -6,18 +6,11 @@ import {
   IconButton,
   Text,
 } from 'benquerer-ds';
-import {
-  Bookmark,
-  Ellipsis,
-  Heart,
-  MessageCircle,
-  Share2,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent, RefObject } from 'react';
 import { asset } from '../../../../assets/asset-url';
+import { VideoActions } from '../../../../components/video-actions/video-actions';
 import type { Post } from '../../../../data/demo-posts';
 import { useFeedBreak } from '../../../../hooks/use-feed-break';
 import styles from './application-feed.module.css';
@@ -141,40 +134,18 @@ function FeedPost({
         />
       ) : null}
       <div className={styles.scrim} aria-hidden="true" />
-      <div className={styles.actions}>
-        <IconButton
-          emphasis="onMedia"
-          icon={<Heart fill="currentColor" />}
-          aria-label="Curtir"
-          toggled={liked}
-          onClick={onLike}
-        />
-        <IconButton
-          emphasis="onMedia"
-          icon={<MessageCircle />}
-          aria-label="Comentários"
-          onClick={(event) => open('comments', event)}
-        />
-        <IconButton
-          emphasis="onMedia"
-          icon={<Share2 />}
-          aria-label="Compartilhar"
-          onClick={onShare}
-        />
-        <IconButton
-          emphasis="onMedia"
-          icon={<Bookmark fill="currentColor" />}
-          aria-label="Salvar"
-          toggled={saved}
-          onClick={onSave}
-        />
-        <IconButton
-          emphasis="onMedia"
-          icon={<Ellipsis />}
-          aria-label="Opções do vídeo"
-          onClick={(event) => open('options', event)}
-        />
-      </div>
+      <VideoActions
+        className={styles.actions}
+        actions={{
+          liked,
+          saved,
+          onLike,
+          onSave,
+          onShare,
+          onComment: (event) => open('comments', event),
+          onOptions: (event) => open('options', event),
+        }}
+      />
       {source && !mediaFailed && (
         <>
           <button
