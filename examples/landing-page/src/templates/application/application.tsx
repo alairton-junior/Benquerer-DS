@@ -33,7 +33,7 @@ import type {
 import type { LocalComment } from './screens/comments-screen/application-comments';
 import styles from './application.module.css';
 
-type Screen = Tab | 'onboarding' | 'comments' | 'creator' | 'privacy' | 'edit';
+type Screen = Tab | 'onboarding' | 'creator' | 'privacy' | 'edit';
 function changeSet<T>(source: ReadonlySet<T>, item: T) {
   const next = new Set(source);
   if (!next.delete(item)) next.add(item);
@@ -59,7 +59,7 @@ export function Application() {
   const [selectedPostId, setSelectedPostId] = useState(
     posts.find((post) => post.id === hash)?.id ?? posts[0].id,
   );
-  const [overlay, setOverlay] = useState<Overlay>(null);
+  const [overlay, setOverlay] = useState<Overlay | 'comments'>(null);
   const [protection, setProtection] = useState<ProtectionAction>('block');
   const [blocked, setBlocked] = useState<ReadonlySet<string>>(new Set());
   const [mutedAccounts, setMutedAccounts] = useState<ReadonlySet<string>>(
@@ -90,6 +90,7 @@ export function Application() {
   const [undo, setUndo] = useState<(() => void) | null>(null);
   const [returnScreen, setReturnScreen] = useState<Screen>('feed');
   const scroller = useRef<HTMLDivElement>(null);
+  const [shell, setShell] = useState<HTMLDivElement | null>(null);
   const dialogTrigger = useRef<HTMLElement | null>(null);
   const viewTrigger = useRef<HTMLElement | null>(null);
   const main = useRef<HTMLElement>(null);
@@ -145,16 +146,13 @@ export function Application() {
 
   function openFromPost(action: PostAction, post: Post, trigger: HTMLElement) {
     setSelectedPostId(post.id);
-    if (action === 'comments' || action === 'profile') {
+    if (action === 'profile') {
       viewTrigger.current = trigger;
       setReturnScreen('feed');
-      goTo(
-        action === 'profile' ? 'creator' : 'comments',
-        action !== 'comments',
-      );
+      goTo('creator');
     } else {
       dialogTrigger.current = trigger;
-      setOverlay('video');
+      setOverlay(action === 'comments' ? 'comments' : 'video');
     }
   }
 
@@ -246,14 +244,12 @@ export function Application() {
   const activeTab =
     screen === 'creator' || screen === 'privacy' || screen === 'edit'
       ? 'profile'
-      : screen === 'comments'
-        ? 'feed'
-        : screen;
-  const showNavigation = screen !== 'onboarding' && screen !== 'comments';
+      : screen;
+  const showNavigation = screen !== 'onboarding';
 
   return (
     <div className={styles.page} data-benquerer-theme={theme}>
-      <div className={styles.shell}>
+      <div ref={setShell} className={styles.shell}>
         <header className={styles.utility}>
           <a href={`./?theme=${theme}`} className={styles.landingLink}>
             <ArrowLeft aria-hidden="true" /> Benquerer
@@ -283,7 +279,9 @@ export function Application() {
                 visiblePosts={visiblePosts}
                 liked={liked}
                 saved={saved}
-                active={screen === 'feed' && !overlay}
+                active={
+                  screen === 'feed' && (!overlay || overlay === 'comments')
+                }
                 onLike={(post) =>
                   setLiked((items) => changeSet(items, post.id))
                 }
@@ -303,14 +301,14 @@ export function Application() {
                 }
               />
             )}
-            {screen === 'comments' && (
+            {overlay === 'comments' && shell && (
               <ApplicationComments
                 key={selected.id}
-                post={selected}
+                container={shell}
+                postId={selected.id}
                 added={commentEntries[selected.id] ?? []}
-                approvedOnly
                 author={profileName}
-                onClose={returnFromPost}
+                onClose={() => closeOverlay(false)}
                 onPublish={(comment) => {
                   setCommentEntries((entries) => ({
                     ...entries,
@@ -487,7 +485,7 @@ export function Application() {
         )}
 
         <ApplicationDialogs
-          overlay={overlay}
+          overlay={overlay === 'comments' ? null : overlay}
           author={selected.creator.name}
           protection={protection}
           saved={saved.has(selected.id)}
