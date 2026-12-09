@@ -1,4 +1,4 @@
-import { Button, Text, TextArea } from 'benquerer-ds';
+import { Badge, Button, Text, TextArea } from 'benquerer-ds';
 import { ScreenHeader } from '../../components/screen-header';
 import screenLayout from '../../screen-layout.module.css';
 
@@ -24,6 +24,9 @@ export function CreateScreen({
           onSave(draft.trim());
         }}
       >
+        <div>
+          <Badge color="info">Em desenvolvimento</Badge>
+        </div>
         <TextArea
           label="Descrição do seu rascunho"
           value={draft}
