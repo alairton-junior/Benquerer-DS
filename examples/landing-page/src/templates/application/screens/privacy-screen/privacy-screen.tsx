@@ -8,7 +8,6 @@ import screenLayout from '../../screen-layout.module.css';
 
 export interface PrivacyPreferences {
   approvedComments: boolean;
-  pauseReminders: boolean;
   quietAtNight: boolean;
 }
 
@@ -108,14 +107,6 @@ export function PrivacyScreen({
           <Text as="h2" variant="label-sm" tone="secondary">
             Seu tempo
           </Text>
-          <Checkbox
-            label="Lembrete de pausa"
-            description="Ao fim do bloco você decide se continua."
-            checked={draft.pauseReminders}
-            onCheckedChange={(value) =>
-              setDraft({ ...draft, pauseReminders: value === true })
-            }
-          />
           <Checkbox
             label="Silêncio à noite, das 22h às 7h"
             description="Sem notificações nesse horário."

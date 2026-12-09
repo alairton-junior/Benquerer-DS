@@ -172,14 +172,6 @@
   gap: var(--benquerer-space-2);
   margin-inline: auto;
 }
-.breakEnd {
-  display: grid;
-  justify-items: center;
-  padding: var(--benquerer-space-3);
-  scroll-snap-align: end;
-  scroll-snap-stop: always;
-}
-
 .end {
   display: grid;
   place-content: center;

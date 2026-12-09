@@ -12,7 +12,7 @@ export const introduction = [
   {
     label: 'Você no controle',
     title: 'Você decide o que ver e quanto tempo ficar.',
-    text: 'Toda recomendação mostra por que apareceu, e o feed não personalizado está a um toque. No fim de cada bloco, uma pausa.',
+    text: 'Toda recomendação mostra por que apareceu, e o feed não personalizado está a um toque.',
   },
   {
     label: 'Proteção a um toque',

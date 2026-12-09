@@ -1,5 +1,5 @@
 import { ApplicationNavigation } from '../../../../components/application-navigation/application-navigation';
-import { posts } from '../../../../data/demo-posts';
+import { isabelleReinbold, posts } from '../../../../data/demo-posts';
 import { FeedPreviewPost } from './feed-preview-post';
 import styles from './feed-preview.module.css';
 
@@ -11,7 +11,7 @@ export function FeedPreview() {
           className={styles.screen}
           role="region"
           tabIndex={0}
-          aria-label="Prévia do feed de Isabelle Handbold. Role para ver as publicações."
+          aria-label={`Prévia do feed de ${isabelleReinbold.name}. Role para ver as publicações.`}
         >
           {posts.map((post) => (
             <FeedPreviewPost key={post.id} post={post} />

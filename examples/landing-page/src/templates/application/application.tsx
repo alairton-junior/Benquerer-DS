@@ -8,12 +8,11 @@ import type { Overlay } from './components/application-dialogs/application-dialo
 import { PostCards } from './components/post-cards/post-cards';
 import { useTheme } from '../../hooks/use-theme';
 import { asset } from '../../assets/asset-url';
-import { isabelleHandbold, posts } from '../../data/demo-posts';
+import { isabelleReinbold, posts } from '../../data/demo-posts';
 import {
   OnboardingScreen,
   introduction,
 } from './screens/onboarding-screen/onboarding-screen';
-import { PauseScreen } from './screens/paused-screen/paused-screen';
 import { ExploreScreen } from './screens/explore-screen/explore-screen';
 import { CreateScreen } from './screens/create-screen/create-screen';
 import { NoticesScreen } from './screens/notices-screen/notices-screen';
@@ -34,8 +33,7 @@ import type {
 import type { LocalComment } from './screens/comments-screen/application-comments';
 import styles from './application.module.css';
 
-type Screen =
-  Tab | 'onboarding' | 'comments' | 'creator' | 'privacy' | 'paused' | 'edit';
+type Screen = Tab | 'onboarding' | 'comments' | 'creator' | 'privacy' | 'edit';
 function changeSet<T>(source: ReadonlySet<T>, item: T) {
   const next = new Set(source);
   if (!next.delete(item)) next.add(item);
@@ -72,9 +70,8 @@ export function Application() {
   const [liked, setLiked] = useState<ReadonlySet<string>>(new Set());
   const [saved, setSaved] = useState<ReadonlySet<string>>(new Set());
   const [followed, setFollowed] = useState<ReadonlySet<string>>(
-    new Set([isabelleHandbold.id]),
+    new Set([isabelleReinbold.id]),
   );
-  const [watched, setWatched] = useState<ReadonlySet<string>>(new Set());
   const [commentEntries, setCommentEntries] = useState<
     Record<string, LocalComment[]>
   >({});
@@ -82,12 +79,11 @@ export function Application() {
   const [message, setMessage] = useState('');
   const [search, setSearch] = useState('');
   const [draft, setDraft] = useState('');
-  const [profileName, setProfileName] = useState(isabelleHandbold.name);
-  const [editedName, setEditedName] = useState(isabelleHandbold.name);
+  const [profileName, setProfileName] = useState(isabelleReinbold.name);
+  const [editedName, setEditedName] = useState(isabelleReinbold.name);
   const [showSaved, setShowSaved] = useState(false);
   const [privacy, setPrivacy] = useState<PrivacyPreferences>({
     approvedComments: true,
-    pauseReminders: true,
     quietAtNight: true,
   });
   const [drafts, setDrafts] = useState<string[]>([]);
@@ -97,7 +93,7 @@ export function Application() {
   const dialogTrigger = useRef<HTMLElement | null>(null);
   const viewTrigger = useRef<HTMLElement | null>(null);
   const main = useRef<HTMLElement>(null);
-  const profile = { ...isabelleHandbold, name: profileName };
+  const profile = { ...isabelleReinbold, name: profileName };
   const publishedPosts = posts.map((post) => ({ ...post, creator: profile }));
   const selected =
     publishedPosts.find((post) => post.id === selectedPostId) ??
@@ -246,7 +242,7 @@ export function Application() {
   const activeTab =
     screen === 'creator' || screen === 'privacy' || screen === 'edit'
       ? 'profile'
-      : screen === 'comments' || screen === 'paused'
+      : screen === 'comments'
         ? 'feed'
         : screen;
   const showNavigation = screen !== 'onboarding' && screen !== 'comments';
@@ -284,22 +280,12 @@ export function Application() {
                 liked={liked}
                 saved={saved}
                 active={screen === 'feed' && !overlay}
-                watched={watched}
                 onLike={(post) =>
                   setLiked((items) => changeSet(items, post.id))
                 }
                 onSave={savePost}
                 onShare={(post) => void sharePost(post)}
                 onOpen={openFromPost}
-                onWatched={(post) =>
-                  setWatched((items) => new Set(items).add(post.id))
-                }
-                onLeave={() => goTo('paused')}
-                onContinue={() => {
-                  scroller.current?.scrollTo({ top: 0 });
-                  scroller.current?.focus();
-                }}
-                pauseReminders={privacy.pauseReminders}
               />
             </div>
             {screen === 'onboarding' && (
@@ -327,14 +313,6 @@ export function Application() {
                     [selected.id]: [...(entries[selected.id] ?? []), comment],
                   }));
                   notify('Comentário publicado.');
-                }}
-              />
-            )}
-            {screen === 'paused' && (
-              <PauseScreen
-                onContinue={() => {
-                  goTo('feed');
-                  scroller.current?.scrollTo({ top: 0 });
                 }}
               />
             )}

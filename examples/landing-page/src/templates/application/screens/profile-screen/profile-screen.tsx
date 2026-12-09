@@ -1,5 +1,5 @@
 import { Avatar, Button, Chip, IconButton, Text } from 'benquerer-ds';
-import { Share2, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import type { MouseEvent, ReactNode } from 'react';
 import { asset } from '../../../../assets/asset-url';
 import type { Post } from '../../../../data/demo-posts';
@@ -57,12 +57,9 @@ export function ProfileScreen({
           <Button variant="outline" color="neutral" onClick={onEdit}>
             Editar perfil
           </Button>
-          <IconButton
-            emphasis="secondary"
-            aria-label="Compartilhar perfil"
-            icon={<Share2 />}
-            onClick={onShare}
-          />
+          <Button variant="outline" color="neutral" onClick={onShare}>
+            Compartilhar
+          </Button>
         </div>
         <div
           className={screenLayout.profileTabs}

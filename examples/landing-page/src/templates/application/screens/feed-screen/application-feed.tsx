@@ -1,18 +1,10 @@
-import {
-  Avatar,
-  BreakReminder,
-  Button,
-  Chip,
-  IconButton,
-  Text,
-} from 'benquerer-ds';
+import { Avatar, Button, Chip, IconButton, Text } from 'benquerer-ds';
 import { Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent, RefObject } from 'react';
 import { asset } from '../../../../assets/asset-url';
 import { VideoActions } from '../../../../components/video-actions/video-actions';
 import type { Post } from '../../../../data/demo-posts';
-import { useFeedBreak } from '../../../../hooks/use-feed-break';
 import styles from './application-feed.module.css';
 
 export type FeedKind = 'following' | 'recommended';
@@ -28,7 +20,6 @@ interface FeedPostProps {
   onSave: () => void;
   onShare: () => void;
   onOpen: (action: PostAction, post: Post, trigger: HTMLElement) => void;
-  onWatched: () => void;
 }
 
 function FeedPost({
@@ -41,7 +32,6 @@ function FeedPost({
   onSave,
   onShare,
   onOpen,
-  onWatched,
 }: FeedPostProps) {
   const item = useRef<HTMLElement>(null);
   const media = useRef<HTMLVideoElement>(null);
@@ -120,10 +110,7 @@ function FeedPost({
           muted={muted}
           playsInline
           aria-label={`Vídeo de ${post.creator.name}`}
-          onPlay={() => {
-            setPlaying(true);
-            onWatched();
-          }}
+          onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
           onError={() => setMediaFailed(true)}
@@ -215,41 +202,28 @@ export function ApplicationFeed({
   feed,
   setFeed,
   captions,
-  pauseReminders,
   visiblePosts,
   liked,
   saved,
   active,
-  watched,
   onLike,
   onSave,
   onShare,
   onOpen,
-  onWatched,
-  onLeave,
-  onContinue,
 }: {
   scroller: RefObject<HTMLDivElement | null>;
   feed: FeedKind;
   setFeed: (feed: FeedKind) => void;
   captions: boolean;
-  pauseReminders: boolean;
   visiblePosts: readonly Post[];
   liked: ReadonlySet<string>;
   saved: ReadonlySet<string>;
   active: boolean;
-  watched: ReadonlySet<string>;
   onLike: (post: Post) => void;
   onSave: (post: Post) => void;
   onShare: (post: Post) => void;
   onOpen: FeedPostProps['onOpen'];
-  onWatched: (post: Post) => void;
-  onLeave: () => void;
-  onContinue: () => void;
 }) {
-  const showBreak = pauseReminders && visiblePosts.length > 0;
-  const reminder = useFeedBreak(scroller, active && showBreak);
-
   return (
     <div className={styles.feed}>
       <div
@@ -266,59 +240,24 @@ export function ApplicationFeed({
             liked={liked.has(post.id)}
             saved={saved.has(post.id)}
             captions={captions}
-            active={active && !reminder.open}
+            active={active}
             onLike={() => onLike(post)}
             onSave={() => onSave(post)}
             onShare={() => onShare(post)}
-            onWatched={() => onWatched(post)}
             onOpen={onOpen}
           />
         ))}
-        {showBreak ? (
-          <div className={styles.breakEnd}>
-            <Button
-              ref={reminder.trigger}
-              variant="surface"
-              aria-haspopup="dialog"
-              onClick={reminder.openDialog}
-            >
-              Ver resumo do bloco
-            </Button>
-          </div>
-        ) : (
+        {visiblePosts.length === 0 && (
           <div className={styles.end}>
-            <>
-              <Text as="h2" variant="title-md">
-                {visiblePosts.length
-                  ? 'Fim do feed'
-                  : 'Este feed está sem publicações.'}
-              </Text>
-              <Button
-                variant="surface"
-                onClick={
-                  visiblePosts.length
-                    ? onContinue
-                    : () => setFeed('recommended')
-                }
-              >
-                {visiblePosts.length ? 'Voltar ao início' : 'Ver recomendações'}
-              </Button>
-            </>
+            <Text as="h2" variant="title-md">
+              Este feed está sem publicações.
+            </Text>
+            <Button variant="surface" onClick={() => setFeed('recommended')}>
+              Ver recomendações
+            </Button>
           </div>
         )}
       </div>
-      {showBreak && (
-        <BreakReminder
-          presentation="dialog"
-          open={reminder.open && active}
-          onOpenChange={reminder.setOpen}
-          watched={visiblePosts.filter((post) => watched.has(post.id)).length}
-          total={visiblePosts.length}
-          onLeave={() => reminder.afterClose(onLeave)}
-          onContinue={() => reminder.afterClose(onContinue)}
-          onCloseAutoFocus={reminder.onCloseAutoFocus}
-        />
-      )}
       <div className={styles.filters}>
         <div
           role="group"
