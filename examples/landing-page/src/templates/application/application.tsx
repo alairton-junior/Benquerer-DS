@@ -280,7 +280,6 @@ export function Application() {
                 feed={feed}
                 setFeed={chooseFeed}
                 captions={captions}
-                setCaptions={setCaptions}
                 visiblePosts={visiblePosts}
                 liked={liked}
                 saved={saved}

@@ -8,12 +8,9 @@ import {
 } from 'benquerer-ds';
 import {
   Bookmark,
-  Captions,
   Ellipsis,
   Heart,
   MessageCircle,
-  Pause,
-  Play,
   Share2,
   Volume2,
   VolumeX,
@@ -179,22 +176,22 @@ function FeedPost({
         />
       </div>
       {source && !mediaFailed && (
-        <div className={styles.playback}>
-          <IconButton
-            emphasis="primary"
+        <>
+          <button
+            type="button"
+            className={styles.videoPlayback}
             aria-label={playing ? 'Pausar vídeo' : 'Reproduzir vídeo'}
-            icon={playing ? <Pause /> : <Play />}
             onClick={togglePlayback}
-            size="lg"
           />
           <IconButton
+            className={styles.soundButton}
             emphasis="primary"
             aria-label={muted ? 'Ativar som' : 'Silenciar vídeo'}
             icon={muted ? <VolumeX /> : <Volume2 />}
             onClick={() => setMuted(!muted)}
             size="sm"
           />
-        </div>
+        </>
       )}
       {captions && (
         <Text variant="body-sm" tone="inherit" className={styles.caption}>
@@ -248,7 +245,6 @@ export function ApplicationFeed({
   setFeed,
   captions,
   pauseReminders,
-  setCaptions,
   visiblePosts,
   liked,
   saved,
@@ -267,7 +263,6 @@ export function ApplicationFeed({
   setFeed: (feed: FeedKind) => void;
   captions: boolean;
   pauseReminders: boolean;
-  setCaptions: (value: boolean) => void;
   visiblePosts: readonly Post[];
   liked: ReadonlySet<string>;
   saved: ReadonlySet<string>;
@@ -374,14 +369,6 @@ export function ApplicationFeed({
             Para você
           </Chip>
         </div>
-        <IconButton
-          emphasis="primary"
-          size="sm"
-          aria-label="Descrição sobre o vídeo"
-          icon={<Captions />}
-          toggled={captions}
-          onClick={() => setCaptions(!captions)}
-        />
       </div>
     </div>
   );
