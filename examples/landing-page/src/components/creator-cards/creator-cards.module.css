@@ -16,7 +16,7 @@
 
 .portrait {
   position: relative;
-  inline-size: min(100%, var(--creator-portrait-size, 144px));
+  inline-size: min(100%, 144px);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: clip;
@@ -35,10 +35,4 @@
   block-size: 100%;
   object-fit: cover;
   object-position: center 40%;
-}
-
-.person[data-compact] {
-  --creator-card-padding: var(--benquerer-space-2);
-  --creator-portrait-size: clamp(64px, 12dvh, 84px);
-  gap: var(--benquerer-space-2);
 }

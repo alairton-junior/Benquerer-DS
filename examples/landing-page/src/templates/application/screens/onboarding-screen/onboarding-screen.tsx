@@ -1,6 +1,6 @@
 import { Button, Logo, Text } from 'benquerer-ds';
+import { useState } from 'react';
 import { AssetImage } from '../../../../components/asset-image';
-import { CreatorCards } from '../../../../components/creator-cards/creator-cards';
 import styles from './onboarding-screen.module.css';
 
 export const introduction = [
@@ -19,12 +19,17 @@ export const introduction = [
     title: 'Segurança desde o primeiro toque.',
     text: 'Silenciar, denunciar e bloquear ficam sempre por perto. Contas de 12 a 15 anos começam com proteção máxima e com um responsável.',
   },
-  {
-    label: 'Quem criou',
-    title: 'Feito com cuidado por duas pessoas.',
-    text: 'Desenhamos e programamos juntos o app e o design system Benquerer.',
-  },
 ] as const;
+
+function BrandShapes({ className }: { className: string }) {
+  return [1, 2, 3, 4, 5].map((shape) => (
+    <AssetImage
+      key={shape}
+      name={`application/onboarding/appIntroShape${shape}.svg`}
+      className={className}
+    />
+  ));
+}
 
 export function OnboardingScreen({
   step,
@@ -37,16 +42,17 @@ export function OnboardingScreen({
 }) {
   const { label, title, text } = introduction[step] ?? introduction[0];
   const last = step === introduction.length - 1;
+  const [skipOpening, setSkipOpening] = useState(false);
+  const opening = step === 0 && !skipOpening;
+
   return (
-    <section className={styles.intro} data-team={last || undefined}>
+    <section
+      className={styles.intro}
+      data-opening={opening || undefined}
+      onFocusCapture={opening ? () => setSkipOpening(true) : undefined}
+    >
       <div className={styles.introBrand}>
-        {[1, 2, 3, 4, 5].map((shape) => (
-          <AssetImage
-            key={shape}
-            name={`application/onboarding/appIntroShape${shape}.svg`}
-            className={styles.introShape}
-          />
-        ))}
+        <BrandShapes className={styles.introShape} />
         <Logo
           className={styles.introLogo}
           format="full"
@@ -63,7 +69,6 @@ export function OnboardingScreen({
           {title}
         </Text>
         <Text tone="secondary">{text}</Text>
-        {last && <CreatorCards className={styles.creators} compact />}
         <div
           className={styles.introSteps}
           role="group"
@@ -86,6 +91,21 @@ export function OnboardingScreen({
           <Button onClick={onNext}>{last ? 'Começar' : 'Próximo'}</Button>
         </div>
       </div>
+      {opening && (
+        <div className={styles.splash} aria-hidden="true">
+          <BrandShapes className={styles.splashShape} />
+          <Logo
+            className={styles.splashLogo}
+            size="sm"
+            mode="dark"
+            decorative
+          />
+          <Text className={styles.splashTagline} tone="inherit">
+            Uma plataforma de vídeos curtos segura, que respeita o seu tempo e a
+            sua autonomia.
+          </Text>
+        </div>
+      )}
     </section>
   );
 }
