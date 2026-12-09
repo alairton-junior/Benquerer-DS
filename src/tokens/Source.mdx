@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import variables from './figma-variables.json';
+
+<Meta title="Tokens/Source" />
+
+# Token Source
+
+O arquivo `figma-variables.json` registra as variáveis locais do Figma com o nome original, a sintaxe para web, os modos e os valores. Uma referência como `{ "alias": "var(--blue-50)" }` mantém o vínculo entre as camadas de tokens.
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Coleção no Figma</th>
+      <th scope="col">Modos</th>
+      <th scope="col">Variáveis</th>
+    </tr>
+  </thead>
+  <tbody>
+    {variables.collections.map(({ name, modes, variables }) => (
+      <tr key={name}>
+        <th scope="row">{name}</th>
+        <td>{modes.join(', ')}</td>
+        <td>{variables.length}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Package
+
+Use `benquerer/tokens.json` em ferramentas que processam tokens ou `benquerer/foundations.css` para aplicar as propriedades CSS, as fontes e os modos no navegador.
+
+`npm run tokens:generate` gera as folhas de fundações a partir do JSON. O gerador mantém o prefixo `--benquerer-`, preserva aliases e aplica as adaptações específicas do navegador, como as unidades de tipografia e a preferência por movimento reduzido.

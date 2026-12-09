@@ -1,3 +1,5 @@
+/* Gerado por npm run tokens:generate a partir de figma-variables.json. */
+
 :where([data-benquerer-age-group='12-15']) {
   --benquerer-safety-autoplay-disponivel: false;
   --benquerer-safety-autoplay-ligado-por-padrao: false;

@@ -1,4 +1,6 @@
-:where(:root, [data-benquerer-type='wide']) {
+/* Gerado por npm run tokens:generate a partir de figma-variables.json. */
+
+:root {
   --benquerer-type-display-lg-font-family: var(--benquerer-type-family-heading);
   --benquerer-type-display-lg-font-size: var(--benquerer-type-font-size-72);
   --benquerer-type-display-lg-line-height: var(--benquerer-type-line-height-80);

@@ -1,6 +1,8 @@
 # Benquerer
 
-Benquerer é um design system para aplicações web React, com foco em reutilização, personalização, acessibilidade e Safety by Design. As fundações do Figma estão documentadas em **Tokens** no Storybook, e o Button está em **Components**.
+Benquerer é um design system para aplicações web React, com foco em reutilização, personalização, acessibilidade e Safety by Design. O catálogo organiza as fundações em **Tokens**, os componentes de base em **Components** e os padrões de segurança em **Safety**.
+
+[Storybook](https://benquerer-storybook.vercel.app) · [Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS) · [Correspondência de propriedades](docs/figma-parity.md)
 
 ## Desenvolvimento local
 
@@ -10,6 +12,9 @@ Use Node.js 24 ou superior e npm. Instale as versões registradas em `package-lo
 | ------------------------- | ---------------------------------------------------------------- |
 | `npm run storybook`       | Inicia o catálogo em `http://localhost:6006`.                    |
 | `npm run build-storybook` | Gera o catálogo estático em `storybook-static/`.                 |
+| `npm test`                | Executa os testes de componente e de acessibilidade com axe.     |
+| `npm run tokens:generate` | Gera o CSS de fundações a partir das variáveis do Figma.         |
+| `npm run tokens:check`    | Verifica se as folhas de estilo geradas estão atualizadas.       |
 | `npm run typecheck`       | Verifica o TypeScript em modo estrito.                           |
 | `npm run lint`            | Executa o ESLint.                                                |
 | `npm run format`          | Formata os arquivos com Prettier.                                |
@@ -22,19 +27,32 @@ Use Node.js 24 ou superior e npm. Instale as versões registradas em `package-lo
 O Figma organiza o Benquerer em fundamentos, segurança por design, componentes de base e de segurança, padrões e governança. O CSS desta etapa vem das coleções de variáveis de fundações. Os padrões por faixa etária estão documentados como tokens, e as regras de produto ficam na camada da aplicação.
 
 - `src/index.ts` define a entrada JavaScript da biblioteca.
-- `src/components/Button/` contém o Button e sua documentação no Storybook.
-- `src/components/Text/` contém o Text e as amostras dos papéis tipográficos.
+- `src/components/` contém os componentes, seus estilos e suas stories.
 - `src/tokens/` contém primitivos, aliases semânticos, fontes, modos e documentação das fundações.
-- `.storybook/` configura o catálogo com React e Vite. A documentação MDX e as stories TypeScript são descobertas em `src/`.
+- `.storybook/` configura o catálogo com React e Vite e inclui a página **Getting Started**. A documentação dos componentes e as stories são descobertas em `src/`.
 - `vite.config.ts` configura o Vite em Library Mode. O Vite já processa arquivos `*.module.css`, e propriedades customizadas usam a sintaxe nativa de CSS.
 - `tsconfig.json` checa a biblioteca e a configuração. `tsconfig.build.json` emite os tipos da biblioteca, excluindo as stories.
 - `dist/` contém o JavaScript, as declarações e as folhas de estilo geradas.
+
+## Componentes
+
+| Área                     | Exports                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| Ações                    | `Button`, `IconButton`, `Chip`                                                  |
+| Identidade e conteúdo    | `Text`, `Logo`, `Avatar`, `Badge`, `Card`, `Comment`                            |
+| Formulários              | `TextField`, `TextArea`, `Checkbox`                                             |
+| Feedback e sobreposições | `Alert`, `Dialog`, `Toast`, `ToastProvider`                                     |
+| Segurança                | `ProtectionConfirmation`, `BreakReminder`, `PrePostWarning`, `WhyAmISeeingThis` |
+
+Os componentes de segurança expõem callbacks para que a aplicação aplique as ações, acompanhe a reprodução e forneça os motivos reais das recomendações.
 
 ## Distribuição
 
 O pacote foi preparado para consumo via ESM em aplicações com React 19. React e React DOM são dependências de desenvolvimento e `peerDependencies`. O Vite os mantém externos, inclusive seus subcaminhos, para que a aplicação consumidora forneça uma única instalação.
 
 Importe `benquerer/styles.css` para carregar os estilos dos componentes, as fontes e todos os tokens. Use `benquerer/foundations.css` para carregar apenas as fundações, ou `benquerer/colors.css` para carregar as cores. As fontes são distribuídas no subconjunto latino.
+
+Use `benquerer/tokens.json` para consumir a exportação das variáveis do Figma em ferramentas. O JSON preserva os modos e aliases. O build gera as folhas de fundações com os nomes CSS do Benquerer. Consulte **Tokens / Source** no Storybook para ver as coleções.
 
 Use `data-benquerer-theme="dark"` no contêiner para aplicar o tema Escuro. A classe `.benquerer-grid` aplica o grid responsivo do Figma.
 
@@ -49,9 +67,13 @@ export function SaveButton() {
 
 O Button usa Class Variance Authority e o catálogo de ícones usa Lucide React. O campo `private` bloqueia a publicação enquanto o projeto está em fase inicial. A publicação futura exige definir o nome definitivo no npm e remover esse bloqueio.
 
+## Contribuição
+
+Consulte o [guia de contribuição](CONTRIBUTING.md) para executar o catálogo, atualizar tokens e verificar mudanças.
+
 ## Versionamento
 
-O Benquerer usa versionamento semântico (`MAJOR.MINOR.PATCH`). A série `0.x` é de desenvolvimento inicial. A API pública inclui os exports de JavaScript e TypeScript, as entradas CSS e os tokens semânticos documentados.
+O Benquerer usa versionamento semântico (`MAJOR.MINOR.PATCH`). A série `0.x` é de desenvolvimento inicial. A API pública inclui os exports de JavaScript e TypeScript, as entradas CSS, `benquerer/tokens.json` e os tokens semânticos documentados.
 
 | Mudança                                                                  | Incremento                                    |
 | ------------------------------------------------------------------------ | --------------------------------------------- |
@@ -67,5 +89,5 @@ Para preparar uma versão:
 
 1. Revise o changelog e mova as notas para uma seção com a versão e a data.
 2. Atualize `package.json` e `package-lock.json` juntos com `npm version <versão> --no-git-tag-version`.
-3. Execute `npm run format:check`, `npm run lint`, `npm run build`, `npm run build-storybook` e `npm pack --dry-run`.
+3. Execute `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run tokens:check`, `npm run build`, `npm run build-storybook` e `npm pack --dry-run`.
 4. Faça o commit `chore(release): v<versão>` e crie uma tag anotada `v<versão>` no commit validado.

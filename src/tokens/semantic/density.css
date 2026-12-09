@@ -1,3 +1,5 @@
+/* Gerado por npm run tokens:generate a partir de figma-variables.json. */
+
 :root {
   --benquerer-density-target-sm: var(--benquerer-size-target-min);
   --benquerer-density-target-md: var(--benquerer-size-control-lg);

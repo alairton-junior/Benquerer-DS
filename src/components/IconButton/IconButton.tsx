@@ -22,13 +22,16 @@ export interface IconButtonProps extends Omit<
 > {
   'aria-label': string;
   icon: ReactElement;
+  emphasis?: NonNullable<Variants['variant']>;
+  /** @deprecated Use emphasis. */
   variant?: NonNullable<Variants['variant']>;
   size?: NonNullable<Variants['size']>;
 }
 
 export function IconButton({
   icon,
-  variant = 'primary',
+  variant,
+  emphasis = variant ?? 'primary',
   size = 'md',
   type = 'button',
   className,
@@ -51,7 +54,7 @@ export function IconButton({
       type={type}
       aria-disabled={ariaDisabled}
       onClick={handleClick}
-      className={iconButton({ variant, size, className })}
+      className={iconButton({ variant: emphasis, size, className })}
       data-benquerer-component="icon-button"
     >
       <span className={styles.surface} aria-hidden="true">

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { userEvent } from 'storybook/test';
 import { TextArea } from './TextArea';
 
 const meta = {
@@ -26,6 +27,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+export const Focus: Story = {
+  play: async () => {
+    await userEvent.tab();
+  },
+};
 export const Filled: Story = {
   args: { defaultValue: 'Recebi uma mensagem indesejada.' },
 };

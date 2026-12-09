@@ -19,11 +19,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Consent: Story = { args: { variant: 'consent' } };
+export const Consent: Story = { args: { type: 'consent' } };
 
 export const Confirmation: Story = {
   args: {
-    variant: 'confirmation',
+    type: 'confirmation',
     eyebrow: 'Conta',
     title: 'Sair da conta?',
     description: 'Você pode entrar de novo quando quiser.',
@@ -34,7 +34,7 @@ export const Confirmation: Story = {
 
 export const Destructive: Story = {
   args: {
-    variant: 'destructive',
+    type: 'destructive',
     eyebrow: 'Conta',
     title: 'Excluir sua conta?',
     description:
@@ -46,7 +46,7 @@ export const Destructive: Story = {
 
 export const Informative: Story = {
   args: {
-    variant: 'informative',
+    type: 'informative',
     eyebrow: 'Segurança',
     title: 'Seu perfil é privado',
     description:

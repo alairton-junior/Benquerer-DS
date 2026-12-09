@@ -11,15 +11,21 @@ const icons = {
 };
 
 export type ToastVariant = keyof typeof icons;
+type ToastAnnouncementType = NonNullable<
+  ComponentPropsWithoutRef<typeof Primitive.Root>['type']
+>;
 export type ToastProviderProps = ComponentPropsWithoutRef<
   typeof Primitive.Provider
 >;
 
 export interface ToastProps extends Omit<
   ComponentPropsWithoutRef<typeof Primitive.Root>,
-  'asChild' | 'children'
+  'asChild' | 'children' | 'type'
 > {
   children: ReactNode;
+  type?: ToastVariant | ToastAnnouncementType;
+  announcementType?: ToastAnnouncementType;
+  /** @deprecated Use type for the visual appearance. */
   variant?: ToastVariant;
   closeLabel?: string;
   action?: { label: string; altText: string; onClick: () => void };
@@ -43,17 +49,23 @@ export function ToastProvider({
 
 export function Toast({
   children,
-  variant = 'info',
+  variant,
+  type,
+  announcementType,
   action,
   closeLabel = 'Dispensar notificação',
   className,
   ...props
 }: ToastProps) {
-  const Icon = icons[variant];
+  const isAnnouncementType = type === 'foreground' || type === 'background';
+  const tone = (isAnnouncementType ? variant : (type ?? variant)) ?? 'info';
+  const priority = announcementType ?? (isAnnouncementType ? type : undefined);
+  const Icon = icons[tone];
   return (
     <Primitive.Root
       {...props}
-      data-variant={variant}
+      type={priority}
+      data-variant={tone}
       className={[styles.toast, className].filter(Boolean).join(' ')}
     >
       <Icon aria-hidden="true" className={styles.icon} />

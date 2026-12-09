@@ -19,6 +19,8 @@ export interface DialogProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  type?: DialogVariant;
+  /** @deprecated Use type. */
   variant?: DialogVariant;
   eyebrow: ReactNode;
   title: ReactNode;
@@ -33,7 +35,8 @@ export function Dialog({
   open,
   defaultOpen,
   onOpenChange,
-  variant = 'informative',
+  variant,
+  type = variant ?? 'informative',
   eyebrow,
   title,
   description,
@@ -44,7 +47,7 @@ export function Dialog({
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const safeAction = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
-  const needsSafeFocus = variant !== 'informative';
+  const needsSafeFocus = type !== 'informative';
 
   return (
     <Primitive.Root
@@ -70,7 +73,7 @@ export function Dialog({
               }
             }}
             onPointerDownOutside={(event) => {
-              if (variant !== 'informative') event.preventDefault();
+              if (type !== 'informative') event.preventDefault();
             }}
           >
             <header className={styles.header}>
@@ -94,15 +97,15 @@ export function Dialog({
                     {...secondaryAction}
                     ref={safeAction}
                     variant="outline"
-                    color={variant === 'consent' ? 'primary' : 'neutral'}
+                    color={type === 'consent' ? 'primary' : 'neutral'}
                   />
                 </Primitive.Close>
               )}
               <Primitive.Close asChild>
                 <Button
                   {...primaryAction}
-                  variant={variant === 'consent' ? 'outline' : 'solid'}
-                  color={variant === 'destructive' ? 'danger' : 'primary'}
+                  variant={type === 'consent' ? 'outline' : 'solid'}
+                  color={type === 'destructive' ? 'danger' : 'primary'}
                 />
               </Primitive.Close>
             </footer>

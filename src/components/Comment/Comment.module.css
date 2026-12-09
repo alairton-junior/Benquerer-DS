@@ -1,0 +1,34 @@
+.comment {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--benquerer-space-3);
+  padding: var(--benquerer-space-3) var(--benquerer-space-2);
+  background: var(--benquerer-color-surface-default);
+  overflow-wrap: anywhere;
+}
+
+.comment[data-level='reply'] {
+  padding-inline-start: var(--benquerer-space-6);
+}
+
+.content {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--benquerer-space-2);
+}
+
+.identity,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--benquerer-space-2);
+}
+
+.time {
+  color: var(--benquerer-color-text-muted);
+  font: var(--benquerer-type-label-md-font-weight)
+    var(--benquerer-type-label-md-font-size) /
+    var(--benquerer-type-label-md-line-height)
+    var(--benquerer-type-label-md-font-family);
+}

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { userEvent } from 'storybook/test';
 import { Heart } from 'lucide-react';
 import { IconButton } from './IconButton';
 
@@ -19,7 +20,7 @@ const meta = {
       control: 'text',
       description: 'Nome acessível que descreve a ação.',
     },
-    variant: { control: 'select', options: variants },
+    emphasis: { control: 'select', options: variants },
     size: { control: 'radio', options: sizes },
     disabled: { control: 'boolean' },
   },
@@ -29,6 +30,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const Focus: Story = {
+  play: async () => {
+    await userEvent.tab();
+  },
+};
 
 export const VariantsAndSizes: Story = {
   render: (args) => (
@@ -44,7 +51,7 @@ export const VariantsAndSizes: Story = {
           }}
         >
           {sizes.map((size) => (
-            <IconButton key={size} {...args} variant={variant} size={size} />
+            <IconButton key={size} {...args} emphasis={variant} size={size} />
           ))}
         </div>
       ))}

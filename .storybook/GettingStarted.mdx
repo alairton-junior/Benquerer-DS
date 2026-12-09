@@ -1,0 +1,67 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from '../src/components/Button/Button.stories';
+
+<Meta title="Getting Started" />
+
+# Getting Started
+
+O Benquerer é um design system para aplicações web com React 19. Comece pelo Button e use o catálogo para conhecer os estados, os tokens e os padrões de segurança.
+
+## Run the Storybook
+
+Na raiz do repositório, use Node.js 24 ou superior e execute:
+
+```bash
+npm ci
+npm run storybook
+```
+
+O catálogo abre em `http://localhost:6006`. Use a barra lateral para explorar os componentes e o seletor **Tema** para comparar Claro e Escuro.
+
+## Install the library
+
+O pacote é privado. Para usar a versão local em outra aplicação, execute `npm pack` na raiz do Benquerer e instale o arquivo gerado na aplicação com React 19 e React DOM 19.
+
+```bash
+npm install /caminho/para/benquerer-0.1.0.tgz
+```
+
+## Render your first component
+
+Importe `benquerer/styles.css` no ponto de entrada da aplicação para carregar os estilos, as fontes e os tokens.
+
+```tsx
+import { Button } from 'benquerer';
+import 'benquerer/styles.css';
+
+export function ContinueButton({ onContinue }: { onContinue: () => void }) {
+  return <Button onClick={onContinue}>Continuar</Button>;
+}
+```
+
+<Canvas of={ButtonStories.Playground} sourceState="none" />
+
+## Apply a theme
+
+O tema Claro é o padrão. Use `data-benquerer-theme="dark"` no elemento `html` ou no contêiner que deve receber o tema Escuro.
+
+```tsx
+<main data-benquerer-theme="dark">
+  <ContinueButton onContinue={goToNextStep} />
+</main>
+```
+
+## Explore the catalog
+
+- <a href="./?path=/docs/components-button--docs" target="_top">
+    Components / Button
+  </a>
+  mostra variantes, tamanhos, estados e uso pelo teclado.
+- <a href="./?path=/docs/tokens-source--docs" target="_top">
+    Tokens / Source
+  </a>
+  mostra as coleções exportadas do Figma e como consumir os tokens.
+- <a href="./?path=/docs/safety-protection-confirmation--docs" target="_top">
+    Safety / Protection Confirmation
+  </a>
+  mostra como explicar uma ação de proteção antes de pedir confirmação.

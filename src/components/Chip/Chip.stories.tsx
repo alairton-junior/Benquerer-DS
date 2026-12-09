@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { userEvent } from 'storybook/test';
 import { useState } from 'react';
 import { Chip } from './Chip';
 
@@ -11,26 +12,26 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Category: Story = {
-  args: { children: 'Acessibilidade', variant: 'category' },
+  args: { children: 'Acessibilidade', type: 'category' },
 };
 
 export const Filter: Story = {
-  args: { children: 'Acessibilidade', variant: 'filter' },
+  args: { children: 'Acessibilidade', type: 'filter' },
 };
 
 export const Selected: Story = {
-  args: { children: 'Acessibilidade', variant: 'filter', defaultPressed: true },
+  args: { children: 'Acessibilidade', type: 'filter', defaultPressed: true },
 };
 
 export const Disabled: Story = {
-  args: { children: 'Acessibilidade', variant: 'filter', disabled: true },
+  args: { children: 'Acessibilidade', type: 'filter', disabled: true },
 };
 
 function RemovableExample() {
   const [visible, setVisible] = useState(true);
   return visible ? (
     <Chip
-      variant="removable"
+      type="removable"
       removeLabel="Remover Acessibilidade"
       onRemove={() => setVisible(false)}
     >
@@ -44,4 +45,11 @@ function RemovableExample() {
 export const Removable: Story = {
   args: { children: 'Acessibilidade' },
   render: () => <RemovableExample />,
+};
+
+export const Focus: Story = {
+  args: { children: 'Acessibilidade', type: 'filter' },
+  play: async () => {
+    await userEvent.tab();
+  },
 };

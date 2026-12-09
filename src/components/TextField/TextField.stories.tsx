@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { userEvent } from 'storybook/test';
 import { TextField } from './TextField';
 
 const meta = {
@@ -27,6 +28,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+export const Focus: Story = {
+  play: async () => {
+    await userEvent.tab();
+  },
+};
 export const Filled: Story = { args: { defaultValue: 'ana@exemplo.com' } };
 export const Error: Story = {
   args: { errorMessage: 'Informe um e-mail no formato nome@exemplo.com.' },

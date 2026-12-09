@@ -1,3 +1,5 @@
+/* Gerado por npm run tokens:generate a partir de figma-variables.json. */
+
 :root {
   --benquerer-size-icon-xs: var(--benquerer-dimension-12);
   --benquerer-size-icon-sm: var(--benquerer-dimension-16);

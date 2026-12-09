@@ -1,3 +1,5 @@
+/* Gerado por npm run tokens:generate a partir de figma-variables.json. */
+
 :root {
   --benquerer-radius-none: var(--benquerer-dimension-0);
   --benquerer-radius-sm: var(--benquerer-dimension-4);

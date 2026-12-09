@@ -1,3 +1,5 @@
+/* Gerado por npm run tokens:generate a partir de figma-variables.json. */
+
 :where(:root, [data-benquerer-theme='light']) {
   --benquerer-color-surface-canvas: var(--benquerer-neutral-25);
   --benquerer-color-surface-default: var(--benquerer-neutral-0);
@@ -90,7 +92,9 @@
   --benquerer-color-action-button-red-solid: var(--benquerer-red-800);
   --benquerer-color-accent-decorative: var(--benquerer-orange-500);
   --benquerer-color-experience-create-background: var(--benquerer-lilac-200);
-  --benquerer-color-experience-explore-background: var(--benquerer-lime-200);
+  --benquerer-color-experience-participate-background: var(
+    --benquerer-lime-200
+  );
   --benquerer-color-experience-discover-background: var(--benquerer-aqua-200);
   --benquerer-color-experience-discover-foreground: var(--benquerer-navy-700);
   --benquerer-color-brand-primary: var(--benquerer-navy-700);
@@ -98,7 +102,9 @@
   --benquerer-color-brand-secondary: var(--benquerer-orange-500);
   --benquerer-color-brand-on-secondary: var(--benquerer-navy-950);
   --benquerer-color-experience-create-foreground: var(--benquerer-navy-700);
-  --benquerer-color-experience-explore-foreground: var(--benquerer-navy-700);
+  --benquerer-color-experience-participate-foreground: var(
+    --benquerer-navy-700
+  );
   --benquerer-color-safety-shield-background: var(--benquerer-aqua-50);
   --benquerer-color-safety-shield-foreground: var(--benquerer-aqua-900);
   --benquerer-color-safety-protected-background: var(--benquerer-lilac-50);
@@ -107,6 +113,13 @@
   --benquerer-color-safety-care-foreground: var(--benquerer-lime-800);
   --benquerer-color-safety-sensitive-overlay: var(--benquerer-navy-950);
   --benquerer-color-safety-sensitive-foreground: var(--benquerer-neutral-0);
+  --benquerer-color-action-solid-label: var(--benquerer-neutral-0);
+  --benquerer-color-experience-explore-background: var(
+    --benquerer-color-experience-participate-background
+  );
+  --benquerer-color-experience-explore-foreground: var(
+    --benquerer-color-experience-participate-foreground
+  );
 }
 
 :where([data-benquerer-theme='dark']) {
@@ -199,7 +212,9 @@
   --benquerer-color-action-button-red-solid: var(--benquerer-red-600);
   --benquerer-color-accent-decorative: var(--benquerer-orange-500);
   --benquerer-color-experience-create-background: var(--benquerer-lilac-700);
-  --benquerer-color-experience-explore-background: var(--benquerer-lime-700);
+  --benquerer-color-experience-participate-background: var(
+    --benquerer-lime-700
+  );
   --benquerer-color-experience-discover-background: var(--benquerer-aqua-700);
   --benquerer-color-experience-discover-foreground: var(--benquerer-neutral-0);
   --benquerer-color-brand-primary: var(--benquerer-navy-700);
@@ -207,7 +222,9 @@
   --benquerer-color-brand-secondary: var(--benquerer-orange-500);
   --benquerer-color-brand-on-secondary: var(--benquerer-navy-950);
   --benquerer-color-experience-create-foreground: var(--benquerer-neutral-0);
-  --benquerer-color-experience-explore-foreground: var(--benquerer-neutral-0);
+  --benquerer-color-experience-participate-foreground: var(
+    --benquerer-neutral-0
+  );
   --benquerer-color-safety-shield-background: var(--benquerer-aqua-900);
   --benquerer-color-safety-shield-foreground: var(--benquerer-aqua-200);
   --benquerer-color-safety-protected-background: var(--benquerer-lilac-900);
@@ -216,4 +233,11 @@
   --benquerer-color-safety-care-foreground: var(--benquerer-lime-200);
   --benquerer-color-safety-sensitive-overlay: var(--benquerer-neutral-950);
   --benquerer-color-safety-sensitive-foreground: var(--benquerer-navy-50);
+  --benquerer-color-action-solid-label: var(--benquerer-neutral-0);
+  --benquerer-color-experience-explore-background: var(
+    --benquerer-color-experience-participate-background
+  );
+  --benquerer-color-experience-explore-foreground: var(
+    --benquerer-color-experience-participate-foreground
+  );
 }

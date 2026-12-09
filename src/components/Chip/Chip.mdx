@@ -5,7 +5,7 @@ import * as Stories from './Chip.stories';
 
 # Chip
 
-Use `category` para exibir uma categoria, `filter` para alternar uma seleção e `removable` para remover um item. No filtro, use `pressed` e `onPressedChange` para controlar a seleção, ou `defaultPressed` para definir apenas o estado inicial. No chip removível, informe `removeLabel` e atualize a lista em `onRemove`. Se a ação remover o elemento focado, mova o foco para o próximo item ou controle relevante.
+Use `type="category"` para exibir uma categoria, `type="filter"` para alternar uma seleção e `type="removable"` para remover um item. No filtro, use `pressed` e `onPressedChange` para controlar a seleção, ou `defaultPressed` para definir apenas o estado inicial. No chip removível, informe `removeLabel` e atualize a lista em `onRemove`. Se a ação remover o elemento focado, mova o foco para o próximo item ou controle relevante.
 
 [Referência no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS?node-id=472-13)
 
@@ -16,3 +16,9 @@ Use `category` para exibir uma categoria, `filter` para alternar uma seleção e
 <Canvas of={Stories.Selected} />
 <Canvas of={Stories.Disabled} />
 <Canvas of={Stories.Removable} />
+
+## Focus
+
+Pressione Tab para focar o controle pelo teclado.
+
+<Canvas of={Stories.Focus} />

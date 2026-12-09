@@ -1,0 +1,106 @@
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--benquerer-space-2);
+  min-block-size: var(--benquerer-size-control-lg);
+  padding-inline: var(--benquerer-space-1) var(--benquerer-space-2);
+  border-radius: var(--benquerer-shape-control);
+  color: var(--benquerer-color-text-primary);
+}
+
+.field:not([data-disabled]):hover {
+  background: var(--benquerer-color-surface-subtle);
+}
+
+.field:has(.control:focus-visible) {
+  outline: 2px solid var(--benquerer-color-focus-ring);
+  outline-offset: var(--benquerer-space-half);
+}
+
+.field[data-disabled] {
+  color: var(--benquerer-color-text-secondary);
+}
+
+.control {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--benquerer-size-icon-lg);
+  block-size: var(--benquerer-size-icon-lg);
+  padding: 0;
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-contrast-border);
+  border-radius: var(--benquerer-shape-mark);
+  background: var(--benquerer-color-surface-default);
+  color: var(--benquerer-color-content-on-action-primary);
+  cursor: pointer;
+}
+
+.control:focus-visible {
+  outline: none;
+}
+
+.control:is([data-state='checked'], [data-state='indeterminate']) {
+  border-color: var(--benquerer-color-background-action-primary);
+  background: var(--benquerer-color-background-action-primary);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--benquerer-color-feedback-danger-foreground);
+}
+
+.control:disabled {
+  border-color: var(--benquerer-color-text-disabled);
+  background: var(--benquerer-color-action-disabled-background);
+  color: var(--benquerer-color-action-disabled-label);
+  cursor: default;
+}
+
+.indicator {
+  display: flex;
+}
+
+.indicator svg,
+.error svg {
+  flex: none;
+  inline-size: var(--benquerer-size-icon-sm);
+  block-size: var(--benquerer-size-icon-sm);
+}
+
+.indicator[data-state='checked'] .minus,
+.indicator[data-state='indeterminate'] .check {
+  display: none;
+}
+
+.copy {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.label::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  cursor: pointer;
+}
+
+.field[data-disabled] .label::after {
+  cursor: default;
+}
+
+.description {
+  color: var(--benquerer-contrast-secondary);
+}
+
+.error {
+  display: flex;
+  align-items: baseline;
+  gap: var(--benquerer-space-1);
+  color: var(--benquerer-color-feedback-danger-foreground);
+}
+
+.error svg {
+  align-self: start;
+  margin-block-start: var(--benquerer-space-half);
+}

@@ -33,3 +33,25 @@ export type {
   ToastProviderProps,
   ToastVariant,
 } from './components/Toast/Toast.js';
+export { Card } from './components/Card/Card.js';
+export type { CardProps } from './components/Card/Card.js';
+export { Checkbox } from './components/Checkbox/Checkbox.js';
+export type { CheckboxProps } from './components/Checkbox/Checkbox.js';
+export { Alert } from './components/Alert/Alert.js';
+export type { AlertProps, AlertTone } from './components/Alert/Alert.js';
+export { Comment } from './components/Comment/Comment.js';
+export type { CommentProps } from './components/Comment/Comment.js';
+export { ProtectionConfirmation } from './components/Safety/ProtectionConfirmation.js';
+export type {
+  ProtectionAction,
+  ProtectionConfirmationProps,
+} from './components/Safety/ProtectionConfirmation.js';
+export { BreakReminder } from './components/Safety/BreakReminder.js';
+export type { BreakReminderProps } from './components/Safety/BreakReminder.js';
+export { PrePostWarning } from './components/Safety/PrePostWarning.js';
+export type { PrePostWarningProps } from './components/Safety/PrePostWarning.js';
+export { WhyAmISeeingThis } from './components/Safety/WhyAmISeeingThis.js';
+export type {
+  RecommendationReason,
+  WhyAmISeeingThisProps,
+} from './components/Safety/WhyAmISeeingThis.js';

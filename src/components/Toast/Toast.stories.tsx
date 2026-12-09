@@ -4,17 +4,17 @@ import { Button } from '../Button/Button';
 import { Toast, ToastProvider } from './Toast';
 import type { ToastProps } from './Toast';
 
-function ToastExample({ variant, children }: ToastProps) {
+function ToastExample({ type, children }: ToastProps) {
   const [open, setOpen] = useState(false);
   const [feedback, setFeedback] = useState('');
   const action =
-    variant === 'protection'
+    type === 'protection'
       ? {
           label: 'Desfazer',
           altText: 'Desfaça o bloqueio nas configurações de privacidade.',
           onClick: () => setFeedback('Bloqueio desfeito.'),
         }
-      : variant === 'error'
+      : type === 'error'
         ? {
             label: 'Tentar de novo',
             altText: 'Volte ao formulário para tentar enviar novamente.',
@@ -32,12 +32,7 @@ function ToastExample({ variant, children }: ToastProps) {
       >
         Mostrar notificação
       </Button>
-      <Toast
-        open={open}
-        onOpenChange={setOpen}
-        variant={variant}
-        action={action}
-      >
+      <Toast open={open} onOpenChange={setOpen} type={type} action={action}>
         {children}
       </Toast>
       {feedback && <span role="status">{feedback}</span>}
@@ -55,19 +50,19 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Info: Story = { args: { variant: 'info' } };
+export const Info: Story = { args: { type: 'info' } };
 export const Success: Story = {
   args: {
-    variant: 'success',
+    type: 'success',
     children: 'Vídeo publicado para seguidores aprovados.',
   },
 };
 export const Protection: Story = {
   args: {
-    variant: 'protection',
+    type: 'protection',
     children: '@ana.lu foi bloqueada. Ela não será avisada.',
   },
 };
 export const Error: Story = {
-  args: { variant: 'error', children: 'Não foi possível enviar.' },
+  args: { type: 'error', children: 'Não foi possível enviar.' },
 };

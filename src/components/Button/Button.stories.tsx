@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { userEvent } from 'storybook/test';
 import { ArrowLeft, ArrowRight, Check, Plus, Search } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from './Button';
@@ -132,6 +133,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const Focus: Story = {
+  play: async () => {
+    await userEvent.tab();
+  },
+};
 
 export const Variants: Story = {
   render: (args) => (

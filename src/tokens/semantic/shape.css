@@ -1,3 +1,5 @@
+/* Gerado por npm run tokens:generate a partir de figma-variables.json. */
+
 :root {
   --benquerer-shape-control: var(--benquerer-radius-md);
   --benquerer-shape-panel: var(--benquerer-radius-lg);

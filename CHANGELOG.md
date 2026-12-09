@@ -2,6 +2,17 @@
 
 ## Em desenvolvimento
 
+### Adicionado
+
+- Card de vídeo, Checkbox, Alert e Comment.
+- Protection Confirmation, Break Reminder, Pre-post Warning e Why Am I Seeing This.
+- Entrada `benquerer/tokens.json` com as variáveis do Figma e geração das folhas de fundações com aliases e modos.
+- Painel de acessibilidade no Storybook, stories de foco e testes com Vitest, Testing Library e axe.
+
+### Alterado
+
+- Use `type` para a aparência de Chip, Dialog e Toast e `emphasis` no Icon Button. `variant` continua aceito. No Toast, use `announcementType` para definir a prioridade do anúncio.
+
 ## 0.1.0 — 2026-12-07
 
 Primeira versão local do Benquerer para aplicações React.

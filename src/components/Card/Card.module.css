@@ -1,0 +1,71 @@
+.card {
+  display: grid;
+  gap: calc(var(--benquerer-space-2) + var(--benquerer-space-half));
+  inline-size: min(100%, var(--benquerer-size-sidebar-sm));
+  border-radius: var(--benquerer-dimension-16);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.card:hover {
+  text-decoration: underline;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--benquerer-color-focus-ring);
+  outline-offset: var(--benquerer-space-half);
+}
+
+.thumbnail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--benquerer-space-2);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: inherit;
+  color: var(--benquerer-color-text-secondary);
+  background: var(--benquerer-color-surface-subtle);
+}
+
+.thumbnail[data-sensitive] {
+  color: var(--benquerer-color-safety-sensitive-foreground);
+  background: var(--benquerer-color-safety-sensitive-overlay);
+}
+
+.image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.icon {
+  inline-size: var(--benquerer-size-control-md);
+  block-size: var(--benquerer-size-control-md);
+}
+
+.duration {
+  position: absolute;
+  inset: auto auto var(--benquerer-space-3) var(--benquerer-space-3);
+  padding: var(--benquerer-space-half) var(--benquerer-space-2);
+  border-radius: var(--benquerer-shape-mark);
+  color: var(--benquerer-color-safety-sensitive-foreground);
+  background: var(--benquerer-color-safety-sensitive-overlay);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--benquerer-space-2);
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
