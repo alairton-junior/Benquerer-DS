@@ -1,8 +1,10 @@
+const isabellePortrait = 'feed/covers/feedBia.png';
+
 export const isabelleHandbold = {
   id: 'isabelle-handbold',
   name: 'Isabelle Handbold',
   initials: 'IH',
-  avatar: 'feed/avatars/isabelle-handbold.jpg',
+  avatar: isabellePortrait,
 };
 
 export interface Post {
@@ -20,7 +22,7 @@ export const posts: readonly Post[] = [
     creator: isabelleHandbold,
     caption: 'Amigurumi e escolha de fios para o próximo projeto de crochê.',
     video: 'feed/videos/feed-atelie.mp4',
-    cover: 'feed/covers/amigurumi.jpg',
+    cover: isabellePortrait,
     duration: '3:28',
   },
   {
