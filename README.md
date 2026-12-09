@@ -48,24 +48,28 @@ Os componentes de segurança expõem callbacks para que a aplicação aplique as
 
 ## Distribuição
 
+Após a publicação da versão, instale a biblioteca com `npm install benquerer-ds`.
+
 O pacote foi preparado para consumo via ESM em aplicações com React 19. React e React DOM são dependências de desenvolvimento e `peerDependencies`. O Vite os mantém externos, inclusive seus subcaminhos, para que a aplicação consumidora forneça uma única instalação.
 
-Importe `benquerer/styles.css` para carregar os estilos dos componentes, as fontes e todos os tokens. Use `benquerer/foundations.css` para carregar apenas as fundações, ou `benquerer/colors.css` para carregar as cores. As fontes são distribuídas no subconjunto latino.
+O npm instala Radix UI, Class Variance Authority e Lucide React como dependências de execução da biblioteca.
 
-Use `benquerer/tokens.json` para consumir a exportação das variáveis do Figma em ferramentas. O JSON preserva os modos e aliases. O build gera as folhas de fundações com os nomes CSS do Benquerer. Consulte **Tokens / Source** no Storybook para ver as coleções.
+Importe `benquerer-ds/styles.css` para carregar os estilos dos componentes, as fontes e todos os tokens. Use `benquerer-ds/foundations.css` para carregar apenas as fundações, ou `benquerer-ds/colors.css` para carregar as cores. As fontes são distribuídas no subconjunto latino.
+
+Use `benquerer-ds/tokens.json` para consumir a exportação das variáveis do Figma em ferramentas. O JSON preserva os modos e aliases. O build gera as folhas de fundações com os nomes CSS do Benquerer. Consulte **Tokens / Source** no Storybook para ver as coleções.
 
 Use `data-benquerer-theme="dark"` no contêiner para aplicar o tema Escuro. A classe `.benquerer-grid` aplica o grid responsivo do Figma.
 
 ```tsx
-import { Button } from 'benquerer';
-import 'benquerer/styles.css';
+import { Button } from 'benquerer-ds';
+import 'benquerer-ds/styles.css';
 
 export function SaveButton() {
   return <Button type="submit">Salvar preferência</Button>;
 }
 ```
 
-O Button usa Class Variance Authority e o catálogo de ícones usa Lucide React. O campo `private` bloqueia a publicação enquanto o projeto está em fase inicial. A publicação futura exige definir o nome definitivo no npm e remover esse bloqueio.
+O Button usa Class Variance Authority e o catálogo de ícones usa Lucide React.
 
 ## Contribuição
 
@@ -73,7 +77,7 @@ Consulte o [guia de contribuição](CONTRIBUTING.md) para executar o catálogo, 
 
 ## Versionamento
 
-O Benquerer usa versionamento semântico (`MAJOR.MINOR.PATCH`). A série `0.x` é de desenvolvimento inicial. A API pública inclui os exports de JavaScript e TypeScript, as entradas CSS, `benquerer/tokens.json` e os tokens semânticos documentados.
+O Benquerer usa versionamento semântico (`MAJOR.MINOR.PATCH`). A série `0.x` é de desenvolvimento inicial. A API pública inclui os exports de JavaScript e TypeScript, as entradas CSS, `benquerer-ds/tokens.json` e os tokens semânticos documentados.
 
 | Mudança                                                                  | Incremento                                    |
 | ------------------------------------------------------------------------ | --------------------------------------------- |
@@ -91,3 +95,10 @@ Para preparar uma versão:
 2. Atualize `package.json` e `package-lock.json` juntos com `npm version <versão> --no-git-tag-version`.
 3. Execute `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run tokens:check`, `npm run build`, `npm run build-storybook` e `npm pack --dry-run`.
 4. Faça o commit `chore(release): v<versão>` e crie uma tag anotada `v<versão>` no commit validado.
+
+## Publicação no npm
+
+1. No commit da versão, confirme que `package.json`, `package-lock.json`, o changelog e a tag apontam para a mesma versão.
+2. Execute `npm publish --dry-run` para conferir o conteúdo e o destino antes de publicar.
+3. Autentique-se com `npm login` e execute `npm publish`. O manifesto configura o pacote `benquerer-ds` como público em `registry.npmjs.org`. O npm executa o build por meio de `prepack`.
+4. Confirme a publicação com `npm view benquerer-ds@<versão> version --registry=https://registry.npmjs.org/`.

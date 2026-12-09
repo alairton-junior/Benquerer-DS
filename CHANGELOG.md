@@ -2,12 +2,15 @@
 
 ## Em desenvolvimento
 
+## 0.2.0 — 2026-12-09
+
 ### Adicionado
 
 - Card de vídeo, Checkbox, Alert e Comment.
 - Protection Confirmation, Break Reminder, Pre-post Warning e Why Am I Seeing This.
-- Entrada `benquerer/tokens.json` com as variáveis do Figma e geração das folhas de fundações com aliases e modos.
+- Entrada `benquerer-ds/tokens.json` com as variáveis do Figma e geração das folhas de fundações com aliases e modos.
 - Painel de acessibilidade no Storybook, stories de foco e testes com Vitest, Testing Library e axe.
+- Configuração de distribuição pública do pacote `benquerer-ds` no npm.
 
 ### Alterado
 

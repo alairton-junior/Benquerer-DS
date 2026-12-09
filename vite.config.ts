@@ -21,7 +21,8 @@ export default defineConfig({
       cssFileName: 'colors',
     },
     rolldownOptions: {
-      external: /^(react|react-dom)(\/|$)/,
+      external:
+        /^(react|react-dom|radix-ui|class-variance-authority|lucide-react)(\/|$)/,
     },
   },
 });

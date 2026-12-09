@@ -20,19 +20,21 @@ O catálogo abre em `http://localhost:6006`. Use a barra lateral para explorar o
 
 ## Install the library
 
-O pacote é privado. Para usar a versão local em outra aplicação, execute `npm pack` na raiz do Benquerer e instale o arquivo gerado na aplicação com React 19 e React DOM 19.
+Em uma aplicação com React 19 e React DOM 19, instale o pacote pelo npm.
 
 ```bash
-npm install /caminho/para/benquerer-0.1.0.tgz
+npm install benquerer-ds
 ```
+
+Para testar uma versão local da biblioteca, execute `npm pack` na raiz do Benquerer e instale o arquivo `.tgz` gerado na aplicação.
 
 ## Render your first component
 
-Importe `benquerer/styles.css` no ponto de entrada da aplicação para carregar os estilos, as fontes e os tokens.
+Importe `benquerer-ds/styles.css` no ponto de entrada da aplicação para carregar os estilos, as fontes e os tokens.
 
 ```tsx
-import { Button } from 'benquerer';
-import 'benquerer/styles.css';
+import { Button } from 'benquerer-ds';
+import 'benquerer-ds/styles.css';
 
 export function ContinueButton({ onContinue }: { onContinue: () => void }) {
   return <Button onClick={onContinue}>Continuar</Button>;

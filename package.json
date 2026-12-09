@@ -1,9 +1,17 @@
 {
-  "name": "benquerer",
-  "version": "0.1.0",
-  "private": true,
+  "name": "benquerer-ds",
+  "version": "0.2.0",
   "description": "Design system para aplicações web React.",
   "type": "module",
+  "homepage": "https://benquerer-storybook.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alairton-junior/Benquerer-DS.git"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "engines": {
     "node": ">=24"
   },
