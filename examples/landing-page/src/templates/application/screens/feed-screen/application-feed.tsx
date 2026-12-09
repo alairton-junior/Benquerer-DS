@@ -146,33 +146,33 @@ function FeedPost({
       <div className={styles.scrim} aria-hidden="true" />
       <div className={styles.actions}>
         <IconButton
-          emphasis="primary"
-          icon={<Heart fill={liked ? 'currentColor' : 'none'} />}
+          emphasis="onMedia"
+          icon={<Heart fill="currentColor" />}
           aria-label="Curtir"
           toggled={liked}
           onClick={onLike}
         />
         <IconButton
-          emphasis="primary"
+          emphasis="onMedia"
           icon={<MessageCircle />}
           aria-label="Comentários"
           onClick={(event) => open('comments', event)}
         />
         <IconButton
-          emphasis="primary"
+          emphasis="onMedia"
           icon={<Share2 />}
           aria-label="Compartilhar"
           onClick={onShare}
         />
         <IconButton
-          emphasis="primary"
-          icon={<Bookmark fill={saved ? 'currentColor' : 'none'} />}
+          emphasis="onMedia"
+          icon={<Bookmark fill="currentColor" />}
           aria-label="Salvar"
           toggled={saved}
           onClick={onSave}
         />
         <IconButton
-          emphasis="primary"
+          emphasis="onMedia"
           icon={<Ellipsis />}
           aria-label="Opções do vídeo"
           onClick={(event) => open('options', event)}

@@ -34,4 +34,4 @@ A revisão comparou os nomes e os modos das 16 coleções. Os valores e aliases 
 
 - [Cores semânticas](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS?node-id=443-284). A coleção tem 102 variáveis em Claro e Escuro. A fonte registra cinco papéis de mídia e os aliases neutros de interação. A geração CSS resolve os aliases de contraste no elemento que define o tema.
 - [Download na landing escura](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS?node-id=674-968). O mesmo `Button variant="surface" color="neutral"` aparece em Claro e Escuro. A superfície recebe borda e os estados de interação usam os aliases sutis.
-- [Feed do protótipo](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS?node-id=645-3). O arquivo usa Icon Button com ênfase `onMedia` nas ações sobre vídeo. Na aplicação de exemplo, essas ações usam `primary`. Curtir e salvar expõem `aria-pressed`.
+- [Feed do protótipo](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS?node-id=645-3). O Figma e a aplicação de exemplo usam Icon Button com ênfase `onMedia` nas ações laterais do vídeo. Curtir e salvar expõem `aria-pressed`.
