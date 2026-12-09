@@ -32,9 +32,11 @@ export function DeliverablesSection({
           <li key={href}>
             <a
               href={href}
+              target="_blank"
+              rel="noopener"
               className={styles.tile}
               data-tone={tone}
-              aria-label={title}
+              aria-label={`${title} (abre em nova aba)`}
             >
               <div className={styles.icons}>
                 <span className={styles.tileIcon}>
