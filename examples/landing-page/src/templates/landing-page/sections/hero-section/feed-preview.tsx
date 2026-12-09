@@ -11,7 +11,7 @@ export function FeedPreview() {
           className={styles.screen}
           role="region"
           tabIndex={0}
-          aria-label="Prévia do feed de Isabelle Rimbold. Role para ver as publicações."
+          aria-label="Prévia do feed de Isabelle Handbold. Role para ver as publicações."
         >
           {posts.map(({ id, creator, video, caption }) => (
             <article className={styles.post} key={id} aria-label={caption}>

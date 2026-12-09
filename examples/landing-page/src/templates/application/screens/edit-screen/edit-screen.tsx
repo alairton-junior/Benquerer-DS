@@ -1,14 +1,16 @@
-import { Button, TextField } from 'benquerer-ds';
+import { Avatar, Button, TextField } from 'benquerer-ds';
 import { ScreenHeader } from '../../components/screen-header';
 import screenLayout from '../../screen-layout.module.css';
 
 export function EditProfileScreen({
   name,
+  avatar,
   onName,
   onBack,
   onSave,
 }: {
   name: string;
+  avatar?: string;
   onName: (value: string) => void;
   onBack: () => void;
   onSave: (name: string) => void;
@@ -24,6 +26,7 @@ export function EditProfileScreen({
           onSave(name.trim());
         }}
       >
+        <Avatar size="xl" name={name} src={avatar} />
         <TextField
           label="Nome"
           value={name}

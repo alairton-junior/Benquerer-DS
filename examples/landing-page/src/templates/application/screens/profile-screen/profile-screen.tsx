@@ -1,36 +1,37 @@
-import { Badge, Button, Chip, IconButton, Text, Avatar } from 'benquerer-ds';
-import { CirclePlus, LockKeyhole, ShieldCheck } from 'lucide-react';
-import { AssetImage } from '../../../../components/asset-image';
+import { Avatar, Button, Chip, IconButton, Text } from 'benquerer-ds';
+import { ShieldCheck } from 'lucide-react';
+import type { MouseEvent, ReactNode } from 'react';
+import { asset } from '../../../../assets/asset-url';
+import type { Post } from '../../../../data/demo-posts';
 import { ScreenHeader } from '../../components/screen-header';
-import type { ReactNode } from 'react';
 import styles from './profile-screen.module.css';
 import screenLayout from '../../screen-layout.module.css';
 
 export function ProfileScreen({
-  name,
-  draftCount,
+  profile,
+  publishedPosts,
+  onOpenPost,
   showSaved,
   savedCards,
   onPrivacy,
   onEdit,
   onShare,
   onShowSaved,
-  onCreate,
 }: {
-  name: string;
-  draftCount: number;
+  profile: Post['creator'];
+  publishedPosts: readonly Post[];
+  onOpenPost: (event: MouseEvent<HTMLAnchorElement>, post: Post) => void;
   showSaved: boolean;
   savedCards: ReactNode;
   onPrivacy: () => void;
   onEdit: () => void;
   onShare: () => void;
   onShowSaved: (value: boolean) => void;
-  onCreate: () => void;
 }) {
   return (
     <section className={screenLayout.view}>
       <ScreenHeader
-        title="@lia.sol"
+        title="Perfil"
         action={
           <IconButton
             emphasis="tertiary"
@@ -44,25 +45,14 @@ export function ProfileScreen({
         <div className={styles.profileIntro}>
           <Avatar
             size="xl"
-            name={name}
-            initials={name
-              .split(/\s+/)
-              .slice(0, 2)
-              .map((part) => part[0])
-              .join('')}
+            name={profile.name}
+            initials={profile.initials}
+            src={asset(profile.avatar)}
           />
           <Text as="h2" variant="title-md">
-            {name}
+            {profile.name}
           </Text>
-          <div className={styles.badges}>
-            <Badge color="neutral">Perfil privado</Badge>
-            <Badge color="warning">Conta supervisionada</Badge>
-          </div>
         </div>
-        <Text variant="body-sm" tone="secondary" className={styles.profileNote}>
-          <LockKeyhole aria-hidden="true" /> Só você e seu responsável veem o
-          selo de supervisão.
-        </Text>
         <div className={styles.profileActions}>
           <Button variant="outline" color="neutral" onClick={onEdit}>
             Editar perfil
@@ -95,38 +85,39 @@ export function ProfileScreen({
           savedCards
         ) : (
           <>
-            <Text
-              variant="body-sm"
-              tone="secondary"
-              className={styles.profileNote}
-            >
-              <LockKeyhole aria-hidden="true" /> Só seguidores aprovados veem.
-              As visualizações aparecem só para você.
-            </Text>
             <Text variant="body-sm" tone="secondary">
-              4 capas de exemplo · {draftCount}{' '}
-              {draftCount === 1 ? 'rascunho' : 'rascunhos'}
+              {publishedPosts.length}{' '}
+              {publishedPosts.length === 1
+                ? 'vídeo publicado'
+                : 'vídeos publicados'}
             </Text>
             <div className={styles.profileGrid}>
-              <Button
-                variant="surface"
-                onClick={onCreate}
-                leftIcon={<CirclePlus />}
-              >
-                Novo vídeo
-              </Button>
-              {[
-                'application/profile/appProfileVideo1.png',
-                'application/profile/appProfileVideo2.png',
-                'feed/covers/feedBiaBase.png',
-                'application/profile/appProfileVideo4.png',
-              ].map((image, index) => (
-                <AssetImage
-                  key={image}
-                  name={image}
-                  alt={`Capa de exemplo ${index + 1}`}
-                  loading="lazy"
-                />
+              {publishedPosts.map((post) => (
+                <a
+                  key={post.id}
+                  href={`#${post.id}`}
+                  className={styles.publishedVideo}
+                  aria-label={post.caption}
+                  onClick={(event) => onOpenPost(event, post)}
+                >
+                  <video
+                    src={asset(post.video)}
+                    preload="metadata"
+                    muted
+                    playsInline
+                    disablePictureInPicture
+                    disableRemotePlayback
+                    aria-hidden="true"
+                  />
+                  <Text
+                    as="span"
+                    variant="label-sm"
+                    tone="inherit"
+                    className={styles.duration}
+                  >
+                    {post.duration}
+                  </Text>
+                </a>
               ))}
             </div>
           </>

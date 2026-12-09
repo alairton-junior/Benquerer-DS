@@ -1,51 +1,58 @@
 .profile {
-  background: var(--benquerer-color-surface-canvas);
-}
-.profile {
   display: grid;
   gap: var(--benquerer-space-3);
   padding: var(--benquerer-space-4);
+  background: var(--benquerer-color-surface-canvas);
 }
-.profile :is(h2, p) {
-  margin: 0;
-}
+
 .profileIntro {
   display: grid;
   justify-items: center;
   gap: var(--benquerer-space-2);
 }
-.badges,
+
 .profileActions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--benquerer-space-2);
-}
-.badges,
-.profileActions {
   justify-content: center;
-}
-.profileNote {
-  display: flex;
   gap: var(--benquerer-space-2);
-  align-items: center;
-}
-.profileNote > svg {
-  flex: none;
-  inline-size: var(--benquerer-size-icon-xs);
 }
 
 .profileGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--benquerer-space-2);
 }
-.profileGrid > * {
-  min-inline-size: 0;
+
+.publishedVideo {
+  position: relative;
+  display: block;
   aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--benquerer-shape-panel);
+  background: var(--benquerer-color-media-background);
+  color: var(--benquerer-color-media-foreground);
+  text-decoration: none;
 }
-.profileGrid > img {
+
+.publishedVideo:focus-visible {
+  outline: var(--benquerer-space-half) solid var(--benquerer-contrast-focus);
+  outline-offset: var(--benquerer-space-half);
+}
+
+.publishedVideo > video {
+  display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  border-radius: var(--benquerer-shape-panel);
+  pointer-events: none;
+}
+
+.duration {
+  position: absolute;
+  inset-block-end: var(--benquerer-space-2);
+  inset-inline-end: var(--benquerer-space-2);
+  padding: var(--benquerer-space-half) var(--benquerer-space-1);
+  border-radius: var(--benquerer-shape-control);
+  background: var(--benquerer-color-media-overlay);
 }

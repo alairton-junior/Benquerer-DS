@@ -7,7 +7,8 @@ import { ApplicationDialogs } from './components/application-dialogs/application
 import type { Overlay } from './components/application-dialogs/application-dialogs';
 import { PostCards } from './components/post-cards/post-cards';
 import { useTheme } from '../../hooks/use-theme';
-import { isabelleRimbold, posts } from '../../data/demo-posts';
+import { asset } from '../../assets/asset-url';
+import { isabelleHandbold, posts } from '../../data/demo-posts';
 import {
   OnboardingScreen,
   introduction,
@@ -57,8 +58,8 @@ export function Application() {
   const [feed, setFeed] = useState<FeedKind>('recommended');
   const [captions, setCaptions] = useState(false);
   const [personalized, setPersonalized] = useState(true);
-  const [selected, setSelected] = useState<Post>(
-    posts.find((post) => post.id === hash) ?? posts[0],
+  const [selectedPostId, setSelectedPostId] = useState(
+    posts.find((post) => post.id === hash)?.id ?? posts[0].id,
   );
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [protection, setProtection] = useState<ProtectionAction>('block');
@@ -71,7 +72,7 @@ export function Application() {
   const [liked, setLiked] = useState<ReadonlySet<string>>(new Set());
   const [saved, setSaved] = useState<ReadonlySet<string>>(new Set());
   const [followed, setFollowed] = useState<ReadonlySet<string>>(
-    new Set([isabelleRimbold.id]),
+    new Set([isabelleHandbold.id]),
   );
   const [watched, setWatched] = useState<ReadonlySet<string>>(new Set());
   const [commentEntries, setCommentEntries] = useState<
@@ -81,8 +82,8 @@ export function Application() {
   const [message, setMessage] = useState('');
   const [search, setSearch] = useState('');
   const [draft, setDraft] = useState('');
-  const [profileName, setProfileName] = useState('Lia Souza');
-  const [editedName, setEditedName] = useState('Lia Souza');
+  const [profileName, setProfileName] = useState(isabelleHandbold.name);
+  const [editedName, setEditedName] = useState(isabelleHandbold.name);
   const [showSaved, setShowSaved] = useState(false);
   const [privacy, setPrivacy] = useState<PrivacyPreferences>({
     approvedComments: true,
@@ -96,7 +97,12 @@ export function Application() {
   const dialogTrigger = useRef<HTMLElement | null>(null);
   const viewTrigger = useRef<HTMLElement | null>(null);
   const main = useRef<HTMLElement>(null);
-  const visiblePosts = posts.filter(
+  const profile = { ...isabelleHandbold, name: profileName };
+  const publishedPosts = posts.map((post) => ({ ...post, creator: profile }));
+  const selected =
+    publishedPosts.find((post) => post.id === selectedPostId) ??
+    publishedPosts[0];
+  const visiblePosts = publishedPosts.filter(
     (post) =>
       !blocked.has(post.creator.id) &&
       !mutedAccounts.has(post.creator.id) &&
@@ -138,7 +144,7 @@ export function Application() {
   }
 
   function openFromPost(action: PostAction, post: Post, trigger: HTMLElement) {
-    setSelected(post);
+    setSelectedPostId(post.id);
     if (action === 'comments' || action === 'profile') {
       viewTrigger.current = trigger;
       setReturnScreen('feed');
@@ -339,7 +345,7 @@ export function Application() {
                 onSearch={setSearch}
                 cards={
                   <PostCards
-                    posts={posts.filter(
+                    posts={publishedPosts.filter(
                       (post) =>
                         !blocked.has(post.creator.id) &&
                         !mutedAccounts.has(post.creator.id) &&
@@ -385,7 +391,7 @@ export function Application() {
                 }}
                 cards={
                   <PostCards
-                    posts={posts.filter(
+                    posts={publishedPosts.filter(
                       (post) =>
                         post.creator.id === selected.creator.id &&
                         !hidden.has(post.id),
@@ -397,12 +403,13 @@ export function Application() {
             )}
             {screen === 'profile' && (
               <ProfileScreen
-                name={profileName}
-                draftCount={drafts.length}
+                profile={profile}
+                publishedPosts={publishedPosts}
+                onOpenPost={openPost}
                 showSaved={showSaved}
                 savedCards={
                   <PostCards
-                    posts={posts.filter(
+                    posts={publishedPosts.filter(
                       (post) =>
                         saved.has(post.id) &&
                         !blocked.has(post.creator.id) &&
@@ -423,12 +430,12 @@ export function Application() {
                 }}
                 onShare={() => void share('perfil', 'do perfil')}
                 onShowSaved={setShowSaved}
-                onCreate={() => goTo('create')}
               />
             )}
             {screen === 'edit' && (
               <EditProfileScreen
                 name={editedName}
+                avatar={asset(profile.avatar)}
                 onName={setEditedName}
                 onBack={() => goTo('profile')}
                 onSave={(name) => {
