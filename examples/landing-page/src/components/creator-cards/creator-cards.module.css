@@ -1,0 +1,44 @@
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--benquerer-space-4);
+  align-items: center;
+  text-align: center;
+  padding: var(--creator-card-padding, var(--benquerer-space-8));
+  border: 1px solid var(--benquerer-color-border-default);
+  border-radius: var(--creator-card-radius, var(--benquerer-shape-panel));
+  background: var(--benquerer-color-surface-canvas);
+}
+
+.person .personRole {
+  align-self: center;
+}
+
+.portrait {
+  position: relative;
+  inline-size: min(100%, var(--creator-portrait-size, 144px));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: clip;
+  background: var(--benquerer-color-feedback-info-background);
+}
+
+.portrait[data-role='warning'] {
+  background: var(--benquerer-color-safety-care-background);
+}
+
+.portrait img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.person[data-compact] {
+  --creator-card-padding: var(--benquerer-space-2);
+  --creator-portrait-size: clamp(64px, 12dvh, 84px);
+  gap: var(--benquerer-space-2);
+}

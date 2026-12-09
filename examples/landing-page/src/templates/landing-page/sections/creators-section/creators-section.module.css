@@ -16,10 +16,6 @@
   grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
 }
 
-.people {
-  display: grid;
-}
-
 .resourceList {
   display: grid;
   gap: var(--benquerer-space-2);
@@ -39,47 +35,10 @@
 }
 
 .people {
+  --creator-card-radius: var(--page-card-radius);
+  display: grid;
   gap: var(--page-grid-gap);
-}
-
-.people {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.person {
-  display: flex;
-  flex-direction: column;
-  gap: var(--benquerer-space-4);
-  align-items: center;
-  text-align: center;
-  padding: var(--benquerer-space-8);
-  border: 1px solid var(--benquerer-color-border-default);
-  border-radius: var(--page-card-radius);
-  background: var(--benquerer-color-surface-canvas);
-}
-
-.person .personRole {
-  align-self: center;
-}
-
-.portrait {
-  inline-size: min(100%, 144px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  overflow: clip;
-  background: var(--benquerer-color-feedback-info-background);
-}
-
-.portrait[data-role='warning'] {
-  background: var(--benquerer-color-safety-care-background);
-}
-
-.portrait img {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: center 40%;
 }
 
 .creatorsCoral,
@@ -109,8 +68,8 @@
   .creatorsLayout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .person {
-    padding: var(--benquerer-space-6);
+  .people {
+    --creator-card-padding: var(--benquerer-space-6);
   }
 }
 

@@ -1,9 +1,9 @@
-import { Badge, Text } from 'benquerer-ds';
+import { Text } from 'benquerer-ds';
 import { BookOpen, CodeXml } from 'lucide-react';
 import { AssetImage } from '../../../../components/asset-image';
+import { CreatorCards } from '../../../../components/creator-cards/creator-cards';
 import { links } from '../../../../config/links';
 import { ActionLink } from '../../components/action-link';
-import { people } from './content';
 import type { Theme } from '../../../../hooks/use-theme';
 import styles from './creators-section.module.css';
 import layout from '../../landing-page.module.css';
@@ -61,22 +61,7 @@ export function CreatorsSection({ theme }: { theme: Theme }) {
             </a>
           </div>
         </div>
-        <div className={styles.people}>
-          {people.map((person) => (
-            <article className={styles.person} key={person.name}>
-              <div className={styles.portrait} data-role={person.color}>
-                <AssetImage name={person.image} loading="lazy" />
-              </div>
-              <Badge className={styles.personRole} color={person.color}>
-                {person.role}
-              </Badge>
-              <Text as="h3" variant="heading-h4">
-                {person.name}
-              </Text>
-              <Text tone="secondary">{person.description}</Text>
-            </article>
-          ))}
-        </div>
+        <CreatorCards className={styles.people} />
       </div>
     </section>
   );

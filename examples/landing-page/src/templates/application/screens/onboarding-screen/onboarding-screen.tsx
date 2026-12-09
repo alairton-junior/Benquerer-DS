@@ -1,5 +1,6 @@
 import { Button, Logo, Text } from 'benquerer-ds';
 import { AssetImage } from '../../../../components/asset-image';
+import { CreatorCards } from '../../../../components/creator-cards/creator-cards';
 import styles from './onboarding-screen.module.css';
 
 export const introduction = [
@@ -18,6 +19,11 @@ export const introduction = [
     title: 'Segurança desde o primeiro toque.',
     text: 'Silenciar, denunciar e bloquear ficam sempre por perto. Contas de 12 a 15 anos começam com proteção máxima e com um responsável.',
   },
+  {
+    label: 'Quem criou',
+    title: 'Feito com cuidado por duas pessoas.',
+    text: 'Desenhamos e programamos juntos o app e o design system Benquerer.',
+  },
 ] as const;
 
 export function OnboardingScreen({
@@ -32,7 +38,7 @@ export function OnboardingScreen({
   const { label, title, text } = introduction[step] ?? introduction[0];
   const last = step === introduction.length - 1;
   return (
-    <section className={styles.intro}>
+    <section className={styles.intro} data-team={last || undefined}>
       <div className={styles.introBrand}>
         {[1, 2, 3, 4, 5].map((shape) => (
           <AssetImage
@@ -57,8 +63,10 @@ export function OnboardingScreen({
           {title}
         </Text>
         <Text tone="secondary">{text}</Text>
+        {last && <CreatorCards className={styles.creators} compact />}
         <div
           className={styles.introSteps}
+          role="group"
           aria-label={`Etapa ${step + 1} de ${introduction.length}`}
         >
           {introduction.map((item, index) => (
