@@ -43,11 +43,6 @@
   background: var(--benquerer-color-surface-canvas);
   color: var(--benquerer-color-brand-secondary);
   border-radius: 50%;
-  cursor: pointer;
-}
-
-.sampleLike[aria-pressed='true'] {
-  color: var(--benquerer-red-600);
 }
 
 .sampleTab {

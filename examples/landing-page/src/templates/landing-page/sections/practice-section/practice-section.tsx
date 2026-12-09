@@ -23,7 +23,7 @@ export function PracticeSection() {
           Veja na prática
         </Text>
         <Text tone="secondary">
-          Componentes reais do benquerer, como aparecem no app.
+          Exemplos visuais dos componentes, como aparecem no app.
         </Text>
         <SafetyDemonstrations />
       </div>

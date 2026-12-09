@@ -1,6 +1,5 @@
 import { Badge, Chip, Text } from 'benquerer-ds';
 import { CirclePlay, Globe, HandHeart, Heart, ShieldCheck } from 'lucide-react';
-import { useState } from 'react';
 import { AssetImage } from '../../../../components/asset-image';
 import { principles } from './content';
 import styles from './design-system-section.module.css';
@@ -9,9 +8,6 @@ import layout from '../../landing-page.module.css';
 const principleIcons = [Globe, ShieldCheck, HandHeart];
 
 export function DesignSystemSection() {
-  const [following, setFollowing] = useState(true);
-  const [liked, setLiked] = useState(false);
-
   return (
     <section
       id="design-system"
@@ -44,25 +40,15 @@ export function DesignSystemSection() {
             className={styles.componentSamples}
             aria-label="Amostras de componentes"
           >
-            <button
-              type="button"
-              className={styles.sampleLike}
-              aria-label="Curtir exemplo"
-              aria-pressed={liked}
-              onClick={() => setLiked(!liked)}
-            >
-              <Heart size={24} fill="currentColor" aria-hidden="true" />
-            </button>
+            <span className={styles.sampleLike} aria-hidden="true">
+              <Heart size={24} fill="currentColor" />
+            </span>
             <Badge color="warning">Conta supervisionada</Badge>
             <span className={styles.sampleTab}>
               <CirclePlay size={22} aria-hidden="true" />
               Início
             </span>
-            <Chip
-              type="filter"
-              pressed={following}
-              onPressedChange={setFollowing}
-            >
+            <Chip type="filter" pressed disabled>
               Seguidores
             </Chip>
           </div>

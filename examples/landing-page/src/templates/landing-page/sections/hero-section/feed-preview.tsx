@@ -21,6 +21,8 @@ export function FeedPreview() {
                 preload="metadata"
                 muted
                 playsInline
+                disablePictureInPicture
+                disableRemotePlayback
                 aria-hidden="true"
               />
               <div className={styles.postDetails}>

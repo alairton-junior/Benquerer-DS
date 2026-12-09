@@ -61,12 +61,9 @@
   inline-size: 100%;
 }
 
-.demoPanel > div[role='status']:empty,
-.demoFrame > div[role='status']:empty {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  clip-path: inset(50%);
+.pausePanel {
+  color: var(--benquerer-color-safety-care-foreground);
+  background: var(--benquerer-color-safety-care-background);
 }
 
 .demoEyebrow,
