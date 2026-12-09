@@ -41,13 +41,19 @@ export function OnboardingScreen({
             className={styles.introShape}
           />
         ))}
-        <Logo format="full" size="sm" mode="dark" aria-label="Benquerer" />
+        <Logo
+          className={styles.introLogo}
+          format="full"
+          size="sm"
+          mode="dark"
+          aria-label="Benquerer"
+        />
       </div>
       <div className={styles.introCopy}>
         <Text as="p" variant="label-sm" tone="secondary">
           {label}
         </Text>
-        <Text as="h1" variant="title-lg">
+        <Text as="h1" variant="heading-h3">
           {title}
         </Text>
         <Text tone="secondary">{text}</Text>

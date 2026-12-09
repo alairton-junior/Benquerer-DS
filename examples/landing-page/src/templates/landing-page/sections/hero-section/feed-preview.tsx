@@ -13,18 +13,9 @@ export function FeedPreview() {
           tabIndex={0}
           aria-label="Prévia do feed de Isabelle Handbold. Role para ver as publicações."
         >
-          {posts.map(({ id, creator, video, caption }) => (
+          {posts.map(({ id, creator, cover, caption }) => (
             <article className={styles.post} key={id} aria-label={caption}>
-              <video
-                className={styles.media}
-                src={asset(video)}
-                preload="metadata"
-                muted
-                playsInline
-                disablePictureInPicture
-                disableRemotePlayback
-                aria-hidden="true"
-              />
+              <img className={styles.media} src={asset(cover)} alt="" />
               <div className={styles.postDetails}>
                 <div className={styles.author}>
                   <Avatar

@@ -47,32 +47,19 @@
 }
 
 .person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--benquerer-space-4);
+  align-items: center;
+  text-align: center;
+  padding: var(--benquerer-space-8);
   border: 1px solid var(--benquerer-color-border-default);
-}
-
-.person {
   border-radius: var(--page-card-radius);
-}
-
-.person {
   background: var(--benquerer-color-surface-canvas);
 }
 
-.person {
-  padding: var(--benquerer-space-8);
-}
-
-.person {
-  display: flex;
-  flex-direction: column;
-  gap: var(--benquerer-space-3);
-  align-items: flex-start;
-}
-
-.person {
-  align-items: center;
-  text-align: center;
-  gap: var(--benquerer-space-4);
+.person .personRole {
+  align-self: center;
 }
 
 .portrait {

@@ -24,6 +24,7 @@ export function PostCards({ posts, onSelect, empty }: PostCardsProps) {
                 initials: post.creator.initials,
               }}
               duration={post.duration}
+              thumbnail={asset(post.cover)}
               href={`#${post.id}`}
               onClick={(event) => onSelect(event, post)}
             />

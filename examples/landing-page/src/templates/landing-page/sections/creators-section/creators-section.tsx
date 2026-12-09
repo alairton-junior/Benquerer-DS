@@ -67,7 +67,9 @@ export function CreatorsSection({ theme }: { theme: Theme }) {
               <div className={styles.portrait} data-role={person.color}>
                 <AssetImage name={person.image} loading="lazy" />
               </div>
-              <Badge color={person.color}>{person.role}</Badge>
+              <Badge className={styles.personRole} color={person.color}>
+                {person.role}
+              </Badge>
               <Text as="h3" variant="heading-h4">
                 {person.name}
               </Text>

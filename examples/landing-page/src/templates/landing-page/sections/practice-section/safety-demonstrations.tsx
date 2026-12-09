@@ -25,11 +25,11 @@ export function SafetyDemonstrations() {
             <Text tone="inherit">
               Esses são os vídeos de hoje das contas que você segue.
             </Text>
-            <div className={styles.demoActions}>
-              <Button size="sm" variant="outline" color="neutral" disabled>
+            <div className={styles.demoActions} inert>
+              <Button size="sm" variant="outline" color="neutral">
                 Sair por agora
               </Button>
-              <Button size="sm" variant="outline" color="neutral" disabled>
+              <Button size="sm" variant="outline" color="neutral">
                 Ver mais vídeos
               </Button>
             </div>
@@ -59,13 +59,11 @@ export function SafetyDemonstrations() {
             <Text variant="body-sm" tone="secondary">
               Algumas palavras podem magoar. A decisão de publicar é sua.
             </Text>
-            <div className={styles.demoActions}>
-              <Button size="sm" variant="outline" color="neutral" disabled>
+            <div className={styles.demoActions} inert>
+              <Button size="sm" variant="outline">
                 Publicar mesmo assim
               </Button>
-              <Button size="sm" disabled>
-                Editar
-              </Button>
+              <Button size="sm">Editar</Button>
             </div>
           </div>
         </div>
@@ -94,13 +92,11 @@ export function SafetyDemonstrations() {
                 </li>
               ))}
             </ul>
-            <div className={styles.demoActions}>
-              <Button size="sm" variant="outline" color="neutral" disabled>
+            <div className={styles.demoActions} inert>
+              <Button size="sm" variant="outline" color="neutral">
                 Cancelar
               </Button>
-              <Button size="sm" disabled>
-                Bloquear
-              </Button>
+              <Button size="sm">Bloquear</Button>
             </div>
           </div>
         </div>

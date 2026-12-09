@@ -100,15 +100,7 @@ export function ProfileScreen({
                   aria-label={post.caption}
                   onClick={(event) => onOpenPost(event, post)}
                 >
-                  <video
-                    src={asset(post.video)}
-                    preload="metadata"
-                    muted
-                    playsInline
-                    disablePictureInPicture
-                    disableRemotePlayback
-                    aria-hidden="true"
-                  />
+                  <img src={asset(post.cover)} alt="" />
                   <Text
                     as="span"
                     variant="label-sm"

@@ -44,9 +44,14 @@
   flex: 1 0 9rem;
   min-block-size: 34%;
   overflow: hidden;
-  padding: var(--benquerer-space-5);
+  padding: var(--benquerer-space-6);
   box-sizing: border-box;
   background: var(--benquerer-navy-900);
+}
+
+.introBrand .introLogo {
+  font-size: var(--benquerer-type-heading-h3-font-size);
+  line-height: var(--benquerer-type-heading-h3-line-height);
 }
 
 .introShape {

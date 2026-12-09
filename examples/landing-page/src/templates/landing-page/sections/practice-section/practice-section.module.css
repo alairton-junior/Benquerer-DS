@@ -2,7 +2,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--benquerer-space-3);
+  justify-content: flex-end;
+  inline-size: 100%;
+  gap: var(--benquerer-space-2);
+}
+
+.pausePanel .demoActions {
+  justify-content: space-between;
 }
 
 .demoEyebrow {
@@ -83,20 +89,23 @@
 }
 
 .excerpt {
-  background: var(--benquerer-color-feedback-info-background);
+  background: var(--benquerer-color-surface-subtle);
   padding: var(--benquerer-space-3);
   border-radius: var(--benquerer-shape-control);
   overflow-wrap: anywhere;
 }
 
 .excerpt mark {
-  background: var(--benquerer-color-accent-background);
-  color: var(--benquerer-color-accent-foreground);
+  background: transparent;
+  color: inherit;
+  font-weight: var(--benquerer-type-weight-600);
+  text-decoration: underline;
 }
 
 .figureCaption {
   display: block;
   margin-block-start: var(--benquerer-space-3);
+  text-align: center;
 }
 
 .practiceAqua {
