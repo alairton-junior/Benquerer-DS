@@ -185,7 +185,7 @@ function FeedPost({
           />
           <IconButton
             className={styles.soundButton}
-            emphasis="primary"
+            emphasis="onMedia"
             aria-label={muted ? 'Ativar som' : 'Silenciar vídeo'}
             icon={muted ? <VolumeX /> : <Volume2 />}
             onClick={() => setMuted(!muted)}

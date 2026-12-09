@@ -92,9 +92,9 @@
 }
 
 .soundButton {
-  grid-row: 2;
-  grid-column: 1;
-  place-self: start end;
+  position: absolute;
+  inset-block-start: var(--benquerer-size-control-xl);
+  inset-inline-end: var(--benquerer-space-2);
 }
 
 .actions,
