@@ -3,7 +3,8 @@
 }
 
 .page {
-  --app-width: 30rem;
+  --app-width: 24.375rem;
+  --app-height: 52.75rem;
   --benquerer-bottom-sheet-max-inline-size: var(--app-width);
   --benquerer-toast-viewport-position: absolute;
   --benquerer-toast-viewport-inset: auto var(--benquerer-space-3)
@@ -22,7 +23,6 @@
   grid-template-columns: minmax(0, 1fr);
   inline-size: min(100%, var(--app-width));
   block-size: 100dvh;
-  max-block-size: 56rem;
   overflow: hidden;
   background: var(--benquerer-color-surface-default);
 }
@@ -65,13 +65,22 @@
   block-size: 100%;
 }
 
+@media (width < 36rem) {
+  .page {
+    --app-width: 100%;
+  }
+}
+
 @media (min-width: 36rem) and (min-height: 45rem) {
   .page {
     padding: var(--benquerer-space-5) 0;
     min-block-size: calc(100dvh - var(--benquerer-space-5) * 2);
   }
   .shell {
-    block-size: min(56rem, calc(100dvh - var(--benquerer-space-5) * 2));
+    block-size: min(
+      var(--app-height),
+      calc(100dvh - var(--benquerer-space-5) * 2)
+    );
     border-radius: var(--benquerer-radius-xl);
     box-shadow: var(--benquerer-shadow-lg);
   }
