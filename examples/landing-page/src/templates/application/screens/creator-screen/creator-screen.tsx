@@ -1,4 +1,4 @@
-import { Badge, Button, IconButton, Avatar } from 'benquerer-ds';
+import { Avatar, Button, IconButton } from 'benquerer-ds';
 import { Ellipsis } from 'lucide-react';
 import { ScreenHeader } from '../../components/screen-header';
 import type { ReactNode, MouseEventHandler } from 'react';
@@ -42,7 +42,6 @@ export function CreatorScreen({
           initials={post.creator.initials}
           src={asset(post.creator.avatar)}
         />
-        <Badge color="info">Contadores ocultos por escolha da pessoa</Badge>
         <Button
           variant={following ? 'surface' : 'solid'}
           aria-pressed={following}

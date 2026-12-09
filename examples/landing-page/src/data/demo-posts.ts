@@ -3,7 +3,7 @@ const isabellePortrait = 'feed/covers/feedBia.png';
 export const isabelleReinbold = {
   id: 'isabelle-reinbold',
   name: 'Isabelle Reinbold',
-  initials: 'IH',
+  initials: 'IR',
   avatar: isabellePortrait,
 };
 
@@ -32,5 +32,13 @@ export const posts: readonly Post[] = [
     video: 'feed/videos/feed-lia.mp4',
     cover: 'feed/covers/croche.jpg',
     duration: '0:25',
+  },
+  {
+    id: 'unhas-verde-metalico',
+    creator: isabelleReinbold,
+    caption: 'Do natural ao verde metálico nas unhas.',
+    video: 'feed/videos/feed-isabelle-reinbold.mp4',
+    cover: 'feed/covers/unhas-verde-metalico.jpg',
+    duration: '0:10',
   },
 ];
