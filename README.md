@@ -2,7 +2,7 @@
 
 Benquerer é um design system para aplicações web React, com foco em reutilização, personalização, acessibilidade e Safety by Design. O catálogo organiza as fundações em **Tokens**, os componentes de base em **Components** e os padrões de segurança em **Safety**.
 
-[Landing page](https://benquerer-landing.vercel.app) · [Storybook](https://benquerer-storybook.vercel.app) · [Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS) · [Correspondência de propriedades](docs/figma-parity.md)
+[Entrega do desafio](https://benquerer-landing.vercel.app/entrega.html) · [Landing page](https://benquerer-landing.vercel.app) · [Storybook](https://benquerer-storybook.vercel.app) · [Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Zelo---DS) · [Correspondência de propriedades](docs/figma-parity.md)
 
 ## Desenvolvimento local
 

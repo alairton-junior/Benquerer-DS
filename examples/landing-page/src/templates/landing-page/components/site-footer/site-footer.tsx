@@ -9,6 +9,7 @@ export function SiteFooter() {
     ['Segurança', '#como-protegemos'],
     ['Central de ajuda', links.help],
     ['Acessibilidade', links.accessibility],
+    ['Entrega do desafio', './entrega.html'],
     ['Storybook', links.storybook],
     ['GitHub', links.github],
   ] as const;

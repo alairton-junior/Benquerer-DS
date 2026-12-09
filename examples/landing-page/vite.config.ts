@@ -29,6 +29,7 @@ export default defineConfig({
       input: {
         landing: fileURLToPath(new URL('index.html', import.meta.url)),
         aplicacao: fileURLToPath(new URL('aplicacao.html', import.meta.url)),
+        entrega: fileURLToPath(new URL('entrega.html', import.meta.url)),
       },
     },
   },

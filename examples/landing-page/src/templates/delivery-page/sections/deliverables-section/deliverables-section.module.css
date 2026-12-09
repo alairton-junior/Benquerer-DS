@@ -1,0 +1,105 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--benquerer-space-4);
+  margin: var(--benquerer-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featured {
+  gap: var(--benquerer-space-5);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--benquerer-space-5);
+  min-block-size: 11rem;
+  block-size: 100%;
+  padding: var(--benquerer-space-5);
+  border: var(--benquerer-border-width-default) solid
+    var(--benquerer-color-border-default);
+  border-radius: var(--benquerer-radius-xl);
+  background: var(--benquerer-color-surface-default);
+  color: var(--benquerer-color-text-primary);
+  text-decoration: none;
+}
+
+.featured .tile {
+  min-block-size: 14rem;
+  padding: var(--benquerer-space-6);
+  border-color: transparent;
+}
+
+.tile[data-tone='lilac'] {
+  background: var(--benquerer-color-safety-protected-background);
+  color: var(--benquerer-color-safety-protected-foreground);
+}
+
+.tile[data-tone='aqua'] {
+  background: var(--benquerer-color-safety-shield-background);
+  color: var(--benquerer-color-safety-shield-foreground);
+}
+
+.tile[data-tone='lime'] {
+  background: var(--benquerer-color-safety-care-background);
+  color: var(--benquerer-color-safety-care-foreground);
+}
+
+.icons {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--benquerer-space-3);
+}
+
+.tileIcon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--benquerer-size-control-lg);
+  block-size: var(--benquerer-size-control-lg);
+  border-radius: var(--benquerer-shape-panel);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.tileCopy {
+  display: grid;
+  gap: var(--benquerer-space-2);
+  overflow-wrap: anywhere;
+}
+
+.tile:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tile:focus-visible {
+  outline: var(--benquerer-space-half) solid var(--benquerer-contrast-focus);
+  outline-offset: var(--benquerer-space-half);
+}
+
+@media (max-width: 760px) {
+  .grid,
+  .featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--benquerer-space-3);
+  }
+
+  .tile,
+  .featured .tile {
+    min-block-size: 11rem;
+    gap: var(--benquerer-space-3);
+    padding: var(--benquerer-space-3);
+  }
+
+  .tile h3 {
+    --benquerer-type-title-md-font-size: var(
+      --benquerer-type-title-sm-font-size
+    );
+    --benquerer-type-title-md-line-height: var(
+      --benquerer-type-title-sm-line-height
+    );
+  }
+}

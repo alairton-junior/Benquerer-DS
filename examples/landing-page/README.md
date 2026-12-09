@@ -1,6 +1,6 @@
 # Landing page e aplicação do Benquerer
 
-[Landing page](https://benquerer-landing.vercel.app) · [Testar a aplicação](https://benquerer-landing.vercel.app/aplicacao.html) · [Storybook](https://benquerer-storybook.vercel.app)
+[Entrega do desafio](https://benquerer-landing.vercel.app/entrega.html) · [Landing page](https://benquerer-landing.vercel.app) · [Testar a aplicação](https://benquerer-landing.vercel.app/aplicacao.html) · [Storybook](https://benquerer-storybook.vercel.app)
 
 O exemplo em React e TypeScript usa a versão local do design system. A landing page mantém a prévia do feed por rolagem. O botão **Testar a aplicação** abre a demonstração interativa em `aplicacao.html`. [Landing page no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Benquerer-DS?node-id=648-2) · [Protótipo navegável no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Benquerer-DS?node-id=645-2)
 
@@ -14,7 +14,7 @@ npm --prefix examples/landing-page ci
 npm --prefix examples/landing-page run dev
 ```
 
-Para gerar as duas páginas em `examples/landing-page/dist/`, execute `npm --prefix examples/landing-page run build`.
+Para gerar as páginas em `examples/landing-page/dist/`, execute `npm --prefix examples/landing-page run build`.
 
 O tema padrão é claro, inclusive quando o sistema usa o modo escuro. A escolha feita no botão do cabeçalho fica salva no navegador. Use `?theme=light` ou `?theme=dark` para abrir uma página em um tema específico.
 
