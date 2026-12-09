@@ -176,7 +176,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--benquerer-space-1);
-  padding-inline: var(--benquerer-space-5) var(--benquerer-space-2);
+  padding-inline: var(--benquerer-space-5);
 }
 
 .sectionTitle {

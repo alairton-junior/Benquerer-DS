@@ -1,6 +1,7 @@
 import { IconButton } from 'benquerer-ds';
 import { Bookmark, Ellipsis, Heart, MessageCircle, Share2 } from 'lucide-react';
 import type { MouseEventHandler } from 'react';
+import styles from './video-actions.module.css';
 
 interface InteractiveVideoActions {
   liked: boolean;
@@ -26,7 +27,12 @@ export function VideoActions({
       <IconButton
         emphasis="onMedia"
         size={size}
-        icon={<Heart fill="currentColor" />}
+        icon={
+          <Heart
+            className={actions.liked ? styles.likedHeart : undefined}
+            fill="currentColor"
+          />
+        }
         aria-label="Curtir"
         toggled={actions.liked}
         onClick={actions.onLike}

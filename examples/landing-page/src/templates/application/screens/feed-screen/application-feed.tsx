@@ -1,5 +1,5 @@
-import { Avatar, Button, Chip, IconButton, Text } from 'benquerer-ds';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Avatar, Button, IconButton, Text } from 'benquerer-ds';
+import { Play, Search, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent, RefObject } from 'react';
 import { asset } from '../../../../assets/asset-url';
@@ -35,7 +35,7 @@ function FeedPost({
 }: FeedPostProps) {
   const item = useRef<HTMLElement>(null);
   const media = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState<boolean | null>(null);
   const [muted, setMuted] = useState(true);
   const pausedByUser = useRef(false);
   const [progress, setProgress] = useState(0);
@@ -140,7 +140,13 @@ function FeedPost({
             className={styles.videoPlayback}
             aria-label={playing ? 'Pausar vídeo' : 'Reproduzir vídeo'}
             onClick={togglePlayback}
-          />
+          >
+            {playing === false && (
+              <span className={styles.playIcon} aria-hidden="true">
+                <Play fill="currentColor" />
+              </span>
+            )}
+          </button>
           <IconButton
             className={styles.soundButton}
             emphasis="onMedia"
@@ -206,6 +212,8 @@ export function ApplicationFeed({
   liked,
   saved,
   active,
+  commentsOpen,
+  onExplore,
   onLike,
   onSave,
   onShare,
@@ -219,13 +227,15 @@ export function ApplicationFeed({
   liked: ReadonlySet<string>;
   saved: ReadonlySet<string>;
   active: boolean;
+  commentsOpen: boolean;
+  onExplore: () => void;
   onLike: (post: Post) => void;
   onSave: (post: Post) => void;
   onShare: (post: Post) => void;
   onOpen: FeedPostProps['onOpen'];
 }) {
   return (
-    <div className={styles.feed}>
+    <div className={styles.feed} data-comments={commentsOpen || undefined}>
       <div
         className={styles.scroller}
         role="region"
@@ -264,21 +274,33 @@ export function ApplicationFeed({
           aria-label="Escolha do feed"
           className={styles.filterChips}
         >
-          <Chip
-            type="filter"
-            pressed={feed === 'following'}
-            onPressedChange={() => setFeed('following')}
+          <Button
+            className={styles.feedOption}
+            variant="ghost"
+            size="sm"
+            aria-pressed={feed === 'following'}
+            onClick={() => setFeed('following')}
           >
             Seguindo
-          </Chip>
-          <Chip
-            type="filter"
-            pressed={feed === 'recommended'}
-            onPressedChange={() => setFeed('recommended')}
+          </Button>
+          <Button
+            className={styles.feedOption}
+            variant="ghost"
+            size="sm"
+            aria-pressed={feed === 'recommended'}
+            onClick={() => setFeed('recommended')}
           >
             Para você
-          </Chip>
+          </Button>
         </div>
+        <IconButton
+          className={styles.explore}
+          emphasis="onMedia"
+          size="sm"
+          icon={<Search />}
+          aria-label="Buscar no Explorar"
+          onClick={onExplore}
+        />
       </div>
     </div>
   );

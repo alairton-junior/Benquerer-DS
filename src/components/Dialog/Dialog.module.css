@@ -24,7 +24,7 @@
   inline-size: min(360px, calc(100% - var(--benquerer-space-8)));
   max-block-size: calc(100dvh - var(--benquerer-space-8));
   overflow: auto;
-  padding: var(--benquerer-space-6);
+  padding: var(--benquerer-space-6) var(--benquerer-space-5);
   border: var(--benquerer-border-width-default) solid
     var(--benquerer-color-border-default);
   border-radius: var(--benquerer-radius-xl);
@@ -51,7 +51,6 @@
   display: grid;
   place-items: center;
   margin-block: calc(-1 * var(--benquerer-space-3));
-  margin-inline-end: calc(-1 * var(--benquerer-space-3));
   min-inline-size: var(--benquerer-size-target-min);
   min-block-size: var(--benquerer-size-target-min);
   border: 0;

@@ -1,10 +1,11 @@
-import { Avatar, Button, Chip, IconButton, Text } from 'benquerer-ds';
+import { Button, Chip, IconButton } from 'benquerer-ds';
 import { ShieldCheck } from 'lucide-react';
-import type { MouseEvent, ReactNode } from 'react';
-import { asset } from '../../../../assets/asset-url';
+import type { MouseEvent } from 'react';
 import type { Post } from '../../../../data/demo-posts';
+import { ProfileSummary } from '../../components/profile-layout/profile-summary';
+import { ProfileVideos } from '../../components/profile-layout/profile-videos';
+import styles from '../../components/profile-layout/profile-layout.module.css';
 import { ScreenHeader } from '../../components/screen-header';
-import styles from './profile-screen.module.css';
 import screenLayout from '../../screen-layout.module.css';
 
 export function ProfileScreen({
@@ -12,7 +13,7 @@ export function ProfileScreen({
   publishedPosts,
   onOpenPost,
   showSaved,
-  savedCards,
+  savedPosts,
   onPrivacy,
   onEdit,
   onShare,
@@ -22,7 +23,7 @@ export function ProfileScreen({
   publishedPosts: readonly Post[];
   onOpenPost: (event: MouseEvent<HTMLAnchorElement>, post: Post) => void;
   showSaved: boolean;
-  savedCards: ReactNode;
+  savedPosts: readonly Post[];
   onPrivacy: () => void;
   onEdit: () => void;
   onShare: () => void;
@@ -42,21 +43,9 @@ export function ProfileScreen({
         }
       />
       <div className={styles.profile}>
-        <div className={styles.profileIntro}>
-          <Avatar
-            size="xl"
-            name={profile.name}
-            initials={profile.initials}
-            src={asset(profile.avatar)}
-          />
-          <Text as="h2" variant="title-md">
-            {profile.name}
-          </Text>
-        </div>
-        <div className={styles.profileActions}>
-          <Button variant="outline" color="neutral" onClick={onEdit}>
-            Editar perfil
-          </Button>
+        <ProfileSummary profile={profile} />
+        <div className={styles.actions}>
+          <Button onClick={onEdit}>Editar perfil</Button>
           <Button variant="outline" color="neutral" onClick={onShare}>
             Compartilhar
           </Button>
@@ -81,39 +70,15 @@ export function ProfileScreen({
             Salvos
           </Chip>
         </div>
-        {showSaved ? (
-          savedCards
-        ) : (
-          <>
-            <Text variant="body-sm" tone="secondary">
-              {publishedPosts.length}{' '}
-              {publishedPosts.length === 1
-                ? 'vídeo publicado'
-                : 'vídeos publicados'}
-            </Text>
-            <div className={styles.profileGrid}>
-              {publishedPosts.map((post) => (
-                <a
-                  key={post.id}
-                  href={`#${post.id}`}
-                  className={styles.publishedVideo}
-                  aria-label={post.caption}
-                  onClick={(event) => onOpenPost(event, post)}
-                >
-                  <img src={asset(post.cover)} alt="" />
-                  <Text
-                    as="span"
-                    variant="label-sm"
-                    tone="inherit"
-                    className={styles.duration}
-                  >
-                    {post.duration}
-                  </Text>
-                </a>
-              ))}
-            </div>
-          </>
-        )}
+        <ProfileVideos
+          posts={showSaved ? savedPosts : publishedPosts}
+          onOpenPost={onOpenPost}
+          empty={
+            showSaved
+              ? 'Você ainda não salvou vídeos disponíveis.'
+              : 'Você ainda não publicou vídeos.'
+          }
+        />
       </div>
     </section>
   );

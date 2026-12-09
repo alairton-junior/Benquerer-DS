@@ -3,7 +3,10 @@
   inset-block-start: 0;
   z-index: 1;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns:
+    minmax(var(--benquerer-size-target-min), 1fr)
+    minmax(0, auto)
+    minmax(var(--benquerer-size-target-min), 1fr);
   align-items: center;
   gap: var(--benquerer-space-2);
   min-block-size: var(--benquerer-size-control-xl);
@@ -20,8 +23,10 @@
 .back {
   grid-column: 1;
   grid-row: 1;
+  justify-self: start;
 }
 .screenAction {
   grid-column: 3;
   grid-row: 1;
+  justify-self: end;
 }

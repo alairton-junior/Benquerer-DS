@@ -4,7 +4,7 @@
 }
 .safetyItems h3 {
   margin: 0;
-  padding: var(--benquerer-space-3) var(--benquerer-space-5)
+  padding: var(--benquerer-space-3) var(--benquerer-space-4)
     var(--benquerer-space-1);
   text-transform: uppercase;
 }

@@ -18,6 +18,7 @@ export interface LocalComment {
   author: string;
   timestamp: string;
   content: string;
+  likeCount: number;
   parentId?: string;
 }
 
@@ -27,12 +28,14 @@ const comments: LocalComment[] = [
     author: 'Bia Martins',
     timestamp: '2 h',
     content: 'Obrigada por compartilhar as dicas de crochê!',
+    likeCount: 12,
   },
   {
     id: 'canal',
     author: 'Canal Ciência',
     timestamp: '1 h',
     content: 'Também gostei da escolha dos fios.',
+    likeCount: 3,
     parentId: 'bia',
   },
   {
@@ -40,6 +43,7 @@ const comments: LocalComment[] = [
     author: 'João Pedro',
     timestamp: '40 min',
     content: 'Qual fio você recomenda para começar?',
+    likeCount: 5,
   },
 ];
 
@@ -67,6 +71,8 @@ export function ApplicationComments({
   postId,
   added,
   author,
+  liked,
+  onLike,
   onPublish,
   onClose,
 }: {
@@ -74,12 +80,13 @@ export function ApplicationComments({
   postId: string;
   added: readonly LocalComment[];
   author: string;
+  liked?: ReadonlySet<string>;
+  onLike: (id: string) => void;
   onPublish: (comment: LocalComment) => void;
   onClose: () => void;
 }) {
   const [draft, setDraft] = useState('');
   const [replyTo, setReplyTo] = useState<LocalComment | null>(null);
-  const [liked, setLiked] = useState<ReadonlySet<string>>(new Set());
   const [warningOpen, setWarningOpen] = useState(false);
   const [dragOffset, setDragOffset] = useState<number | null>(null);
   const gesture = useRef<{ id: number; start: number } | null>(null);
@@ -132,6 +139,7 @@ export function ApplicationComments({
       author,
       timestamp: 'Agora',
       content,
+      likeCount: 0,
       parentId: replyTo?.parentId ?? replyTo?.id,
     });
     setDraft('');
@@ -167,22 +175,19 @@ export function ApplicationComments({
   }
 
   function renderComment(comment: LocalComment) {
+    const isLiked = liked?.has(comment.id) ?? false;
     return (
       <Comment
         id={`comment-${comment.id}`}
+        className={styles.commentItem}
         key={comment.id}
         author={comment.author}
         timestamp={comment.timestamp}
         content={comment.content}
         level={comment.parentId ? 'reply' : 'root'}
-        liked={liked.has(comment.id)}
-        onLike={() =>
-          setLiked((current) => {
-            const next = new Set(current);
-            if (!next.delete(comment.id)) next.add(comment.id);
-            return next;
-          })
-        }
+        liked={isLiked}
+        likeCount={comment.likeCount + Number(isLiked)}
+        onLike={() => onLike(comment.id)}
         onReply={() => {
           setReplyTo(comment);
           composer.current?.focus();

@@ -10,7 +10,7 @@ function InteractiveComment(args: CommentProps) {
     <Comment
       {...args}
       liked={liked}
-      likeLabel={`Curtir · ${liked ? 13 : 12}`}
+      likeCount={liked ? 13 : 12}
       onLike={() => setLiked((value) => !value)}
     />
   );
@@ -30,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Exibe autor, data e conteúdo. Renderize as ações disponíveis passando os callbacks de resposta ou curtida.',
+          'Exibe autor, data e conteúdo. Renderize as ações disponíveis passando os callbacks de resposta ou curtida. Use likeCount para mostrar um coração com a contagem atual.',
       },
     },
   },

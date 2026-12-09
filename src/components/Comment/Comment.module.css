@@ -21,8 +21,19 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
   gap: var(--benquerer-space-2);
+}
+
+.identity {
+  align-items: baseline;
+}
+
+.actions {
+  align-items: center;
+}
+
+.likedHeart {
+  color: var(--benquerer-color-brand-secondary);
 }
 
 .time {

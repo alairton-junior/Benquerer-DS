@@ -1,0 +1,138 @@
+.profile {
+  display: grid;
+  gap: var(--benquerer-space-4);
+  min-block-size: calc(100% - var(--benquerer-size-control-xl));
+  box-sizing: border-box;
+  align-content: start;
+  padding: var(--benquerer-space-4);
+  background: var(--benquerer-color-surface-canvas);
+}
+
+.summary {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: start;
+  gap: var(--benquerer-space-3);
+  overflow: hidden;
+  padding: var(--benquerer-space-4);
+  border-radius: var(--benquerer-shape-panel);
+  background: var(--benquerer-color-brand-primary);
+  color: var(--benquerer-color-brand-on-primary);
+}
+
+.summary::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block-start: calc(-1 * var(--benquerer-space-3));
+  inset-inline-end: calc(-1 * var(--benquerer-space-3));
+  inline-size: var(--benquerer-dimension-96);
+  block-size: var(--benquerer-dimension-80);
+  background: var(--benquerer-color-brand-secondary);
+  mask: url('../../../../assets/delivery/hero-laranja.svg') center / contain
+    no-repeat;
+}
+
+.portrait {
+  border-radius: var(--benquerer-radius-full);
+  outline: var(--benquerer-space-half) solid
+    var(--benquerer-color-brand-secondary);
+  outline-offset: var(--benquerer-space-half);
+}
+
+.identity {
+  display: grid;
+  gap: var(--benquerer-space-1);
+  overflow-wrap: anywhere;
+}
+
+.identity :is(h2, p) {
+  margin: 0;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--benquerer-space-4);
+  inline-size: 100%;
+  margin: 0;
+  padding-block-start: var(--benquerer-space-3);
+  border-block-start: var(--benquerer-border-width-default) solid
+    color-mix(in srgb, currentColor 35%, transparent);
+  font: var(--benquerer-type-label-sm-font-weight)
+    var(--benquerer-type-label-sm-font-size) /
+    var(--benquerer-type-label-sm-line-height)
+    var(--benquerer-type-label-sm-font-family);
+}
+
+.metrics > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--benquerer-space-half);
+}
+
+.metrics dd {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--benquerer-space-2);
+}
+
+.actions > button {
+  flex: 1 1 auto;
+}
+
+.collection {
+  display: grid;
+  gap: var(--benquerer-space-2);
+}
+
+.collection p,
+.collection h2 {
+  margin: 0;
+}
+
+.videoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--benquerer-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.video {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--benquerer-shape-panel);
+  background: var(--benquerer-color-media-background);
+  color: var(--benquerer-color-media-foreground);
+  text-decoration: none;
+}
+
+.video:focus-visible {
+  outline: var(--benquerer-space-half) solid var(--benquerer-color-focus-ring);
+  outline-offset: var(--benquerer-space-half);
+}
+
+.video > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.duration {
+  position: absolute;
+  inset-block-end: var(--benquerer-space-2);
+  inset-inline-end: var(--benquerer-space-2);
+  padding: var(--benquerer-space-half) var(--benquerer-space-1);
+  border-radius: var(--benquerer-shape-control);
+  background: var(--benquerer-color-media-overlay);
+}

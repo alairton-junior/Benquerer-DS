@@ -52,7 +52,7 @@
 .title,
 .description {
   margin: 0;
-  padding-inline: var(--benquerer-space-5);
+  padding-inline: var(--benquerer-space-4);
 }
 .title {
   padding-block-end: var(--benquerer-space-2);

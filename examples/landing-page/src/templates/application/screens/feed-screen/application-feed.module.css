@@ -54,6 +54,36 @@
 }
 .media {
   object-fit: cover;
+  transition: block-size var(--benquerer-motion-duration-slow)
+    var(--benquerer-motion-easing-standard);
+}
+
+.feed[data-comments] .media {
+  block-size: max(
+    0px,
+    calc(var(--comments-preview-size) - var(--comments-utility-size))
+  );
+  object-fit: contain;
+}
+
+.feed[data-comments]
+  :is(
+    .scrim,
+    .actions,
+    .videoPlayback,
+    .soundButton,
+    .postCopy,
+    .caption,
+    .progress,
+    .filters
+  ) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media {
+    transition: none;
+  }
 }
 .scrim {
   pointer-events: none;
@@ -77,10 +107,32 @@
   position: absolute;
   z-index: 0;
   inset: 0;
+  display: grid;
+  place-items: center;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
+}
+
+.playIcon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--benquerer-size-control-xl);
+  block-size: var(--benquerer-size-control-xl);
+  border-radius: var(--benquerer-radius-full);
+  color: var(--benquerer-color-media-foreground);
+  background: color-mix(
+    in srgb,
+    var(--benquerer-color-media-overlay) 75%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.playIcon svg {
+  inline-size: var(--benquerer-size-icon-lg);
+  block-size: var(--benquerer-size-icon-lg);
 }
 
 .videoPlayback:focus-visible {
@@ -157,20 +209,47 @@
 .filters {
   position: absolute;
   inset: 0 0 auto;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: var(--benquerer-space-2);
-  padding: var(--benquerer-space-2) var(--benquerer-space-3);
+  padding: var(--benquerer-space-1) var(--benquerer-space-3);
+  background: linear-gradient(
+    var(--benquerer-color-media-overlay),
+    transparent
+  );
   pointer-events: none;
 }
 .filters button {
   pointer-events: auto;
 }
 .filterChips {
+  grid-column: 2;
   display: flex;
-  gap: var(--benquerer-space-2);
-  margin-inline: auto;
+  gap: var(--benquerer-space-1);
+}
+.explore {
+  grid-column: 3;
+  justify-self: end;
+}
+.filters .feedOption {
+  --button-text: var(--benquerer-color-media-foreground);
+  --button-hover: color-mix(in srgb, currentColor 10%, transparent);
+  --button-pressed: var(--button-hover);
+  position: relative;
+  color: var(--benquerer-color-media-foreground);
+}
+.feedOption[aria-pressed='true']::after {
+  position: absolute;
+  inset: auto 25% var(--benquerer-space-1);
+  block-size: var(--benquerer-space-half);
+  border-radius: var(--benquerer-radius-full);
+  background: var(--benquerer-color-brand-secondary);
+  content: '';
+  pointer-events: none;
+}
+.feedOption:focus-visible {
+  outline-color: var(--benquerer-color-media-foreground);
 }
 .end {
   display: grid;

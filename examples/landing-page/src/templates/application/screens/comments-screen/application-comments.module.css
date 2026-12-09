@@ -2,11 +2,6 @@
   position: absolute;
   z-index: 1000;
   inset: 0;
-  background: color-mix(
-    in srgb,
-    var(--benquerer-color-media-overlay) 60%,
-    transparent
-  );
 }
 
 .commentsPanel {
@@ -16,7 +11,7 @@
   box-sizing: border-box;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  block-size: 78%;
+  block-size: calc(100% - var(--comments-preview-size));
   max-block-size: calc(100% - var(--comments-viewport-inset, 0px));
   border-radius: var(--benquerer-radius-xl) var(--benquerer-radius-xl) 0 0;
   background: var(--benquerer-color-surface-default);
@@ -82,6 +77,14 @@
 
 .commentList:focus-visible {
   outline-offset: calc(-1 * var(--benquerer-space-half));
+}
+
+.commentItem[data-level='root'] {
+  padding-inline: 0;
+}
+
+.commentItem[data-level='reply'] {
+  padding-inline: var(--benquerer-space-4) 0;
 }
 
 .thread + .thread {

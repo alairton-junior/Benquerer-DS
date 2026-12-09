@@ -5,6 +5,9 @@ export const isabelleReinbold = {
   name: 'Isabelle Reinbold',
   initials: 'IR',
   avatar: isabellePortrait,
+  bio: 'Crochê, unhas e ideias feitas à mão.',
+  followers: 128,
+  following: 54,
 };
 
 export interface Post {
@@ -14,6 +17,7 @@ export interface Post {
   video: string;
   cover: string;
   duration: string;
+  category: 'crochet' | 'nails';
 }
 
 export const posts: readonly Post[] = [
@@ -24,6 +28,7 @@ export const posts: readonly Post[] = [
     video: 'feed/videos/feed-atelie.mp4',
     cover: isabellePortrait,
     duration: '3:28',
+    category: 'crochet',
   },
   {
     id: 'croche',
@@ -32,6 +37,7 @@ export const posts: readonly Post[] = [
     video: 'feed/videos/feed-lia.mp4',
     cover: 'feed/covers/croche.jpg',
     duration: '0:25',
+    category: 'crochet',
   },
   {
     id: 'unhas-verde-metalico',
@@ -40,5 +46,6 @@ export const posts: readonly Post[] = [
     video: 'feed/videos/feed-isabelle-reinbold.mp4',
     cover: 'feed/covers/unhas-verde-metalico.jpg',
     duration: '0:10',
+    category: 'nails',
   },
 ];

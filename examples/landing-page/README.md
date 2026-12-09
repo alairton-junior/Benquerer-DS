@@ -18,6 +18,13 @@ Para gerar as páginas em `examples/landing-page/dist/`, execute `npm --prefix e
 
 O tema padrão é claro, inclusive quando o sistema usa o modo escuro. A escolha feita no botão do cabeçalho fica salva no navegador. Use `?theme=light` ou `?theme=dark` para abrir uma página em um tema específico.
 
+## Ambientes
+
+- `develop` recebe as alterações em validação e usa implantações de **Preview** no Vercel.
+- `main` recebe as alterações aprovadas e é a referência para os domínios de **Production**.
+
+Os dois projetos no Vercel recebem os builds da aplicação e do Storybook separadamente.
+
 ## Estrutura do código
 
 ```text
@@ -45,7 +52,7 @@ Cada template compõe a página. Seções e telas concentram sua interface, esti
 
 As publicações do feed são de Isabelle Reinbold. O avatar usa o retrato da landing page do Figma. Os vídeos ficam em [src/assets/feed/videos](src/assets/feed/videos).
 
-Na aplicação, o vídeo visível começa sem som e pausa ao sair de vista ou quando um diálogo abre. Na prévia da landing page, o vídeo visível também começa sem som e a pessoa pode rolar entre as publicações. As amostras de componentes da seção **Veja na prática** são ilustrativas. As abas do app usam dados de exemplo. Comentários, salvamentos, denúncias, rascunhos e controles de privacidade ficam na sessão local.
+Na aplicação, o vídeo visível começa sem som e continua tocando no topo enquanto a lista de comentários rola. Ao pausar pelo vídeo, a ação de reproduzir aparece no centro. Na prévia da landing page, o vídeo visível também começa sem som e a pessoa pode rolar entre as publicações. As amostras de componentes da seção **Veja na prática** são ilustrativas. Os perfis usam contagens de exemplo. Comentários, curtidas, salvamentos, denúncias, rascunhos e controles de privacidade ficam na sessão local.
 
 ## Destinos dos links
 

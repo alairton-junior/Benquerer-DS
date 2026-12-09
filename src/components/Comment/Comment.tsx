@@ -1,3 +1,4 @@
+import { Heart } from 'lucide-react';
 import type { ComponentPropsWithRef } from 'react';
 import { Avatar } from '../Avatar/Avatar.js';
 import type { AvatarProps } from '../Avatar/Avatar.js';
@@ -18,6 +19,7 @@ export interface CommentProps extends Omit<
   replyLabel?: string;
   onReply?: () => void;
   likeLabel?: string;
+  likeCount?: number;
   liked?: boolean;
   onLike?: () => void;
 }
@@ -32,6 +34,7 @@ export function Comment({
   replyLabel = 'Responder',
   onReply,
   likeLabel = 'Curtir',
+  likeCount,
   liked,
   onLike,
   className,
@@ -66,10 +69,24 @@ export function Comment({
               <Button
                 variant="ghost"
                 size="sm"
+                color={likeCount !== undefined && liked ? 'amber' : undefined}
+                leftIcon={
+                  likeCount !== undefined ? (
+                    <Heart
+                      className={liked ? styles.likedHeart : undefined}
+                      fill={liked ? 'currentColor' : 'none'}
+                    />
+                  ) : undefined
+                }
+                aria-label={
+                  likeCount === undefined
+                    ? undefined
+                    : `${likeLabel}, ${likeCount} ${likeCount === 1 ? 'curtida' : 'curtidas'}`
+                }
                 aria-pressed={liked}
                 onClick={onLike}
               >
-                {likeLabel}
+                {likeCount ?? likeLabel}
               </Button>
             )}
           </div>

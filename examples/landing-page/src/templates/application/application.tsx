@@ -1,4 +1,4 @@
-import { IconButton, Text, Toast, ToastProvider } from 'benquerer-ds';
+import { IconButton, Logo, Text, Toast, ToastProvider } from 'benquerer-ds';
 import { ArrowLeft, Moon, Sun } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ApplicationNavigation } from '../../components/application-navigation/application-navigation';
@@ -14,6 +14,7 @@ import {
   introduction,
 } from './screens/onboarding-screen/onboarding-screen';
 import { ExploreScreen } from './screens/explore-screen/explore-screen';
+import type { ExploreCategory } from './screens/explore-screen/explore-screen';
 import { CreateScreen } from './screens/create-screen/create-screen';
 import { NoticesScreen } from './screens/notices-screen/notices-screen';
 import { CreatorScreen } from './screens/creator-screen/creator-screen';
@@ -75,9 +76,13 @@ export function Application() {
   const [commentEntries, setCommentEntries] = useState<
     Record<string, LocalComment[]>
   >({});
+  const [likedComments, setLikedComments] = useState<
+    Partial<Record<string, ReadonlySet<string>>>
+  >({});
   const [activity, setActivity] = useState<string[]>([]);
   const [message, setMessage] = useState('');
   const [search, setSearch] = useState('');
+  const [category, setCategory] = useState<ExploreCategory>('all');
   const [draft, setDraft] = useState('');
   const [profileName, setProfileName] = useState(isabelleReinbold.name);
   const [editedName, setEditedName] = useState(isabelleReinbold.name);
@@ -94,7 +99,12 @@ export function Application() {
   const dialogTrigger = useRef<HTMLElement | null>(null);
   const viewTrigger = useRef<HTMLElement | null>(null);
   const main = useRef<HTMLElement>(null);
-  const profile = { ...isabelleReinbold, name: profileName };
+  const profile = {
+    ...isabelleReinbold,
+    name: profileName,
+    followers:
+      isabelleReinbold.followers + Number(followed.has(isabelleReinbold.id)),
+  };
   const publishedPosts = posts.map((post) => ({ ...post, creator: profile }));
   const selected =
     publishedPosts.find((post) => post.id === selectedPostId) ??
@@ -152,6 +162,9 @@ export function Application() {
       goTo('creator');
     } else {
       dialogTrigger.current = trigger;
+      if (action === 'comments') {
+        trigger.closest('article')?.scrollIntoView({ block: 'start' });
+      }
       setOverlay(action === 'comments' ? 'comments' : 'video');
     }
   }
@@ -249,10 +262,29 @@ export function Application() {
 
   return (
     <div className={styles.page} data-benquerer-theme={theme}>
-      <div ref={setShell} className={styles.shell}>
+      <aside className={styles.about} aria-label="Sobre a demonstração">
+        <Logo size="md" decorative />
+        <Text as="h1" variant="title-lg">
+          Esta é uma demonstração do aplicativo Benquerer.
+        </Text>
+        <Text tone="secondary">
+          Explore os vídeos e experimente os controles de privacidade e
+          segurança.
+        </Text>
+      </aside>
+      <div
+        ref={setShell}
+        className={styles.shell}
+        data-comments={overlay === 'comments' || undefined}
+      >
         <header className={styles.utility}>
-          <a href={`./?theme=${theme}`} className={styles.landingLink}>
-            <ArrowLeft aria-hidden="true" /> Benquerer
+          <a
+            href={`./?theme=${theme}`}
+            className={styles.landingLink}
+            aria-label="Voltar para a landing page do Benquerer"
+          >
+            <ArrowLeft aria-hidden="true" />
+            <Logo size="sm" decorative />
           </a>
           <IconButton
             emphasis="primary"
@@ -279,6 +311,12 @@ export function Application() {
                 visiblePosts={visiblePosts}
                 liked={liked}
                 saved={saved}
+                commentsOpen={overlay === 'comments'}
+                onExplore={() => {
+                  setSearch('');
+                  setCategory('all');
+                  goTo('explore');
+                }}
                 active={
                   screen === 'feed' && (!overlay || overlay === 'comments')
                 }
@@ -308,6 +346,16 @@ export function Application() {
                 postId={selected.id}
                 added={commentEntries[selected.id] ?? []}
                 author={profileName}
+                liked={likedComments[selected.id]}
+                onLike={(id) => {
+                  setLikedComments((current) => ({
+                    ...current,
+                    [selected.id]: changeSet(
+                      current[selected.id] ?? new Set(),
+                      id,
+                    ),
+                  }));
+                }}
                 onClose={() => closeOverlay(false)}
                 onPublish={(comment) => {
                   setCommentEntries((entries) => ({
@@ -322,6 +370,8 @@ export function Application() {
               <ExploreScreen
                 search={search}
                 onSearch={setSearch}
+                category={category}
+                onCategory={setCategory}
                 cards={
                   <PostCards
                     posts={publishedPosts.filter(
@@ -329,11 +379,17 @@ export function Application() {
                         !blocked.has(post.creator.id) &&
                         !mutedAccounts.has(post.creator.id) &&
                         !hidden.has(post.id) &&
+                        (category === 'all' || post.category === category) &&
                         `${post.creator.name} ${post.caption}`
                           .toLocaleLowerCase('pt-BR')
                           .includes(search.trim().toLocaleLowerCase('pt-BR')),
                     )}
                     onSelect={openPost}
+                    empty={
+                      <Text tone="secondary">
+                        Nenhuma publicação encontrada.
+                      </Text>
+                    }
                   />
                 }
               />
@@ -368,16 +424,12 @@ export function Application() {
                       : 'Agora você segue esta conta.',
                   );
                 }}
-                cards={
-                  <PostCards
-                    posts={publishedPosts.filter(
-                      (post) =>
-                        post.creator.id === selected.creator.id &&
-                        !hidden.has(post.id),
-                    )}
-                    onSelect={openPost}
-                  />
-                }
+                posts={publishedPosts.filter(
+                  (post) =>
+                    post.creator.id === selected.creator.id &&
+                    !hidden.has(post.id),
+                )}
+                onOpenPost={openPost}
               />
             )}
             {screen === 'profile' && (
@@ -386,22 +438,12 @@ export function Application() {
                 publishedPosts={publishedPosts}
                 onOpenPost={openPost}
                 showSaved={showSaved}
-                savedCards={
-                  <PostCards
-                    posts={publishedPosts.filter(
-                      (post) =>
-                        saved.has(post.id) &&
-                        !blocked.has(post.creator.id) &&
-                        !mutedAccounts.has(post.creator.id),
-                    )}
-                    onSelect={openPost}
-                    empty={
-                      <Text tone="secondary">
-                        Você ainda não salvou vídeos disponíveis.
-                      </Text>
-                    }
-                  />
-                }
+                savedPosts={publishedPosts.filter(
+                  (post) =>
+                    saved.has(post.id) &&
+                    !blocked.has(post.creator.id) &&
+                    !mutedAccounts.has(post.creator.id),
+                )}
                 onPrivacy={() => goTo('privacy')}
                 onEdit={() => {
                   setEditedName(profileName);
