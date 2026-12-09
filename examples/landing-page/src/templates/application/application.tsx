@@ -112,10 +112,14 @@ export function Application() {
     if (id) document.getElementById(id)?.scrollIntoView({ block: 'nearest' });
   }, []);
 
+  function recordActivity(text: string) {
+    setActivity((events) => [text, ...events].slice(0, 20));
+  }
+
   function notify(text: string, revert?: () => void) {
     setMessage(text);
     setUndo(() => revert ?? null);
-    setActivity((events) => [text, ...events].slice(0, 20));
+    recordActivity(text);
   }
 
   function goTo(next: Screen, focus = true) {
@@ -312,7 +316,7 @@ export function Application() {
                     ...entries,
                     [selected.id]: [...(entries[selected.id] ?? []), comment],
                   }));
-                  notify('Comentário publicado.');
+                  recordActivity('Comentário publicado.');
                 }}
               />
             )}
