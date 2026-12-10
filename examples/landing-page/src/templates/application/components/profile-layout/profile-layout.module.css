@@ -97,42 +97,11 @@
 }
 
 .videoGrid {
+  --benquerer-card-thumbnail-ratio: 3 / 4;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--benquerer-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.video {
-  position: relative;
-  display: block;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border-radius: var(--benquerer-shape-panel);
-  background: var(--benquerer-color-media-background);
-  color: var(--benquerer-color-media-foreground);
-  text-decoration: none;
-}
-
-.video:focus-visible {
-  outline: var(--benquerer-space-half) solid var(--benquerer-color-focus-ring);
-  outline-offset: var(--benquerer-space-half);
-}
-
-.video > img {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-}
-
-.duration {
-  position: absolute;
-  inset-block-end: var(--benquerer-space-2);
-  inset-inline-end: var(--benquerer-space-2);
-  padding: var(--benquerer-space-half) var(--benquerer-space-1);
-  border-radius: var(--benquerer-shape-control);
-  background: var(--benquerer-color-media-overlay);
 }

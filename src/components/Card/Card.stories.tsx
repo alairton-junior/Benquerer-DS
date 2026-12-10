@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Apresenta um vídeo em um único link, com título, duração e autoria.',
+          'Apresenta um vídeo em um único link. A variante thumbnail exibe a capa e a duração nas grades de perfil.',
       },
     },
   },
@@ -28,6 +28,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Video: Story = {};
+export const Thumbnail: Story = {
+  args: {
+    type: 'thumbnail',
+    author: undefined,
+    avatar: undefined,
+    status: 'Rascunho',
+  },
+};
 export const Sensitive: Story = { args: { sensitive: true } };
 export const Focus: Story = {
   play: async () => {

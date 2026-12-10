@@ -1,7 +1,8 @@
 import { Chip, Text, TextField } from 'benquerer-ds';
 import { LayoutGrid, Scissors, Sparkles } from 'lucide-react';
-import type { ReactNode } from 'react';
+import type { MouseEvent } from 'react';
 import type { Post } from '../../../../data/demo-posts';
+import { PostCards } from '../../components/post-cards/post-cards';
 import { ScreenHeader } from '../../components/screen-header';
 import screenLayout from '../../screen-layout.module.css';
 import styles from './explore-screen.module.css';
@@ -19,14 +20,25 @@ export function ExploreScreen({
   onSearch,
   category,
   onCategory,
-  cards,
+  posts,
+  onOpenPost,
 }: {
   search: string;
   onSearch: (value: string) => void;
   category: ExploreCategory;
   onCategory: (value: ExploreCategory) => void;
-  cards: ReactNode;
+  posts: readonly Post[];
+  onOpenPost: (event: MouseEvent<HTMLAnchorElement>, post: Post) => void;
 }) {
+  const query = search.trim().toLocaleLowerCase('pt-BR');
+  const matches = posts.filter(
+    (post) =>
+      (category === 'all' || post.category === category) &&
+      `${post.creator.name} ${post.caption}`
+        .toLocaleLowerCase('pt-BR')
+        .includes(query),
+  );
+
   return (
     <section className={screenLayout.view}>
       <ScreenHeader title="Explorar" />
@@ -59,7 +71,11 @@ export function ExploreScreen({
             ))}
           </div>
         </section>
-        {cards}
+        <PostCards
+          posts={matches}
+          onSelect={onOpenPost}
+          empty={<Text tone="secondary">Nenhuma publicação encontrada.</Text>}
+        />
       </div>
     </section>
   );

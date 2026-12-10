@@ -1,25 +1,6 @@
-import {
-  BottomSheet,
-  Dialog,
-  MenuItem,
-  ProtectionConfirmation,
-  Text,
-  WhyAmISeeingThis,
-} from 'benquerer-ds';
+import { Dialog, ProtectionConfirmation, WhyAmISeeingThis } from 'benquerer-ds';
 import type { ProtectionAction } from 'benquerer-ds';
-import {
-  Ban,
-  BellOff,
-  Bookmark,
-  Captions,
-  CircleHelp,
-  EyeOff,
-  Flag,
-  HandHeart,
-  Share2,
-  ThumbsDown,
-} from 'lucide-react';
-import styles from './application-dialogs.module.css';
+import { OptionsSheet } from './options-sheet';
 
 export type Overlay =
   | 'video'
@@ -83,97 +64,20 @@ export function ApplicationDialogs({
 }: ApplicationDialogsProps) {
   return (
     <>
-      {' '}
-      <BottomSheet
+      <OptionsSheet
         open={overlay === 'video' || overlay === 'profile'}
-        onOpenChange={closeOverlay}
-        context={overlay === 'profile' ? 'profile' : 'video'}
-        title={overlay === 'profile' ? 'Opções do perfil' : 'Opções do vídeo'}
-      >
-        {overlay === 'profile' ? (
-          <MenuItem
-            icon={<Share2 />}
-            onClick={() => {
-              onShareProfile();
-              closeOverlay(false);
-            }}
-          >
-            Compartilhar perfil
-          </MenuItem>
-        ) : (
-          <>
-            <MenuItem
-              icon={<Bookmark />}
-              onClick={() => {
-                onSavePost();
-                closeOverlay(false);
-              }}
-            >
-              {saved ? 'Remover dos salvos' : 'Salvar'}
-            </MenuItem>
-            <MenuItem
-              icon={<Share2 />}
-              onClick={() => {
-                onSharePost();
-                closeOverlay(false);
-              }}
-            >
-              Compartilhar
-            </MenuItem>
-            <MenuItem
-              icon={<Captions />}
-              onClick={() => {
-                onToggleCaptions();
-                closeOverlay(false);
-              }}
-            >
-              {captions
-                ? 'Ocultar descrição no vídeo'
-                : 'Mostrar descrição no vídeo'}
-            </MenuItem>
-          </>
-        )}
-        <div className={styles.safetyItems}>
-          <Text as="h3" variant="label-sm" tone="secondary">
-            Segurança e controle
-          </Text>
-          {overlay !== 'profile' && (
-            <>
-              <MenuItem icon={<ThumbsDown />} onClick={hidePost}>
-                Não tenho interesse
-              </MenuItem>
-              <MenuItem
-                icon={<CircleHelp />}
-                onClick={() => setOverlay('recommendation')}
-              >
-                Por que estou vendo isso?
-              </MenuItem>
-            </>
-          )}
-          <MenuItem icon={<BellOff />} onClick={() => startProtection('mute')}>
-            Silenciar conta
-          </MenuItem>
-          {overlay === 'profile' && (
-            <MenuItem
-              icon={<EyeOff />}
-              onClick={() => startProtection('restrict')}
-            >
-              Restringir conta
-            </MenuItem>
-          )}
-          <MenuItem icon={<Flag />} onClick={() => setOverlay('report')}>
-            {overlay === 'profile' ? 'Denunciar perfil' : 'Denunciar vídeo'}
-          </MenuItem>
-          <MenuItem icon={<Ban />} onClick={() => startProtection('block')}>
-            Bloquear conta
-          </MenuItem>
-          {overlay === 'profile' && (
-            <MenuItem icon={<HandHeart />} onClick={() => setOverlay('care')}>
-              Estou preocupado com alguém
-            </MenuItem>
-          )}
-        </div>
-      </BottomSheet>
+        profile={overlay === 'profile'}
+        saved={saved}
+        captions={captions}
+        closeOverlay={closeOverlay}
+        setOverlay={setOverlay}
+        startProtection={startProtection}
+        hidePost={hidePost}
+        onShareProfile={onShareProfile}
+        onSharePost={onSharePost}
+        onSavePost={onSavePost}
+        onToggleCaptions={onToggleCaptions}
+      />
       <WhyAmISeeingThis
         open={overlay === 'recommendation'}
         onOpenChange={closeOverlay}

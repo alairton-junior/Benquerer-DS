@@ -52,7 +52,7 @@ Cada template compõe a página. Seções e telas concentram sua interface, esti
 
 As publicações do feed são de Isabelle Reinbold. O avatar usa o retrato da landing page do Figma. Os vídeos ficam em [src/assets/feed/videos](src/assets/feed/videos).
 
-Na aplicação, o vídeo visível começa sem som e continua tocando no topo enquanto a lista de comentários rola. Ao pausar pelo vídeo, a ação de reproduzir aparece no centro. Na prévia da landing page, o vídeo visível também começa sem som e a pessoa pode rolar entre as publicações. As amostras de componentes da seção **Veja na prática** são ilustrativas. Os perfis usam contagens de exemplo. Comentários, curtidas, salvamentos, denúncias, rascunhos e controles de privacidade ficam na sessão local.
+Na aplicação e na prévia da landing page, o feed começa sem som. Quando a pessoa ativa o som, a escolha vale para os outros vídeos do feed até que ela silencie ou recarregue a página. Na aplicação, o vídeo continua tocando no topo enquanto a lista de comentários rola. Ao pausar pelo vídeo, a ação de reproduzir aparece no centro. As amostras de componentes da seção **Veja na prática** são ilustrativas. Os perfis usam contagens de exemplo. Comentários, curtidas, salvamentos, denúncias, rascunhos e controles de privacidade ficam na sessão local.
 
 ## Destinos dos links
 

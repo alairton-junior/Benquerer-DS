@@ -1,4 +1,4 @@
-import { Text } from 'benquerer-ds';
+import { Card, Text } from 'benquerer-ds';
 import type { MouseEvent } from 'react';
 import { asset } from '../../../../assets/asset-url';
 import type { Post } from '../../../../data/demo-posts';
@@ -25,22 +25,14 @@ export function ProfileVideos({
     <ul className={styles.videoGrid}>
       {posts.map((post) => (
         <li key={post.id}>
-          <a
+          <Card
+            type="thumbnail"
             href={`#${post.id}`}
-            className={styles.video}
-            aria-label={post.caption}
+            title={post.caption}
+            thumbnail={asset(post.cover)}
+            duration={post.duration}
             onClick={(event) => onOpenPost(event, post)}
-          >
-            <img src={asset(post.cover)} alt="" />
-            <Text
-              as="span"
-              variant="label-sm"
-              tone="inherit"
-              className={styles.duration}
-            >
-              {post.duration}
-            </Text>
-          </a>
+          />
         </li>
       ))}
     </ul>

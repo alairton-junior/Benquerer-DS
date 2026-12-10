@@ -6,12 +6,19 @@ import { VideoActions } from '../../../../components/video-actions/video-actions
 import type { Post } from '../../../../data/demo-posts';
 import styles from './feed-preview.module.css';
 
-export function FeedPreviewPost({ post }: { post: Post }) {
+export function FeedPreviewPost({
+  post,
+  muted,
+  onToggleSound,
+}: {
+  post: Post;
+  muted: boolean;
+  onToggleSound: () => void;
+}) {
   const { caption, cover, creator, id, video } = post;
   const media = useRef<HTMLVideoElement>(null);
   const manualPlayback = useRef<boolean>(null);
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
   const [feedback, setFeedback] = useState('');
@@ -64,14 +71,6 @@ export function FeedPreviewPost({ post }: { post: Post }) {
     }
   }
 
-  function toggleSound() {
-    const element = media.current;
-    if (!element) return;
-
-    element.muted = !element.muted;
-    setMuted(element.muted);
-  }
-
   async function sharePost() {
     setFeedback('');
     const url = new URL('./aplicacao.html', window.location.href);
@@ -114,7 +113,7 @@ export function FeedPreviewPost({ post }: { post: Post }) {
         size="sm"
         icon={muted ? <VolumeX /> : <Volume2 />}
         aria-label={muted ? 'Ativar som' : 'Silenciar vídeo'}
-        onClick={toggleSound}
+        onClick={onToggleSound}
       />
       <VideoActions
         className={styles.actions}

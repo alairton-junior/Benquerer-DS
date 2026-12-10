@@ -1,3 +1,5 @@
+/* Gerado por npm run tokens:generate a partir de figma-variables.json. */
+
 :where([data-benquerer-component='button']) {
   --benquerer-button-size-sm-height: var(--benquerer-density-button-height-sm);
   --benquerer-button-size-sm-padding-inline: var(
@@ -56,7 +58,7 @@
     --benquerer-color-action-neutral-default
   );
   --benquerer-button-color-neutral-solid-foreground: var(
-    --benquerer-color-content-on-action-primary
+    --benquerer-color-action-solid-label
   );
   --benquerer-button-color-neutral-solid-background-hover: var(
     --benquerer-color-action-neutral-hover
@@ -71,16 +73,16 @@
     --benquerer-color-text-primary
   );
   --benquerer-button-color-neutral-plain-background-hover: var(
-    --benquerer-color-surface-subtle
+    --benquerer-color-action-neutral-subtle-hover
   );
   --benquerer-button-color-neutral-plain-background-pressed: var(
-    --benquerer-color-action-disabled-background
+    --benquerer-color-action-neutral-subtle-pressed
   );
   --benquerer-button-color-purple-solid-background-default: var(
     --benquerer-lilac-700
   );
   --benquerer-button-color-purple-solid-foreground: var(
-    --benquerer-color-content-on-action-primary
+    --benquerer-color-action-solid-label
   );
   --benquerer-button-color-purple-solid-background-hover: var(
     --benquerer-lilac-800
@@ -104,7 +106,7 @@
     --benquerer-aqua-700
   );
   --benquerer-button-color-teal-solid-foreground: var(
-    --benquerer-color-content-on-action-primary
+    --benquerer-color-action-solid-label
   );
   --benquerer-button-color-teal-solid-background-hover: var(
     --benquerer-aqua-800
@@ -128,7 +130,7 @@
     --benquerer-lime-700
   );
   --benquerer-button-color-green-solid-foreground: var(
-    --benquerer-color-content-on-action-primary
+    --benquerer-color-action-solid-label
   );
   --benquerer-button-color-green-solid-background-hover: var(
     --benquerer-lime-800
@@ -149,16 +151,16 @@
     --benquerer-color-action-button-green-pressed
   );
   --benquerer-button-color-amber-solid-background-default: var(
-    --benquerer-orange-700
-  );
-  --benquerer-button-color-amber-solid-foreground: var(
-    --benquerer-color-content-on-action-primary
-  );
-  --benquerer-button-color-amber-solid-background-hover: var(
     --benquerer-orange-800
   );
-  --benquerer-button-color-amber-solid-background-pressed: var(
+  --benquerer-button-color-amber-solid-foreground: var(
+    --benquerer-color-action-solid-label
+  );
+  --benquerer-button-color-amber-solid-background-hover: var(
     --benquerer-orange-900
+  );
+  --benquerer-button-color-amber-solid-background-pressed: var(
+    --benquerer-orange-950
   );
   --benquerer-button-color-amber-plain-background-default: var(
     --benquerer-color-surface-default
@@ -176,7 +178,7 @@
     --benquerer-color-action-button-red-solid
   );
   --benquerer-button-color-red-solid-foreground: var(
-    --benquerer-color-content-on-action-primary
+    --benquerer-color-action-solid-label
   );
   --benquerer-button-color-red-solid-background-hover: var(--benquerer-red-800);
   --benquerer-button-color-red-solid-background-pressed: var(

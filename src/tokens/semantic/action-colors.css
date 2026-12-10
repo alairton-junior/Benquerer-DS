@@ -57,10 +57,10 @@
     --benquerer-color-action-neutral-subtle-pressed
   );
   --benquerer-color-action-neutral-background-plain-hover: var(
-    --benquerer-color-surface-subtle
+    --benquerer-color-action-neutral-subtle-hover
   );
   --benquerer-color-action-neutral-background-plain-pressed: var(
-    --benquerer-color-action-disabled-background
+    --benquerer-color-action-neutral-subtle-pressed
   );
   --benquerer-color-action-purple-background: var(--benquerer-lilac-700);
   --benquerer-color-action-purple-background-hover: var(--benquerer-lilac-800);
@@ -127,10 +127,10 @@
   --benquerer-color-action-green-background-plain-pressed: var(
     --benquerer-color-action-button-green-pressed
   );
-  --benquerer-color-action-amber-background: var(--benquerer-orange-700);
-  --benquerer-color-action-amber-background-hover: var(--benquerer-orange-800);
+  --benquerer-color-action-amber-background: var(--benquerer-orange-800);
+  --benquerer-color-action-amber-background-hover: var(--benquerer-orange-900);
   --benquerer-color-action-amber-background-pressed: var(
-    --benquerer-orange-900
+    --benquerer-orange-950
   );
   --benquerer-color-action-amber-content: var(
     --benquerer-color-action-button-amber-foreground

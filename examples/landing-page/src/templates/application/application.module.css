@@ -28,10 +28,6 @@
   background: var(--benquerer-color-surface-default);
 }
 
-.about {
-  display: none;
-}
-
 .shell[data-comments] {
   container-type: size;
   --comments-preview-size: 32cqh;
@@ -39,40 +35,6 @@
     var(--benquerer-size-target-min) + 2 * var(--benquerer-space-1) +
       var(--benquerer-border-width-default)
   );
-}
-
-.shell[data-comments] .utility {
-  box-sizing: border-box;
-  block-size: var(--comments-utility-size);
-}
-
-.utility {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--benquerer-color-surface-default);
-  padding-inline: var(--benquerer-space-2);
-}
-
-.utility {
-  border-block-end: var(--benquerer-border-width-default) solid
-    var(--benquerer-color-border-default);
-}
-.landingLink {
-  display: flex;
-  align-items: center;
-  gap: var(--benquerer-space-2);
-  min-block-size: var(--benquerer-size-target-min);
-  padding-inline: var(--benquerer-space-2);
-  color: var(--benquerer-color-link-default);
-  text-decoration: none;
-}
-.landingLink svg {
-  inline-size: var(--benquerer-size-icon-sm);
-}
-.landingLink:focus-visible {
-  outline: var(--benquerer-space-half) solid currentColor;
-  outline-offset: var(--benquerer-space-half);
 }
 
 .main {
@@ -107,20 +69,6 @@
 @media (min-width: 64rem) {
   .page {
     grid-template-columns: minmax(0, 1fr) var(--app-width) minmax(0, 1fr);
-  }
-  .about {
-    display: grid;
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: end;
-    gap: var(--benquerer-space-3);
-    inline-size: min(18rem, calc(100% - 2 * var(--benquerer-space-6)));
-    min-inline-size: 0;
-    margin-inline-end: var(--benquerer-space-6);
-    text-wrap: balance;
-  }
-  .about :is(h1, p) {
-    margin: 0;
   }
   .shell {
     grid-column: 2;

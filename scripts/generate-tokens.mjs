@@ -123,13 +123,6 @@ const recipes = [
       '--benquerer-color-experience-explore-background: var(--benquerer-color-experience-participate-background);',
       '--benquerer-color-experience-explore-foreground: var(--benquerer-color-experience-participate-foreground);',
     ],
-    overrides: {
-      // Preserva o tom de erro escuro já distribuído.
-      Escuro: {
-        '--benquerer-color-feedback-danger-foreground':
-          'var(--benquerer-red-100)',
-      },
-    },
   },
   {
     path: 'primitives/dimensions.css',
@@ -164,6 +157,20 @@ const recipes = [
   { path: 'semantic/density.css', groups: ['Componente / Dimensão'] },
   { path: 'semantic/shape.css', groups: ['Componente / Raios'] },
   {
+    path: '../components/Button/Button.tokens.css',
+    groups: ['Componentes / Tokens'],
+    selectors: { Base: ":where([data-benquerer-component='button'])" },
+    extras: [
+      '--benquerer-button-hit-inset: var(--benquerer-space-1);',
+      '--benquerer-button-target-min: var(--benquerer-size-target-min);',
+      '--benquerer-button-radius: var(--benquerer-shape-control);',
+      '--benquerer-button-icon-size: var(--benquerer-size-icon-lg);',
+      '--benquerer-button-focus-width: var(--benquerer-space-half);',
+      '--benquerer-button-disabled-opacity: 0.58;',
+      '--benquerer-button-spinner-duration: 800ms;',
+    ],
+  },
+  {
     path: 'semantic/motion.css',
     groups: [motion],
     extras: ['--benquerer-motion-loop: 1;'],
@@ -184,7 +191,6 @@ for (const {
   path,
   groups,
   selectors = { Base: ':root' },
-  overrides,
   extras = [],
   append = '',
 } of recipes) {
@@ -195,8 +201,7 @@ for (const {
         throw new Error(`Modo ${mode} ausente em ${group}.`);
       return collection.variables.map((variable) => {
         const name = cssName(group, variable);
-        const value = overrides?.[mode]?.[name] ?? cssValue(variable, mode);
-        return `${name}: ${value};`;
+        return `${name}: ${cssValue(variable, mode)};`;
       });
     });
     return `${selector} {\n${[...declarations, ...extras].join('\n')}\n}`;

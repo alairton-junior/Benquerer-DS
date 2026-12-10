@@ -1947,7 +1947,7 @@
               "alias": "var(--red-800)"
             },
             "Escuro": {
-              "alias": "var(--red-300)"
+              "alias": "var(--red-100)"
             }
           }
         },
@@ -2113,7 +2113,7 @@
           "codeSyntax": "var(--action-button-amber-foreground)",
           "values": {
             "Claro": {
-              "alias": "var(--amber-800)"
+              "alias": "var(--amber-900)"
             },
             "Escuro": {
               "alias": "var(--amber-200)"
@@ -5937,7 +5937,7 @@
           "codeSyntax": "var(--button-color-neutral-plain-background-hover)",
           "values": {
             "Base": {
-              "alias": "var(--color-surface-subtle)"
+              "alias": "var(--color-action-neutral-subtle-hover)"
             }
           }
         },
@@ -5947,7 +5947,7 @@
           "codeSyntax": "var(--button-color-neutral-plain-background-pressed)",
           "values": {
             "Base": {
-              "alias": "var(--color-action-disabled-background)"
+              "alias": "var(--color-action-neutral-subtle-pressed)"
             }
           }
         },
@@ -6197,7 +6197,7 @@
           "codeSyntax": "var(--button-color-amber-solid-background-default)",
           "values": {
             "Base": {
-              "alias": "var(--amber-700)"
+              "alias": "var(--amber-800)"
             }
           }
         },
@@ -6217,7 +6217,7 @@
           "codeSyntax": "var(--button-color-amber-solid-background-hover)",
           "values": {
             "Base": {
-              "alias": "var(--amber-800)"
+              "alias": "var(--amber-900)"
             }
           }
         },
@@ -6227,7 +6227,7 @@
           "codeSyntax": "var(--button-color-amber-solid-background-pressed)",
           "values": {
             "Base": {
-              "alias": "var(--amber-900)"
+              "alias": "var(--amber-950)"
             }
           }
         },
@@ -6417,7 +6417,7 @@
           "codeSyntax": "var(--button-color-neutral-subtle-background-hover)",
           "values": {
             "Base": {
-              "alias": "var(--color-action-disabled-background)"
+              "alias": "var(--color-action-neutral-subtle-hover)"
             }
           }
         },
@@ -6427,7 +6427,7 @@
           "codeSyntax": "var(--button-color-neutral-subtle-background-pressed)",
           "values": {
             "Base": {
-              "alias": "var(--color-action-disabled-background)"
+              "alias": "var(--color-action-neutral-subtle-pressed)"
             }
           }
         },

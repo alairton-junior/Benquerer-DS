@@ -1,207 +1,14 @@
-import { Avatar, Button, IconButton, Text } from 'benquerer-ds';
-import { Play, Search, Volume2, VolumeX } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import type { MouseEvent, RefObject } from 'react';
-import { asset } from '../../../../assets/asset-url';
-import { VideoActions } from '../../../../components/video-actions/video-actions';
+import { Button, IconButton, Text } from 'benquerer-ds';
+import { Search } from 'lucide-react';
+import { useState } from 'react';
+import type { RefObject } from 'react';
 import type { Post } from '../../../../data/demo-posts';
+import { FeedPost } from './feed-post';
+import type { FeedPostProps } from './feed-post';
 import styles from './application-feed.module.css';
 
 export type FeedKind = 'following' | 'recommended';
-export type PostAction = 'comments' | 'options' | 'profile';
-
-interface FeedPostProps {
-  post: Post;
-  liked: boolean;
-  saved: boolean;
-  captions: boolean;
-  active: boolean;
-  onLike: () => void;
-  onSave: () => void;
-  onShare: () => void;
-  onOpen: (action: PostAction, post: Post, trigger: HTMLElement) => void;
-}
-
-function FeedPost({
-  post,
-  liked,
-  saved,
-  captions,
-  active,
-  onLike,
-  onSave,
-  onShare,
-  onOpen,
-}: FeedPostProps) {
-  const item = useRef<HTMLElement>(null);
-  const media = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState<boolean | null>(null);
-  const [muted, setMuted] = useState(true);
-  const pausedByUser = useRef(false);
-  const [progress, setProgress] = useState(0);
-  const [mediaFailed, setMediaFailed] = useState(false);
-  const source = asset(post.video);
-
-  useEffect(() => {
-    const target = item.current;
-    const video = media.current;
-    if (
-      !active ||
-      !target ||
-      !video ||
-      typeof IntersectionObserver === 'undefined'
-    )
-      return;
-
-    let visible = false;
-    function syncPlayback() {
-      if (visible && !document.hidden && !pausedByUser.current) {
-        void video?.play().catch(() => setPlaying(false));
-      } else {
-        video?.pause();
-      }
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry) return;
-        visible = entry.intersectionRatio >= 0.65;
-        if (!visible) pausedByUser.current = false;
-        syncPlayback();
-      },
-      { threshold: 0.65 },
-    );
-
-    observer.observe(target);
-    document.addEventListener('visibilitychange', syncPlayback);
-
-    return () => {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', syncPlayback);
-      video.pause();
-    };
-  }, [active, mediaFailed, source]);
-
-  function togglePlayback() {
-    const video = media.current;
-    if (!video) return;
-    pausedByUser.current = !video.paused;
-    if (pausedByUser.current) video.pause();
-    else void video.play().catch(() => setPlaying(false));
-  }
-
-  function open(action: PostAction, event: MouseEvent<HTMLButtonElement>) {
-    onOpen(action, post, event.currentTarget);
-  }
-
-  return (
-    <article
-      ref={item}
-      id={post.id}
-      className={styles.post}
-      aria-label={`Publicação de ${post.creator.name}`}
-    >
-      {source && !mediaFailed ? (
-        <video
-          ref={media}
-          className={styles.media}
-          src={source}
-          preload="metadata"
-          muted={muted}
-          playsInline
-          aria-label={`Vídeo de ${post.creator.name}`}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onEnded={() => setPlaying(false)}
-          onError={() => setMediaFailed(true)}
-          onTimeUpdate={(event) => {
-            const { currentTime, duration } = event.currentTarget;
-            if (duration > 0) setProgress(currentTime / duration);
-          }}
-        />
-      ) : null}
-      <div className={styles.scrim} aria-hidden="true" />
-      <VideoActions
-        className={styles.actions}
-        actions={{
-          liked,
-          saved,
-          onLike,
-          onSave,
-          onShare,
-          onComment: (event) => open('comments', event),
-          onOptions: (event) => open('options', event),
-        }}
-      />
-      {source && !mediaFailed && (
-        <>
-          <button
-            type="button"
-            className={styles.videoPlayback}
-            aria-label={playing ? 'Pausar vídeo' : 'Reproduzir vídeo'}
-            onClick={togglePlayback}
-          >
-            {playing === false && (
-              <span className={styles.playIcon} aria-hidden="true">
-                <Play fill="currentColor" />
-              </span>
-            )}
-          </button>
-          <IconButton
-            className={styles.soundButton}
-            emphasis="onMedia"
-            aria-label={muted ? 'Ativar som' : 'Silenciar vídeo'}
-            icon={muted ? <VolumeX /> : <Volume2 />}
-            onClick={() => setMuted(!muted)}
-            size="sm"
-          />
-        </>
-      )}
-      {captions && (
-        <Text variant="body-sm" tone="inherit" className={styles.caption}>
-          {post.caption}
-        </Text>
-      )}
-      <div className={styles.postCopy}>
-        <button
-          type="button"
-          className={styles.author}
-          onClick={(event) => open('profile', event)}
-        >
-          <Avatar
-            name={post.creator.name}
-            initials={post.creator.initials}
-            src={asset(post.creator.avatar)}
-            size="sm"
-            aria-hidden="true"
-          />
-          <Text as="span" variant="label-lg" tone="inherit">
-            {post.creator.name}
-          </Text>
-        </button>
-        <Text variant="body-sm" tone="inherit">
-          {post.caption}
-        </Text>
-        {(!source || mediaFailed) && (
-          <Text variant="label-sm" tone="inherit">
-            Vídeo indisponível.
-          </Text>
-        )}
-        <Text variant="label-sm" tone="inherit">
-          ♪ Som original · {post.creator.name}
-        </Text>
-      </div>
-      {source && !mediaFailed && (
-        <progress
-          className={styles.progress}
-          aria-label="Progresso do vídeo"
-          max={1}
-          value={progress}
-        />
-      )}
-    </article>
-  );
-}
+export type { PostAction } from './feed-post';
 
 export function ApplicationFeed({
   scroller,
@@ -234,6 +41,8 @@ export function ApplicationFeed({
   onShare: (post: Post) => void;
   onOpen: FeedPostProps['onOpen'];
 }) {
+  const [muted, setMuted] = useState(true);
+
   return (
     <div className={styles.feed} data-comments={commentsOpen || undefined}>
       <div
@@ -251,6 +60,9 @@ export function ApplicationFeed({
             saved={saved.has(post.id)}
             captions={captions}
             active={active}
+            compact={commentsOpen}
+            muted={muted}
+            onToggleSound={() => setMuted((current) => !current)}
             onLike={() => onLike(post)}
             onSave={() => onSave(post)}
             onShare={() => onShare(post)}

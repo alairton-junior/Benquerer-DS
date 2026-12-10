@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { AssetImage } from '../../../../components/asset-image';
 import styles from './onboarding-screen.module.css';
 
-export const introduction = [
+const introduction = [
   {
     label: 'Bem-vindo ao Benquerer',
     title: 'Vídeos curtos, sem armadilhas.',
@@ -31,15 +31,8 @@ function BrandShapes({ className }: { className: string }) {
   ));
 }
 
-export function OnboardingScreen({
-  step,
-  onNext,
-  onSkip,
-}: {
-  step: number;
-  onNext: () => void;
-  onSkip: () => void;
-}) {
+export function OnboardingScreen({ onFinish }: { onFinish: () => void }) {
+  const [step, setStep] = useState(0);
   const { label, title, text } = introduction[step] ?? introduction[0];
   const last = step === introduction.length - 1;
   const [skipOpening, setSkipOpening] = useState(false);
@@ -84,11 +77,13 @@ export function OnboardingScreen({
         </div>
         <div className={styles.introActions}>
           {!last && (
-            <Button variant="ghost" color="neutral" onClick={onSkip}>
+            <Button variant="ghost" color="neutral" onClick={onFinish}>
               Pular
             </Button>
           )}
-          <Button onClick={onNext}>{last ? 'Começar' : 'Próximo'}</Button>
+          <Button onClick={last ? onFinish : () => setStep(step + 1)}>
+            {last ? 'Começar' : 'Próximo'}
+          </Button>
         </div>
       </div>
       {opening && (

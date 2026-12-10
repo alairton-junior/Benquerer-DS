@@ -5,20 +5,28 @@ import type { AvatarProps } from '../Avatar/Avatar.js';
 import { Text } from '../Text/Text.js';
 import styles from './Card.module.css';
 
-export interface CardProps extends Omit<
+interface CardBaseProps extends Omit<
   ComponentPropsWithRef<'a'>,
   'children' | 'href' | 'title' | 'type'
 > {
-  type?: 'video';
   href: string;
   title: string;
-  author: string;
-  avatar?: Pick<AvatarProps, 'src' | 'initials'>;
   duration: string;
   durationLabel?: string;
   thumbnail?: string;
   sensitive?: boolean;
 }
+
+export type CardProps = CardBaseProps &
+  (
+    | {
+        type?: 'video';
+        author: string;
+        avatar?: Pick<AvatarProps, 'src' | 'initials'>;
+        status?: never;
+      }
+    | { type: 'thumbnail'; status?: string; author?: never; avatar?: never }
+  );
 
 export function Card({
   type = 'video',
@@ -26,6 +34,7 @@ export function Card({
   title,
   author,
   avatar,
+  status,
   duration,
   durationLabel,
   thumbnail,
@@ -39,6 +48,9 @@ export function Card({
       href={href}
       className={[styles.card, className].filter(Boolean).join(' ')}
       data-type={type}
+      aria-label={
+        props['aria-label'] ?? (type === 'thumbnail' ? title : undefined)
+      }
     >
       <span
         className={styles.thumbnail}
@@ -64,19 +76,33 @@ export function Card({
             {duration}
           </Text>
         </span>
+        {status && (
+          <Text
+            as="span"
+            variant="label-sm"
+            tone="inherit"
+            className={styles.status}
+          >
+            {status}
+          </Text>
+        )}
         {durationLabel && (
           <span className={styles.visuallyHidden}>{durationLabel}</span>
         )}
       </span>
-      <Text as="span" variant="label-lg">
-        {title}
-      </Text>
-      <span className={styles.author}>
-        <Avatar {...avatar} name={author} size="xs" aria-hidden="true" />
-        <Text as="span" variant="body-sm" tone="secondary">
-          {author}
-        </Text>
-      </span>
+      {type === 'video' && author !== undefined && (
+        <>
+          <Text as="span" variant="label-lg">
+            {title}
+          </Text>
+          <span className={styles.author}>
+            <Avatar {...avatar} name={author} size="xs" aria-hidden="true" />
+            <Text as="span" variant="body-sm" tone="secondary">
+              {author}
+            </Text>
+          </span>
+        </>
+      )}
     </a>
   );
 }
