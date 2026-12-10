@@ -2,7 +2,7 @@
 
 [Entrega do desafio](https://benquerer-landing.vercel.app/entrega.html) · [Landing page](https://benquerer-landing.vercel.app) · [Testar a aplicação](https://benquerer-landing.vercel.app/aplicacao.html) · [Storybook](https://benquerer-storybook.vercel.app)
 
-O exemplo em React e TypeScript usa a versão local do design system. A landing page mantém a prévia do feed por rolagem. O botão **Testar a aplicação** abre a demonstração interativa em `aplicacao.html`. [Landing page no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Benquerer-DS?node-id=648-2) · [Protótipo navegável no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Benquerer-DS?node-id=645-2)
+O exemplo em React e TypeScript usa a versão local do design system. Na prévia do feed da landing page, role os vídeos no desktop ou use as setas no celular. O botão **Testar a aplicação** abre a demonstração interativa em `aplicacao.html`. [Landing page no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Benquerer-DS?node-id=648-2) · [Protótipo navegável no Figma](https://www.figma.com/design/07EwYKTYUIq3DxC51qn8kP/Benquerer-DS?node-id=645-2)
 
 ## Rodar localmente
 
