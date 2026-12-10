@@ -34,7 +34,7 @@ export type {
   ToastVariant,
 } from './components/Toast/Toast.js';
 export { Card } from './components/Card/Card.js';
-export type { CardProps } from './components/Card/Card.js';
+export type { CardProps, CardThumbnailProps } from './components/Card/Card.js';
 export { Checkbox } from './components/Checkbox/Checkbox.js';
 export type { CheckboxProps } from './components/Checkbox/Checkbox.js';
 export { Alert } from './components/Alert/Alert.js';

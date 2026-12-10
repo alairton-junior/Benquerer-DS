@@ -17,16 +17,19 @@ interface CardBaseProps extends Omit<
   sensitive?: boolean;
 }
 
-export type CardProps = CardBaseProps &
-  (
-    | {
-        type?: 'video';
-        author: string;
-        avatar?: Pick<AvatarProps, 'src' | 'initials'>;
-        status?: never;
-      }
-    | { type: 'thumbnail'; status?: string; author?: never; avatar?: never }
-  );
+export interface CardProps extends CardBaseProps {
+  type?: 'video';
+  author: string;
+  avatar?: Pick<AvatarProps, 'src' | 'initials'>;
+  status?: never;
+}
+
+export interface CardThumbnailProps extends CardBaseProps {
+  type: 'thumbnail';
+  status?: string;
+  author?: never;
+  avatar?: never;
+}
 
 export function Card({
   type = 'video',
@@ -41,7 +44,7 @@ export function Card({
   sensitive,
   className,
   ...props
-}: CardProps) {
+}: CardProps | CardThumbnailProps) {
   return (
     <a
       {...props}
